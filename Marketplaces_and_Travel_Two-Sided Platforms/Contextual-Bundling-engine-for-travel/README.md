@@ -54,7 +54,7 @@ The data is synthetic with a **planted causal structure**, so estimates can be c
 | OPE (DR estimate / true value) | logging 2.06 / 2.01 · LinUCB greedy 2.40 / 2.37 · Neural-TS 2.23 / 2.22 · oracle 2.60 / 2.52 |
 | Cold-start regret @12k rounds | random 6,391 · LinUCB 4,049 · Neural-TS 3,156 · ε-greedy 3,421 |
 | Margin guardrail | 0 floor violations in 60k logged bookings and 180 engine bundles; 0 discounts outside 8–15 % |
-| Latency (warm, per recommendation) | mean 280 ms / p95 309 ms (Stage 1 ≈ 11 ms, Stage 2 ≈ 7 ms, Stage 3 ≈ 253 ms) |
+| Latency (warm, per recommendation) | mean 269 ms / p95 290 ms (Stage 1 ≈ 14 ms, Stage 2 ≈ 7 ms, Stage 3 ≈ 238 ms) |
 
 Caveats: the greedy LinUCB policy has the highest value but Neural-TS has lower cold-start regret; ε-greedy beats LinUCB in
 regret here, i.e. LinUCB's default α=1 over-explores. Stage 3 latency is dominated by CPU forest inference with confidence
@@ -84,15 +84,15 @@ Pipeline: `Stage 1 candidates → Stage 2 DCNv2 → Stage 3a uplift → Stage 3b
 
 What each flow demonstrates, with the stage metrics behind it:
 
-1. **Cold-start SMB.** Both accounts have sparsity ≥ 0.99 (almost no telemetry). The bandit still returns a non-control arm with a wide posterior; example 2 also shows Stage 1 widening the search: no bundle fits \$628, so the engine returns over-budget options **with an explicit note** (720 valid combinations) and the 15 % discount is clamped to a 12.2 % margin.
+1. **Cold-start SMB.** Both accounts have sparsity ≥ 0.99 (almost no telemetry). The bandit still returns a non-control arm; its posterior is **not** wider than for dense accounts (mean σ 0.085, the lowest of the five flows), so telemetry sparsity does not by itself trigger extra exploration in this run. Example 2 also shows Stage 1 widening the search: no bundle fits \$628, so the engine returns over-budget options **with an explicit note** (720 valid combinations) and the 15 % discount is clamped to a 12.2 % margin.
 2. **Persuadable.** Composite uplift is positive and large, the gate is open, and the applied discount stays in the 8–15 % band (8.0 % and 13.6 %). Stage 2 lifts P(book) after discounting (e.g. 0.70 for the best bundle); margins stay at 16–20 %.
 3. **Sure Thing.** Composite uplift ≤ 0 → Budget-Saver arm masked (3/4 arms allowed), price at retail parity, margin 24–25 % kept instead of burnt on a hidden discount.
 4. **Guardrail stress.** No flight satisfies a Strict policy for either trip, so Stage 1 applies a **surfaced** policy exception ("no flight satisfies Strict policy; policy exception applied … showing policy exceptions for approval"). Every priced bundle still clears the 12 % floor; mean posterior std is 3–5× higher than in dense flows (0.32 / 0.54 vs ≈ 0.1), so these cases are marked as uncertain.
 5. **Online learning.** The booking+adoption event yields reward 7.79/event (margin + 1.5 adoption + 20 × predicted lift); after 50 replays the chosen arm's posterior mean rises 2.72 → 3.01 and its std shrinks. The decline yields reward −0.15; the mean falls 0.518 → 0.502. Std shrinkage is small (≈ 1–3 %) because the offline posterior is already built from ~42k events, which is the honest picture, not a demo artefact.
 
-**Overall scorecard** (shown at the top of the tab): 50/50 flow checks · min net margin across all flows 12.0 % (floor 12 %) ·
+**Overall scorecard** (shown at the top of the tab): 50/50 flow checks · min net margin across all flows 12.2 % (floor 12 %) ·
 best-policy DR value 2.40 vs logging 2.06 (**+16.6 %**; oracle 2.52) · 0 margin-floor / 0 discount-range violations across 180 audited bundles ·
-benchmark latency mean 278 ms / p95 311 ms (live flow mean ≈ 270 ms) · plus the stage-model table
+benchmark latency mean 269 ms / p95 290 ms (flow runs through the live API ≈ 390 ms mean: ten different accounts, Chromium and CUDA warm-up share the machine) · plus the stage-model table
 (Stage 1 AUC 0.679/0.662/0.639 · DCNv2 AUC 0.73, margin MAE 0.011 · CATE Spearman 0.95 (NDR) / 0.10 (adoption) · Qini 94 % of oracle ·
 cold-start regret 6,391 / 3,421 / 4,049 / 3,156 for random / ε-greedy / LinUCB / Neural-TS).
 
@@ -109,6 +109,13 @@ cold-start regret 6,391 / 3,421 / 4,049 / 3,156 for random / ε-greedy / LinUCB 
 
 ![End-to-end flows: Sure Thing](outputs/screenshots/tab6_flow_sure_thing.png)
 ![End-to-end flows: online learning](outputs/screenshots/tab6_flow_learning.png)
+
+## Presentation (`presentation/`)
+
+`presentation/B2B_Contextual_Bundling_NBA_Engine.pptx` (57 slides, PDF copy alongside) covers the high-level documentation, the detailed
+stage-by-stage flow, every model and a side-by-side comparison across the flows, overall / flow-level / stage-level metrics, the five
+scenario stories told with the Streamlit screenshots, and an appendix (API, formulas, configuration, verification, layout) plus a glossary
+with domain terms, ML terms and abbreviations. All numbers come from `outputs/metrics.json` and `GET /api/v1/flows`.
 
 ## Notes & deviations from the brief
 

@@ -312,7 +312,8 @@ with tabs[2]:
             st.altair_chart((ch.mark_rule(strokeWidth=3, opacity=0.8).encode(y=alt.Y("lo:Q", title="mean ± α·sd"), y2="hi:Q") +
                              ch.mark_point(filled=True, size=70).encode(y="mean:Q")).properties(height=230), use_container_width=True)
             ratio = sum(bd["ucb_sparse_vs_dense"]["Sparse telemetry"]["std"]) / max(sum(bd["ucb_sparse_vs_dense"]["Dense telemetry"]["std"]), 1e-9)
-            st.caption(f"Sparse-telemetry accounts carry {ratio:.2f}× the posterior width of dense accounts → more exploration.")
+            st.caption(f"Sparse-telemetry accounts carry {ratio:.2f}× the posterior width of dense accounts" +
+                       (" → more exploration." if ratio > 1.05 else " (about equal): sparsity does not widen exploration in this run."))
         st.markdown("##### Policy quality on held-out contexts (vs oracle)")
         show_df(pd.DataFrame([{"policy": k_, "greedy agrees w/ oracle best arm": f"{v['greedy_oracle_agreement']:.1%}",
                                     "RMSE vs true μ": round(v["rmse_vs_oracle_mu"], 3),

@@ -20,6 +20,13 @@ SHOTS = S.shot_dir
 WAIT = 90_000
 
 
+def snap(page, path):
+    """Screenshot only after Streamlit has finished re-running (stale elements are rendered faded while it runs)."""
+    page.locator('[data-testid="stStatusWidget"]').wait_for(state="hidden", timeout=WAIT)
+    page.wait_for_timeout(1200)
+    page.screenshot(path=str(path), full_page=True)
+
+
 def test_streamlit_command_center_end_to_end():
     for url in (f"{API}/health", f"{UI}/healthz"):
         try:
@@ -43,11 +50,11 @@ def test_streamlit_command_center_end_to_end():
         page.get_by_text("Top-3 contextual bundles").wait_for(timeout=WAIT)
         page.get_by_text("Executive justification").wait_for(timeout=WAIT)
         assert page.get_by_text("Package total (opaque)").count() >= 3
-        page.screenshot(path=str(SHOTS / "tab1_bundle_concierge.png"), full_page=True)
+        snap(page, SHOTS / "tab1_bundle_concierge.png")
         page.get_by_role("button", name="Send feedback to bandit").click()
         page.get_by_text(re.compile(r"Bandit updated")).wait_for(timeout=WAIT)
         assert page.locator('[data-testid="stException"]').count() == 0, "Streamlit exception on tab 1"
-        page.screenshot(path=str(SHOTS / "tab1_feedback_update.png"), full_page=True)
+        snap(page, SHOTS / "tab1_feedback_update.png")
 
         # ---- Tab 2..5
         checks = [("tab2_causal_uplift.png", "Causal Uplift & NDR Optimisation", "Persuadables vs Sure Things"),
@@ -65,12 +72,12 @@ def test_streamlit_command_center_end_to_end():
                 page.get_by_text(re.compile(r"chart\(s\) audited")).first.wait_for(timeout=WAIT)
             page.wait_for_timeout(1500)
             assert page.locator('[data-testid="stException"]').count() == 0, f"Streamlit exception on tab {i + 1}"
-            page.screenshot(path=str(SHOTS / shot), full_page=True)
+            snap(page, SHOTS / shot)
         # ---- Tab 6: end-to-end flows, one screenshot per flow
         page.set_viewport_size({"width": 1500, "height": 7600})          # flows tab is long; avoid clipped full-page shots
         tabs.nth(5).click()
         page.get_by_text("End-to-End Flows: scenarios").first.wait_for(timeout=WAIT)
-        page.get_by_text("Overall scorecard").wait_for(timeout=WAIT)
+        page.get_by_text("Overall scorecard", exact=True).wait_for(timeout=WAIT)
         flow_titles = [("cold_start", "Cold-start SMB with sparse telemetry", "A small account with almost no booking history"),
                        ("persuadable", "Persuadable mid-market / enterprise: opaque saver", "A data-rich account whose NDR"),
                        ("sure_thing", "Sure Thing: discount suppression", "An account that would renew and expand anyway"),
@@ -88,7 +95,7 @@ def test_streamlit_command_center_end_to_end():
             page.wait_for_timeout(1500)
             assert page.locator('[data-testid="stException"]').count() == 0, f"Streamlit exception on flow {key}"
             assert page.get_by_text("❌ FAIL").count() == 0, f"flow check failed in {key}"
-            page.screenshot(path=str(SHOTS / f"tab6_flow_{key}.png"), full_page=True)
+            snap(page, SHOTS / f"tab6_flow_{key}.png")
         assert not page.get_by_text(re.compile(r"Traceback|StreamlitAPIException")).count()
         browser.close()
     after = requests.get(f"{API}/health", timeout=10).json()["models"]["bandit_online_updates"]

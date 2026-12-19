@@ -22,9 +22,9 @@ REF_TRIP = {"origin": "NYC", "destination": "LON", "trip_duration_days": 4, "par
 
 FLOWS: List[dict] = [
     {"key": "cold_start", "title": "Cold-start SMB with sparse telemetry",
-     "story": "A small account with almost no booking history. Stage 3 must not over-trust the thin telemetry: the bandit posterior "
-              "stays wide, so the engine explores while the margin floor and policy still hold.",
-     "expect": "Sparse telemetry flagged, posterior width above the dense reference, margin floor intact."},
+     "story": "A small account with almost no booking history. Telemetry is shrunk toward the tier average, the bandit still has to "
+              "pick an arm, and the margin floor and budget handling must hold even when nothing fits the budget.",
+     "expect": "Sparse telemetry flagged, a bundle arm chosen with its uncertainty shown, margin floor intact, budget exceptions noted."},
     {"key": "persuadable", "title": "Persuadable mid-market / enterprise: opaque saver",
      "story": "A data-rich account whose NDR genuinely responds to a bundle. The uplift gate opens, the discount is applied inside "
               "the 8-15% opaque band and capped by the margin floor.",
