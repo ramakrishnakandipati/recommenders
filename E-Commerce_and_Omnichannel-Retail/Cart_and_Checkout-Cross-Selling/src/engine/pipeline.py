@@ -74,7 +74,8 @@ class CartCrossSellPipeline:
     # ------------------------------------------------------------------ main entry
     def recommend(self, cart_skus: list[str], fulfillment_mode: str = SHIP, store_id: str | None = None,
                   free_shipping_threshold: float | None = None, top_k: int | None = None, use_vlm_stylist: bool = False,
-                  rule_overrides: dict[str, Any] | None = None, debug: bool = False) -> dict[str, Any]:
+                  rule_overrides: dict[str, Any] | None = None, debug: bool = False,
+                  trace: bool = False) -> dict[str, Any]:
         """Real-time cross-sell for a cart. Raises :class:`RequestError` on invalid input."""
         t_start = time.perf_counter()
         cat, rc = self.cat, self.cfg
@@ -150,6 +151,13 @@ class CartCrossSellPipeline:
             "latency_ms": {"retrieval_ms": round(retrieval_ms, 2), "ranking_ms": round(ranking_ms, 2),
                            "rules_ms": round(rules_ms, 2), "vlm_ms": round(vlm_ms, 2),
                            "total_ms": round((time.perf_counter() - t_start) * 1000, 2)}}
+        if trace:  # full stage trace used by src/flows.py
+            out["trace"] = {
+                "candidate_skus": [cat.df.at[int(i), "sku_id"] for i in cand.ids], "candidate_sources": cand.sources,
+                "ranked_skus": [cat.df.at[i, "sku_id"] for i in ranked_ids], "ranked_probs": [float(prob[j]) for j in order],
+                "ranked_bridges": [bool(bridge[j]) for j in order],
+                "source_counts": {n: int(sum(n in s_ for s_ in cand.sources)) for n in ("PMI/Swing", "SASRec", "VisualCompat")},
+                "multi_source": int(sum(len(s_) > 1 for s_ in cand.sources))}
         if debug:
             out["ranked_top"] = [{"sku_id": cat.df.at[i, "sku_id"], "title": cat.df.at[i, "title"], "score": float(score[j]),
                                   "attach_prob": float(prob[j]), "price": float(price[j])} for i, j in

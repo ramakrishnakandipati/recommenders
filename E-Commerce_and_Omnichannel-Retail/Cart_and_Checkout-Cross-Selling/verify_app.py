@@ -134,7 +134,7 @@ def main() -> int:
                 try:
                     from streamlit.testing.v1 import AppTest
                     at = AppTest.from_file(str(ROOT / "src/ui/streamlit_app.py"), default_timeout=180).run()
-                    check("Streamlit script runs without exceptions", not at.exception and len(at.tabs) == 4,
+                    check("Streamlit script runs without exceptions", not at.exception and len(at.tabs) >= 5,
                           f"exceptions={[e.value for e in at.exception]}")
                 except Exception as exc:
                     check("Streamlit AppTest", False, repr(exc))

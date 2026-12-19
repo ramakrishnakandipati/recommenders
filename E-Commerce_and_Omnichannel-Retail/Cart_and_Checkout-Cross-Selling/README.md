@@ -39,10 +39,12 @@ flowchart LR
 ```bash
 pip install -r requirements.txt
 cp .env.example .env          # edit LOCAL_LLM_BASE_URL if your server is not on :1234
-python run_pipeline.py        # ~5.5 min on an RTX 3090 (use --quick for a smoke run)
+python run_pipeline.py        # ~7 min on an RTX 3090, 7 stages incl. end-to-end flows (--quick = smoke run, --flows-only = just stage 7)
 python verify_app.py          # pytest + Flask (VLM offline AND live) + Streamlit boot
 python -m src.api.app         # API on http://127.0.0.1:5055  (Swagger: /apidocs)
-streamlit run src/ui/streamlit_app.py
+streamlit run src/ui/streamlit_app.py     # 5 tabs incl. End-to-End Flows
+python scripts/capture_screenshots.py     # refresh outputs/screenshots/*.png
+python scripts/update_readme.py           # refresh the flows section of this README
 ```
 
 `.env` (VLM):
@@ -121,6 +123,137 @@ Optional body keys `rule_overrides` and `debug` power the Streamlit guardrail X-
 (`configs/config.yaml`). Rules run in order: cart dedupe -> BOPIS (`store_stock <= 0` dropped) -> substitute suppression
 (same `category_l3`, except multi-buy categories) -> price cap (`price > 0.45 x cart_total`, unless it bridges the free-shipping gap) -> max 2 per `category_l2`.
 
+<!-- FLOWS:START -->
+## End-to-end flows (Streamlit tab 2, `src/flows.py`)
+
+Four flows, two real held-out test baskets each (cart = basket prefix, **target** = the item the shopper actually added next). Every request is traced through four stages and judged against the target. Numbers below are generated from `outputs/metrics/flow_results.json` (`python run_pipeline.py --flows-only`, then `python scripts/update_readme.py`).
+
+```mermaid
+flowchart LR
+  C[Cart + mode + threshold] --> R1[1 Retrieval<br/>PMI/Swing + SASRec + Visual -> RRF 150]
+  R1 --> R2[2 Ranker<br/>P attach x margin^a x bridge boost -> top 50]
+  R2 --> R3[3 Guardrails<br/>dedupe, BOPIS, substitutes, price cap, L2 diversity]
+  R3 --> R4[4 Carousel + KPIs<br/>optional VLM stylist]
+  R1 -.target retrieved?.-> M[(stage metrics)]
+  R2 -.target rank?.-> M
+  R3 -.target blocked?.-> M
+  R4 -.target shown?.-> M
+```
+
+### Overall scorecard (3,750 test carts, live pipeline, each cart in its own fulfilment mode)
+
+| Stage | Metric | Value |
+|---|---|---|
+| 1 Retrieval | target in the 150 candidates | **81.7%** |
+| 1 Retrieval | multi-source candidates / cart (agreement between retrievers) | 47.5 |
+| 2 Ranking | target in ranker top-10 / top-50 | **38.2%** / 73.1% |
+| 2 Ranking | mean top-1 attach probability | 8.7% |
+| 3 Guardrails | mean funnel (ranked -> carousel) | 50 -> 48.9 (BOPIS) -> 42.9 (substitutes) -> 32.3 (price cap) -> 4.0 (diversity) |
+| 3 Guardrails | target blocked by a rule | 55.2% |
+| 4 Carousel | target in the 6-slot carousel | **15.2%** |
+| 4 Carousel | expected attach rate / AOV lift / margin lift | 14.5% / +$6.76 / +$2.97 |
+| End-to-end | latency p50 / p95 (no VLM) | 16.4 / 18.5 ms |
+
+All 8 hand-traced examples: target retrieved 100.0%, target shown in the carousel 75.0% (the two guardrail examples deliberately show a target being blocked).
+
+![flow metrics](outputs/plots/flow_metrics.png)
+
+### Flow 1: Free-shipping bridge
+
+A ship-to-home cart sits just below the free-shipping threshold. The ranker boosts items that close the gap (score x (1 + beta)) so the shopper can add one item and unlock free delivery.
+
+Population (616 carts): retrieved **88.1%**, ranker top-10 **44.6%**, blocked by rules 62.0%, carousel **16.4%**, 3.25 free-shipping bridges per carousel, p50 16.4 ms.
+
+| Example | Cart -> target | Retrieval | Ranking | Guardrails | Carousel & KPIs |
+|---|---|---|---|---|---|
+| Example 1: boho cart $64, $11 from free shipping<br>SHIP_TO_HOME, threshold $75 | Maxi Dress $64 -> **Sandals $60** | 93 candidates (32 multi-source); target RRF rank 1 | top-1 P 20.0%; target rank 1 -> **1**; 50 bridging in top-50 | 50 -> 6; drops: DIVERSITY_CAP_L2 31; target blocked: no | target shown: **True** (pos 1); AOV $64 -> $85, attach 33.6%, margin +$10.12; 17 ms |
+| Example 2: cozy home cart $37, $13 from free shipping<br>SHIP_TO_HOME, threshold $50 | Throw Pillow $12 + Scented Candle $25 -> **Table Lamp $60** | 113 candidates (55 multi-source); target RRF rank 1 | top-1 P 5.2%; target rank 1 -> **4**; 50 bridging in top-50 | 50 -> 4; drops: DIVERSITY_CAP_L2 46; target blocked: no | target shown: **True** (pos 4); AOV $37 -> $44, attach 15.3%, margin +$2.85; 16 ms |
+
+
+### Flow 2: BOPIS store parity
+
+The shopper picks up in store. Strong candidates that are out of stock at that store must never be shown; every drop is logged with a reason code.
+
+Population (1,133 carts): retrieved **81.3%**, ranker top-10 **38.1%**, blocked by rules 54.8%, carousel **14.5%**, 0.76 free-shipping bridges per carousel, p50 16.4 ms.
+
+| Example | Cart -> target | Retrieval | Ranking | Guardrails | Carousel & KPIs |
+|---|---|---|---|---|---|
+| Example 1: STORE_103 pickup, audio cart<br>BOPIS @ STORE_103, threshold $75 | Headphones $168 -> **Headphone Case $14** | 106 candidates (51 multi-source); target RRF rank 12 | top-1 P 14.6%; target rank 12 -> **3**; 0 bridging in top-50 | 50 -> 2; drops: BOPIS_STORE_OUT_OF_STOCK 2, PRICE_ANCHOR_CAP 14, DIVERSITY_CAP_L2 32; target blocked: no | target shown: **True** (pos 2); AOV $168 -> $172, attach 19.0%, margin +$0.57; 17 ms |
+| Example 2: STORE_101 pickup, lighting cart<br>BOPIS @ STORE_101, threshold $75 | Floor Lamp $104 + Smart Bulb $10 -> **Throw Pillow $17** | 91 candidates (62 multi-source); target RRF rank 2 | top-1 P 12.2%; target rank 2 -> **3**; 0 bridging in top-50 | 50 -> 4; drops: BOPIS_STORE_OUT_OF_STOCK 3, SUBSTITUTE_SAME_CATEGORY 1, PRICE_ANCHOR_CAP 11, DIVERSITY_CAP_L2 31; target blocked: no | target shown: **True** (pos 2); AOV $115 -> $120, attach 15.3%, margin +$2.20; 17 ms |
+
+
+### Flow 3: Substitute suppression & price anchoring
+
+High-scoring candidates that duplicate a cart item (same category_l3) or whose price anchors above 0.45 x cart total are removed unless they bridge free shipping.
+
+Population (3,750 carts): retrieved **81.7%**, ranker top-10 **38.2%**, blocked by rules 55.2%, carousel **15.2%**, 0.76 free-shipping bridges per carousel, p50 16.4 ms.
+
+| Example | Cart -> target | Retrieval | Ranking | Guardrails | Carousel & KPIs |
+|---|---|---|---|---|---|
+| Example 1: substitute suppression (mobile)<br>BOPIS @ STORE_104, threshold $50 | Screen Protector $20 + Wall Charger $30 + Sneakers $84 + Headphone Case $15 -> **USB Cable $7** | 150 candidates (38 multi-source); target RRF rank 122 | top-1 P 5.2%; target rank 122 -> **38**; 0 bridging in top-50 | 50 -> 4; drops: BOPIS_STORE_OUT_OF_STOCK 6, SUBSTITUTE_SAME_CATEGORY 4, PRICE_ANCHOR_CAP 6, DIVERSITY_CAP_L2 30; target blocked: DIVERSITY_CAP_L2 | target shown: **False** (pos None); AOV $148 -> $153, attach 12.1%, margin +$0.97; 19 ms |
+| Example 2: price anchoring (boho)<br>SHIP_TO_HOME, threshold $50 | Maxi Dress $60 -> **Sandals $33** | 100 candidates (35 multi-source); target RRF rank 2 | top-1 P 9.8%; target rank 2 -> **10**; 0 bridging in top-50 | 50 -> 4; drops: PRICE_ANCHOR_CAP 46; target blocked: PRICE_ANCHOR_CAP | target shown: **False** (pos None); AOV $60 -> $61, attach 3.3%, margin +$0.43; 17 ms |
+
+
+### Flow 4: Complete the Look with the VLM stylist
+
+Cart images and the final carousel go to qwen3-vl-30b-a3b-instruct, which returns a headline, one-sentence rationale per item and a visual-harmony score. If the server is down a deterministic template is used.
+
+Population (3,750 carts): retrieved **81.7%**, ranker top-10 **38.2%**, blocked by rules 55.2%, carousel **15.2%**, 0.76 free-shipping bridges per carousel, p50 16.4 ms.
+
+| Example | Cart -> target | Retrieval | Ranking | Guardrails | Carousel & KPIs |
+|---|---|---|---|---|---|
+| Example 1: boho<br>SHIP_TO_HOME, threshold $50 | Maxi Dress $125 + Sandals $43 + Tote Bag $69 + Bracelet $46 + Sunglasses $75 -> **Denim Jacket $85** | 144 candidates (37 multi-source); target RRF rank 2 | top-1 P 3.0%; target rank 2 -> **1**; 0 bridging in top-50 | 50 -> 6; drops: SUBSTITUTE_SAME_CATEGORY 24, DIVERSITY_CAP_L2 8; target blocked: no | target shown: **True** (pos 1); AOV $358 -> $363, attach 11.4%, margin +$3.19; 18 ms |
+| Example 2: espresso<br>SHIP_TO_HOME, threshold $100 | Milk Frother $26 + Descaling Tablets $12 + Coffee Beans $14 -> **Mug Set $21** | 111 candidates (58 multi-source); target RRF rank 14 | top-1 P 5.2%; target rank 14 -> **1**; 10 bridging in top-50 | 50 -> 2; drops: PRICE_ANCHOR_CAP 13, DIVERSITY_CAP_L2 35; target blocked: no | target shown: **True** (pos 1); AOV $52 -> $53, attach 10.1%, margin +$0.73; 17 ms |
+
+* **Example 1: boho** - VLM headline *"Boho Essentials for a Warm-Weather Look"*, harmony 9/10, source `cache:vlm`, VLM 1 ms (first call; later calls are cached).
+* **Example 2: espresso** - VLM headline *"Warm & Earthy Morning Brew Bundle"*, harmony 8/10, source `cache:vlm`, VLM 0 ms (first call; later calls are cached).
+
+### Streamlit screenshots (`outputs/screenshots/`)
+
+Regenerate with `python scripts/capture_screenshots.py` (Playwright, headless).
+
+**Tab 1 - live cart with attach probabilities, source tags and free-shipping badges**
+
+![01_live_cart_checkout](outputs/screenshots/01_live_cart_checkout.png)
+
+**Tab 1 - one-click BOPIS Store #102 tech scenario**
+
+![02_live_cart_bopis_scenario](outputs/screenshots/02_live_cart_bopis_scenario.png)
+
+**Tab 2 - End-to-End Flows: scorecard, population funnel, free-shipping example**
+
+![03_flows_overview_free_shipping](outputs/screenshots/03_flows_overview_free_shipping.png)
+
+**Flow 2 - BOPIS store parity, example 1**
+
+![04_flow_bopis_example1](outputs/screenshots/04_flow_bopis_example1.png)
+
+**Flow 3 - substitute suppression**
+
+![05_flow_substitute_example1](outputs/screenshots/05_flow_substitute_example1.png)
+
+**Flow 3 - price anchoring**
+
+![06_flow_substitute_example2](outputs/screenshots/06_flow_substitute_example2.png)
+
+**Flow 4 - Complete the Look with the live qwen3-vl stylist**
+
+![07_flow_complete_example1](outputs/screenshots/07_flow_complete_example1.png)
+
+**Tab 3 - Rules & Guardrail X-Ray**
+
+![08_rules_guardrail_xray](outputs/screenshots/08_rules_guardrail_xray.png)
+
+**Tab 4 - Model & Graph Explorer**
+
+![09_model_graph_explorer](outputs/screenshots/09_model_graph_explorer.png)
+
+**Tab 5 - Evaluation & GPU telemetry**
+
+![10_evaluation_gpu_telemetry](outputs/screenshots/10_evaluation_gpu_telemetry.png)
+
+<!-- FLOWS:END -->
+
 ## Layout
 
 ```
@@ -129,11 +262,13 @@ src/utils   device.py (CUDA, AMP, telemetry, logging)  metrics.py  paths.py
 src/data    generate_synthetic.py  dataset.py
 src/models  co_visitation.py  visual_compat.py  sasrec.py  retrieval.py (hybrid RRF)  ranker.py
 src/engine  rules_engine.py  vlm_stylist.py  pipeline.py  evaluation.py
+src/flows.py (4 traced flows x 2 examples + population stage metrics)
+scripts/    capture_screenshots.py  update_readme.py
 src/api/app.py   src/ui/streamlit_app.py   tests/
 ```
 
 ## Verification
 
-`python verify_app.py` runs pytest (12 tests), boots Flask twice (VLM forced offline -> template fallback; VLM live ->
+`python verify_app.py` runs pytest (13 tests), boots Flask twice (VLM forced offline -> template fallback; VLM live ->
 `source=vlm`), checks SHIP_TO_HOME and BOPIS payloads, then boots Streamlit headless and executes the app script with
 `streamlit.testing`. Last run: 21/21 checks passed.

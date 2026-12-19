@@ -91,7 +91,7 @@ class VLMStylist:
         """Return ``{headline, item_explanations, visual_harmony_score, source, latency_ms}`` (cached by cart/recs)."""
         t0 = time.time()
         key = self.cache_key(cart, recs)
-        hit = self.mem.get(key) or self._disk_cache().get(key)
+        hit = None if self.force_offline else (self.mem.get(key) or self._disk_cache().get(key))  # forced-offline = deterministic template
         if hit:
             self.mem[key] = hit
             return {**hit, "source": "cache:" + hit["source"], "latency_ms": (time.time() - t0) * 1000}

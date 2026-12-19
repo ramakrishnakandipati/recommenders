@@ -60,14 +60,27 @@ def _plots(hist: dict[str, Any], rk: dict[str, Any], ranker: AttachRanker, metri
     fig.tight_layout(); fig.savefig(PLOT_DIR / "benchmark.png", dpi=120); plt.close(fig)
 
 
+def run_flow_stage() -> None:
+    """Stage 7: four end-to-end flows (2 examples each) with per-stage metrics -> outputs/metrics/flow_results.json."""
+    from src.engine.pipeline import CartCrossSellPipeline
+    from src.flows import flow_plot, run_flows
+    log.info("=== 7/7 end-to-end flows ===")
+    res = run_flows(CartCrossSellPipeline())
+    flow_plot(res, PLOT_DIR / "flow_metrics.png")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--skip-data", action="store_true", help="reuse existing parquet/images")
     ap.add_argument("--reuse-models", action="store_true", help="reuse trained graph/visual/SASRec; retrain ranker + evaluate only")
+    ap.add_argument("--flows-only", action="store_true", help="only (re)run the end-to-end flows on the trained artifacts")
     ap.add_argument("--quick", action="store_true", help="fewer epochs / carts (smoke run)")
     ap.add_argument("--max-test-carts", type=int, default=None)
     args = ap.parse_args()
     cfg = load_config()
+    if args.flows_only:
+        run_flow_stage()
+        return
     if args.quick:
         cfg["sasrec"]["epochs"], cfg["visual"]["epochs"] = 5, 5
         args.max_test_carts = args.max_test_carts or 800
@@ -154,6 +167,7 @@ def main() -> None:
         r = metrics["models"][m]
         print(f"{m:44s} {r['HitRate@5']:.3f}  {r['HitRate@10']:.3f}  {r['NDCG@10']:.3f}   {r['CategoryHitRate@10']:.3f}    {r['Complementarity_Score']:.3f}  {r['Simulated_AOV_Lift_%']:.2f}")
     log.info("timings: %s", {k: round(v, 1) for k, v in timings.items()})
+    run_flow_stage()
 
 
 if __name__ == "__main__":

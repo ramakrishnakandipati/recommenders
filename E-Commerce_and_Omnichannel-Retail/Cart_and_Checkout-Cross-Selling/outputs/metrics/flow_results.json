@@ -1,0 +1,3123 @@
+{
+  "generated": "2026-12-19 12:38:18",
+  "flows": [
+    {
+      "id": "free_shipping",
+      "title": "Free-shipping bridge",
+      "description": "A ship-to-home cart sits just below the free-shipping threshold. The ranker boosts items that close the gap (score x (1 + beta)) so the shopper can add one item and unlock free delivery.",
+      "focus": "ranking",
+      "population": {
+        "n_carts": 616,
+        "retrieval": {
+          "target_recall@150": 0.8814935064935064,
+          "mean_multi_source_candidates": 48.464285714285715,
+          "mean_ms": 5.911915584415585
+        },
+        "ranking": {
+          "target_hit@10": 0.44642857142857145,
+          "target_hit@50": 0.7987012987012987,
+          "mean_top1_attach_prob": 0.09318636363636364,
+          "mean_bridging_in_ranked": 28.616883116883116,
+          "mean_ms": 9.980405844155845
+        },
+        "rules": {
+          "mean_funnel": {
+            "retrieved": 110.1,
+            "ranked": 50.0,
+            "after_dedupe": 50.0,
+            "after_bopis": 50.0,
+            "after_substitute": 48.8,
+            "after_price_cap": 34.7,
+            "final": 3.8
+          },
+          "drops_per_cart": {
+            "SUBSTITUTE_SAME_CATEGORY": 1.2,
+            "PRICE_ANCHOR_CAP": 14.07,
+            "DIVERSITY_CAP_L2": 27.61
+          },
+          "target_blocked_rate": 0.6201298701298701,
+          "mean_ms": 0.7340746753246754
+        },
+        "carousel": {
+          "target_hit@6": 0.16396103896103897,
+          "mean_expected_attach_rate": 0.1473525974025974,
+          "mean_expected_aov_lift_usd": 7.911136363636364,
+          "mean_expected_margin_lift_usd": 3.1917694805194805,
+          "mean_bridging_in_carousel": 3.2451298701298703,
+          "p50_total_ms": 16.415,
+          "p95_total_ms": 18.3875
+        }
+      },
+      "examples": [
+        {
+          "label": "Example 1: boho cart $64, $11 from free shipping",
+          "why": "The shopper actually added a $60 item that closed the $11 gap.",
+          "session_theme": "boho",
+          "fulfillment_mode": "SHIP_TO_HOME",
+          "store_id": null,
+          "free_shipping_threshold": 75.0,
+          "cart": [
+            {
+              "sku_id": "SKU_0329",
+              "title": "Atelier Lane Olive Maxi Dress",
+              "category_l3": "Maxi Dress",
+              "price": 64.3,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0329.png"
+            }
+          ],
+          "target": {
+            "sku_id": "SKU_0520",
+            "title": "Stride Burgundy Sandals",
+            "category_l3": "Sandals",
+            "price": 59.62,
+            "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0520.png"
+          },
+          "stages": {
+            "retrieval": {
+              "n_candidates": 93,
+              "source_counts": {
+                "PMI/Swing": 10,
+                "SASRec": 60,
+                "VisualCompat": 60
+              },
+              "multi_source": 32,
+              "target_in_candidates": true,
+              "target_rrf_rank": 1,
+              "ms": 5.3
+            },
+            "ranking": {
+              "n_ranked": 50,
+              "top1_attach_prob": 0.2,
+              "mean_top10_attach_prob": 0.0575,
+              "bridging_in_ranked": 50,
+              "target_ranker_rank": 1,
+              "rank_gain_vs_rrf": 0,
+              "ms": 10.14
+            },
+            "rules": {
+              "funnel": {
+                "retrieved": 93,
+                "ranked": 50,
+                "after_dedupe": 50,
+                "after_bopis": 50,
+                "after_substitute": 50,
+                "after_price_cap": 50,
+                "final": 6
+              },
+              "drops_by_reason": {
+                "DIVERSITY_CAP_L2": 31
+              },
+              "n_dropped": 31,
+              "target_blocked_by": null,
+              "ms": 0.56
+            },
+            "carousel": {
+              "n_final": 6,
+              "target_in_carousel": true,
+              "target_position": 1,
+              "bridging_in_carousel": 6,
+              "kpis": {
+                "cart_total": 64.3,
+                "distance_to_free_shipping": 10.7,
+                "projected_new_aov": 84.98,
+                "expected_aov_lift": 20.68,
+                "expected_attach_rate": 0.3363,
+                "expected_margin_lift": 10.12
+              },
+              "total_ms": 16.73
+            }
+          },
+          "recommendations": [
+            {
+              "sku_id": "SKU_0520",
+              "title": "Stride Burgundy Sandals",
+              "brand": "Stride",
+              "category_l2": "Casual Shoes",
+              "category_l3": "Sandals",
+              "color": "Burgundy",
+              "style_tag": "Minimalist",
+              "price": 59.619998931884766,
+              "margin_pct": 0.4269999861717224,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0520.png",
+              "attach_prob": 0.2,
+              "score": 0.58402,
+              "expected_aov_lift": 11.924,
+              "expected_margin_lift": 5.0915,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0526",
+              "title": "Hearth Sole Grey Sandals",
+              "brand": "Hearth Sole",
+              "category_l2": "Casual Shoes",
+              "category_l3": "Sandals",
+              "color": "Grey",
+              "style_tag": "Boho",
+              "price": 35.70000076293945,
+              "margin_pct": 0.3930000066757202,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0526.png",
+              "attach_prob": 0.09788,
+              "score": 0.24627,
+              "expected_aov_lift": 3.4943,
+              "expected_margin_lift": 1.3733,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0575",
+              "title": "Gilded Thread Tan Tote Bag",
+              "brand": "Gilded Thread",
+              "category_l2": "Bags",
+              "category_l3": "Tote Bag",
+              "color": "Tan",
+              "style_tag": "Boho",
+              "price": 68.91000366210938,
+              "margin_pct": 0.7020000219345093,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0575.png",
+              "attach_prob": 0.05187,
+              "score": 0.17784,
+              "expected_aov_lift": 3.5746,
+              "expected_margin_lift": 2.5094,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0571",
+              "title": "Mesa Mustard Tote Bag",
+              "brand": "Mesa",
+              "category_l2": "Bags",
+              "category_l3": "Tote Bag",
+              "color": "Mustard",
+              "style_tag": "Boho",
+              "price": 55.630001068115234,
+              "margin_pct": 0.718999981880188,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0571.png",
+              "attach_prob": 0.02142,
+              "score": 0.07003,
+              "expected_aov_lift": 1.1917,
+              "expected_margin_lift": 0.8568,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0050",
+              "title": "Atelier Lane Burgundy Denim Jacket",
+              "brand": "Atelier Lane",
+              "category_l2": "Outerwear",
+              "category_l3": "Denim Jacket",
+              "color": "Burgundy",
+              "style_tag": "Boho",
+              "price": 84.83000183105469,
+              "margin_pct": 0.5450000166893005,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0050.png",
+              "attach_prob": 0.00444,
+              "score": 0.01505,
+              "expected_aov_lift": 0.3767,
+              "expected_margin_lift": 0.2053,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0719",
+              "title": "Oak & Ember Grey Silk Scarf",
+              "brand": "Oak & Ember",
+              "category_l2": "Scarves & Socks",
+              "category_l3": "Silk Scarf",
+              "color": "Grey",
+              "style_tag": "Boho",
+              "price": 26.610000610351562,
+              "margin_pct": 0.7070000171661377,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0719.png",
+              "attach_prob": 0.00444,
+              "score": 0.01202,
+              "expected_aov_lift": 0.1182,
+              "expected_margin_lift": 0.0835,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            }
+          ],
+          "audit_log": [
+            {
+              "sku_id": "SKU_0522",
+              "title": "Stride Coral Sandals",
+              "score": 0.14683,
+              "price": 49.290000915527344,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0517",
+              "title": "Stride Burgundy Sandals",
+              "score": 0.13714,
+              "price": 38.869998931884766,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0510",
+              "title": "Hearth Sole Brown Sandals",
+              "score": 0.08396,
+              "price": 42.650001525878906,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0509",
+              "title": "Cobbler's Row Black Sandals",
+              "score": 0.08071,
+              "price": 44.33000183105469,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0579",
+              "title": "Oak & Ember White Tote Bag",
+              "score": 0.06547,
+              "price": 46.09000015258789,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Bags'"
+            },
+            {
+              "sku_id": "SKU_0565",
+              "title": "Gilded Thread Navy Tote Bag",
+              "score": 0.06254,
+              "price": 51.779998779296875,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Bags'"
+            },
+            {
+              "sku_id": "SKU_0516",
+              "title": "Stride Emerald Sandals",
+              "score": 0.05913,
+              "price": 61.939998626708984,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0523",
+              "title": "Stride Cobalt Sandals",
+              "score": 0.05275,
+              "price": 24.3799991607666,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0585",
+              "title": "Mesa Rust Tote Bag",
+              "score": 0.04297,
+              "price": 41.5,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Bags'"
+            },
+            {
+              "sku_id": "SKU_0504",
+              "title": "Cobbler's Row Brown Sandals",
+              "score": 0.03865,
+              "price": 37.400001525878906,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0515",
+              "title": "Hearth Sole Tan Sandals",
+              "score": 0.03851,
+              "price": 40.970001220703125,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0587",
+              "title": "Oak & Ember Black Tote Bag",
+              "score": 0.03793,
+              "price": 62.56999969482422,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Bags'"
+            },
+            {
+              "sku_id": "SKU_0506",
+              "title": "Cobbler's Row Terracotta Sandals",
+              "score": 0.03785,
+              "price": 33.400001525878906,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0519",
+              "title": "Stride Brown Sandals",
+              "score": 0.03391,
+              "price": 30.530000686645508,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Casual Shoes'"
+            },
+            {
+              "sku_id": "SKU_0586",
+              "title": "Oak & Ember Burgundy Tote Bag",
+              "score": 0.03344,
+              "price": 38.61000061035156,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Bags'"
+            }
+          ],
+          "styling": null,
+          "latency_ms": {
+            "retrieval_ms": 5.3,
+            "ranking_ms": 10.14,
+            "rules_ms": 0.56,
+            "vlm_ms": 0.0,
+            "total_ms": 16.73
+          },
+          "ranked_preview": [
+            [
+              "SKU_0520",
+              0.2
+            ],
+            [
+              "SKU_0526",
+              0.0979
+            ],
+            [
+              "SKU_0575",
+              0.0519
+            ],
+            [
+              "SKU_0522",
+              0.0519
+            ],
+            [
+              "SKU_0517",
+              0.0519
+            ],
+            [
+              "SKU_0510",
+              0.0296
+            ],
+            [
+              "SKU_0509",
+              0.0296
+            ],
+            [
+              "SKU_0571",
+              0.0214
+            ],
+            [
+              "SKU_0579",
+              0.0214
+            ],
+            [
+              "SKU_0565",
+              0.0193
+            ]
+          ]
+        },
+        {
+          "label": "Example 2: cozy home cart $37, $13 from free shipping",
+          "why": "The shopper actually added a $60 item that closed the $13 gap.",
+          "session_theme": "cozy_home",
+          "fulfillment_mode": "SHIP_TO_HOME",
+          "store_id": null,
+          "free_shipping_threshold": 50.0,
+          "cart": [
+            {
+              "sku_id": "SKU_0934",
+              "title": "Kiln & Kettle Grey Throw Pillow",
+              "category_l3": "Throw Pillow",
+              "price": 12.2,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0934.png"
+            },
+            {
+              "sku_id": "SKU_0987",
+              "title": "Brewline Terracotta Scented Candle",
+              "category_l3": "Scented Candle",
+              "price": 24.56,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0987.png"
+            }
+          ],
+          "target": {
+            "sku_id": "SKU_1047",
+            "title": "Casa Nova Blush Table Lamp",
+            "category_l3": "Table Lamp",
+            "price": 59.9,
+            "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1047.png"
+          },
+          "stages": {
+            "retrieval": {
+              "n_candidates": 113,
+              "source_counts": {
+                "PMI/Swing": 65,
+                "SASRec": 60,
+                "VisualCompat": 60
+              },
+              "multi_source": 55,
+              "target_in_candidates": true,
+              "target_rrf_rank": 1,
+              "ms": 5.03
+            },
+            "ranking": {
+              "n_ranked": 50,
+              "top1_attach_prob": 0.0519,
+              "mean_top10_attach_prob": 0.0331,
+              "bridging_in_ranked": 50,
+              "target_ranker_rank": 4,
+              "rank_gain_vs_rrf": -3,
+              "ms": 10.06
+            },
+            "rules": {
+              "funnel": {
+                "retrieved": 113,
+                "ranked": 50,
+                "after_dedupe": 50,
+                "after_bopis": 50,
+                "after_substitute": 50,
+                "after_price_cap": 50,
+                "final": 4
+              },
+              "drops_by_reason": {
+                "DIVERSITY_CAP_L2": 46
+              },
+              "n_dropped": 46,
+              "target_blocked_by": null,
+              "ms": 0.8
+            },
+            "carousel": {
+              "n_final": 4,
+              "target_in_carousel": true,
+              "target_position": 4,
+              "bridging_in_carousel": 4,
+              "kpis": {
+                "cart_total": 36.76,
+                "distance_to_free_shipping": 13.24,
+                "projected_new_aov": 43.65,
+                "expected_aov_lift": 6.89,
+                "expected_attach_rate": 0.1535,
+                "expected_margin_lift": 2.85
+              },
+              "total_ms": 16.46
+            }
+          },
+          "recommendations": [
+            {
+              "sku_id": "SKU_1018",
+              "title": "Brewline Mustard Ceramic Vase",
+              "brand": "Brewline",
+              "category_l2": "Living",
+              "category_l3": "Ceramic Vase",
+              "color": "Mustard",
+              "style_tag": "Minimalist",
+              "price": 38.41999816894531,
+              "margin_pct": 0.38100001215934753,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1018.png",
+              "attach_prob": 0.05187,
+              "score": 0.1319,
+              "expected_aov_lift": 1.993,
+              "expected_margin_lift": 0.7593,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_1011",
+              "title": "Hearthstone Cobalt Ceramic Vase",
+              "brand": "Hearthstone",
+              "category_l2": "Living",
+              "category_l3": "Ceramic Vase",
+              "color": "Cobalt",
+              "style_tag": "Boho",
+              "price": 18.239999771118164,
+              "margin_pct": 0.47099998593330383,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1011.png",
+              "attach_prob": 0.05187,
+              "score": 0.11545,
+              "expected_aov_lift": 0.9462,
+              "expected_margin_lift": 0.4456,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_1039",
+              "title": "Brewline Tan Table Lamp",
+              "brand": "Brewline",
+              "category_l2": "Lighting",
+              "category_l3": "Table Lamp",
+              "color": "Tan",
+              "style_tag": "Boho",
+              "price": 73.48999786376953,
+              "margin_pct": 0.43299999833106995,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1039.png",
+              "attach_prob": 0.02959,
+              "score": 0.09137,
+              "expected_aov_lift": 2.1747,
+              "expected_margin_lift": 0.9416,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_1047",
+              "title": "Casa Nova Blush Table Lamp",
+              "brand": "Casa Nova",
+              "category_l2": "Lighting",
+              "category_l3": "Table Lamp",
+              "color": "Blush",
+              "style_tag": "Boho",
+              "price": 59.900001525878906,
+              "margin_pct": 0.39800000190734863,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1047.png",
+              "attach_prob": 0.02959,
+              "score": 0.085,
+              "expected_aov_lift": 1.7725,
+              "expected_margin_lift": 0.7055,
+              "bridges_free_shipping": true,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            }
+          ],
+          "audit_log": [
+            {
+              "sku_id": "SKU_1016",
+              "title": "Kiln & Kettle Brown Ceramic Vase",
+              "score": 0.08003,
+              "price": 36.2400016784668,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1031",
+              "title": "Hearthstone Teal Table Lamp",
+              "score": 0.07449,
+              "price": 67.41000366210938,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Lighting'"
+            },
+            {
+              "sku_id": "SKU_1029",
+              "title": "Hearthstone Grey Table Lamp",
+              "score": 0.07372,
+              "price": 66.22000122070312,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Lighting'"
+            },
+            {
+              "sku_id": "SKU_1012",
+              "title": "Brewline Sage Ceramic Vase",
+              "score": 0.06966,
+              "price": 21.209999084472656,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1010",
+              "title": "Casa Nova Sky Blue Ceramic Vase",
+              "score": 0.06493,
+              "price": 19.139999389648438,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1014",
+              "title": "Brewline Rust Ceramic Vase",
+              "score": 0.06417,
+              "price": 17.059999465942383,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1009",
+              "title": "Casa Nova Black Ceramic Vase",
+              "score": 0.06099,
+              "price": 33.529998779296875,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1035",
+              "title": "Casa Nova Sky Blue Table Lamp",
+              "score": 0.05875,
+              "price": 44.0099983215332,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Lighting'"
+            },
+            {
+              "sku_id": "SKU_1002",
+              "title": "Hearthstone Sky Blue Ceramic Vase",
+              "score": 0.05808,
+              "price": 47.06999969482422,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1020",
+              "title": "Casa Nova Mustard Ceramic Vase",
+              "score": 0.05601,
+              "price": 40.90999984741211,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1017",
+              "title": "Brewline Terracotta Ceramic Vase",
+              "score": 0.05115,
+              "price": 21.15999984741211,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1004",
+              "title": "Hearthstone Burgundy Ceramic Vase",
+              "score": 0.03743,
+              "price": 44.630001068115234,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1013",
+              "title": "Kiln & Kettle Navy Ceramic Vase",
+              "score": 0.03599,
+              "price": 31.170000076293945,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            },
+            {
+              "sku_id": "SKU_1038",
+              "title": "Casa Nova Navy Table Lamp",
+              "score": 0.03516,
+              "price": 55.130001068115234,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Lighting'"
+            },
+            {
+              "sku_id": "SKU_1022",
+              "title": "Hearthstone Coral Ceramic Vase",
+              "score": 0.03152,
+              "price": 23.59000015258789,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Living'"
+            }
+          ],
+          "styling": null,
+          "latency_ms": {
+            "retrieval_ms": 5.03,
+            "ranking_ms": 10.06,
+            "rules_ms": 0.8,
+            "vlm_ms": 0.0,
+            "total_ms": 16.46
+          },
+          "ranked_preview": [
+            [
+              "SKU_1018",
+              0.0519
+            ],
+            [
+              "SKU_1011",
+              0.0519
+            ],
+            [
+              "SKU_1039",
+              0.0296
+            ],
+            [
+              "SKU_1047",
+              0.0296
+            ],
+            [
+              "SKU_1016",
+              0.0296
+            ],
+            [
+              "SKU_1031",
+              0.0246
+            ],
+            [
+              "SKU_1029",
+              0.0246
+            ],
+            [
+              "SKU_1012",
+              0.0296
+            ],
+            [
+              "SKU_1010",
+              0.0296
+            ],
+            [
+              "SKU_1014",
+              0.0296
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bopis",
+      "title": "BOPIS store parity",
+      "description": "The shopper picks up in store. Strong candidates that are out of stock at that store must never be shown; every drop is logged with a reason code.",
+      "focus": "rules",
+      "population": {
+        "n_carts": 1133,
+        "retrieval": {
+          "target_recall@150": 0.8128861429832304,
+          "mean_multi_source_candidates": 47.37157987643425,
+          "mean_ms": 5.472930273609885
+        },
+        "ranking": {
+          "target_hit@10": 0.38128861429832306,
+          "target_hit@50": 0.7246248896734334,
+          "mean_top1_attach_prob": 0.08883671668137687,
+          "mean_bridging_in_ranked": 6.444836716681377,
+          "mean_ms": 9.931915269196823
+        },
+        "rules": {
+          "mean_funnel": {
+            "retrieved": 117.6,
+            "ranked": 50.0,
+            "after_dedupe": 50.0,
+            "after_bopis": 46.3,
+            "after_substitute": 41.0,
+            "after_price_cap": 31.3,
+            "final": 4.0
+          },
+          "drops_per_cart": {
+            "BOPIS_STORE_OUT_OF_STOCK": 3.68,
+            "SUBSTITUTE_SAME_CATEGORY": 5.29,
+            "PRICE_ANCHOR_CAP": 9.7,
+            "DIVERSITY_CAP_L2": 23.1
+          },
+          "target_blocked_rate": 0.5481023830538394,
+          "mean_ms": 0.7270255957634598
+        },
+        "carousel": {
+          "target_hit@6": 0.14474845542806708,
+          "mean_expected_attach_rate": 0.14648252427184466,
+          "mean_expected_aov_lift_usd": 6.742294792586055,
+          "mean_expected_margin_lift_usd": 2.977775816416593,
+          "mean_bridging_in_carousel": 0.7555163283318623,
+          "p50_total_ms": 16.38,
+          "p95_total_ms": 18.487999999999996
+        }
+      },
+      "examples": [
+        {
+          "label": "Example 1: STORE_103 pickup, audio cart",
+          "why": "2 strong candidate(s) were out of stock at STORE_103.",
+          "session_theme": "audio",
+          "fulfillment_mode": "BOPIS",
+          "store_id": "STORE_103",
+          "free_shipping_threshold": 75.0,
+          "cart": [
+            {
+              "sku_id": "SKU_1269",
+              "title": "Voltix Terracotta Headphones",
+              "category_l3": "Headphones",
+              "price": 168.21,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1269.png"
+            }
+          ],
+          "target": {
+            "sku_id": "SKU_1329",
+            "title": "Pulsar Blush Headphone Case",
+            "category_l3": "Headphone Case",
+            "price": 14.3,
+            "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1329.png"
+          },
+          "stages": {
+            "retrieval": {
+              "n_candidates": 106,
+              "source_counts": {
+                "PMI/Swing": 69,
+                "SASRec": 60,
+                "VisualCompat": 60
+              },
+              "multi_source": 51,
+              "target_in_candidates": true,
+              "target_rrf_rank": 12,
+              "ms": 5.12
+            },
+            "ranking": {
+              "n_ranked": 50,
+              "top1_attach_prob": 0.1458,
+              "mean_top10_attach_prob": 0.0449,
+              "bridging_in_ranked": 0,
+              "target_ranker_rank": 3,
+              "rank_gain_vs_rrf": 9,
+              "ms": 11.11
+            },
+            "rules": {
+              "funnel": {
+                "retrieved": 106,
+                "ranked": 50,
+                "after_dedupe": 50,
+                "after_bopis": 48,
+                "after_substitute": 48,
+                "after_price_cap": 34,
+                "final": 2
+              },
+              "drops_by_reason": {
+                "BOPIS_STORE_OUT_OF_STOCK": 2,
+                "PRICE_ANCHOR_CAP": 14,
+                "DIVERSITY_CAP_L2": 32
+              },
+              "n_dropped": 48,
+              "target_blocked_by": null,
+              "ms": 0.88
+            },
+            "carousel": {
+              "n_final": 2,
+              "target_in_carousel": true,
+              "target_position": 2,
+              "bridging_in_carousel": 0,
+              "kpis": {
+                "cart_total": 168.21,
+                "distance_to_free_shipping": 0.0,
+                "projected_new_aov": 171.6,
+                "expected_aov_lift": 3.39,
+                "expected_attach_rate": 0.1901,
+                "expected_margin_lift": 0.57
+              },
+              "total_ms": 17.46
+            }
+          },
+          "recommendations": [
+            {
+              "sku_id": "SKU_1319",
+              "title": "Corelink Mustard Headphone Case",
+              "brand": "Corelink",
+              "category_l2": "Audio",
+              "category_l3": "Headphone Case",
+              "color": "Mustard",
+              "style_tag": "Tech",
+              "price": 18.1299991607666,
+              "margin_pct": 0.13099999725818634,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1319.png",
+              "attach_prob": 0.14583,
+              "score": 0.18104,
+              "expected_aov_lift": 2.644,
+              "expected_margin_lift": 0.3464,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": 18,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_1329",
+              "title": "Pulsar Blush Headphone Case",
+              "brand": "Pulsar",
+              "category_l2": "Audio",
+              "category_l3": "Headphone Case",
+              "color": "Blush",
+              "style_tag": "Tech",
+              "price": 14.300000190734863,
+              "margin_pct": 0.296999990940094,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1329.png",
+              "attach_prob": 0.05187,
+              "score": 0.07447,
+              "expected_aov_lift": 0.7418,
+              "expected_margin_lift": 0.2203,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": 12,
+              "vlm_styling_rationale": null
+            }
+          ],
+          "audit_log": [
+            {
+              "sku_id": "SKU_1328",
+              "title": "Voltix Teal Headphone Case",
+              "score": 0.01607,
+              "price": 12.800000190734863,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_103"
+            },
+            {
+              "sku_id": "SKU_1334",
+              "title": "Nimbus Burgundy Headphone Case",
+              "score": 0.00747,
+              "price": 12.119999885559082,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_103"
+            },
+            {
+              "sku_id": "SKU_1353",
+              "title": "Corelink Teal Bluetooth Speaker",
+              "score": 0.14972,
+              "price": 81.91999816894531,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 81.92 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1363",
+              "title": "Pulsar Navy Bluetooth Speaker",
+              "score": 0.05081,
+              "price": 129.69000244140625,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 129.69 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1349",
+              "title": "Pulsar Teal Bluetooth Speaker",
+              "score": 0.03872,
+              "price": 112.5,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 112.50 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1359",
+              "title": "Nimbus Olive Bluetooth Speaker",
+              "score": 0.02996,
+              "price": 160.5800018310547,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 160.58 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1356",
+              "title": "Corelink Brown Bluetooth Speaker",
+              "score": 0.01792,
+              "price": 118.30000305175781,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 118.30 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1348",
+              "title": "Voltix Blush Bluetooth Speaker",
+              "score": 0.01762,
+              "price": 126.6500015258789,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 126.65 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1303",
+              "title": "Corelink Tan Earbuds",
+              "score": 0.01073,
+              "price": 131.6699981689453,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 131.67 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1350",
+              "title": "Voltix Burgundy Bluetooth Speaker",
+              "score": 0.01045,
+              "price": 106.79000091552734,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 106.79 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1307",
+              "title": "Nimbus White Earbuds",
+              "score": 0.01019,
+              "price": 141.94000244140625,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 141.94 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1281",
+              "title": "Nimbus Brown Earbuds",
+              "score": 0.01007,
+              "price": 135.47000122070312,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 135.47 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1351",
+              "title": "Voltix Navy Bluetooth Speaker",
+              "score": 0.00999,
+              "price": 132.9499969482422,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 132.95 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1357",
+              "title": "Nimbus Tan Bluetooth Speaker",
+              "score": 0.00993,
+              "price": 96.19000244140625,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 96.19 > cap 75.69 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1362",
+              "title": "Corelink Olive Bluetooth Speaker",
+              "score": 0.00614,
+              "price": 85.48999786376953,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 85.49 > cap 75.69 (0.45 x cart)"
+            }
+          ],
+          "styling": null,
+          "latency_ms": {
+            "retrieval_ms": 5.12,
+            "ranking_ms": 11.11,
+            "rules_ms": 0.88,
+            "vlm_ms": 0.0,
+            "total_ms": 17.46
+          },
+          "ranked_preview": [
+            [
+              "SKU_1319",
+              0.1458
+            ],
+            [
+              "SKU_1353",
+              0.0732
+            ],
+            [
+              "SKU_1329",
+              0.0519
+            ],
+            [
+              "SKU_1363",
+              0.0214
+            ],
+            [
+              "SKU_1361",
+              0.0296
+            ],
+            [
+              "SKU_1316",
+              0.0296
+            ],
+            [
+              "SKU_1325",
+              0.0296
+            ],
+            [
+              "SKU_1346",
+              0.0214
+            ],
+            [
+              "SKU_1349",
+              0.0171
+            ],
+            [
+              "SKU_1312",
+              0.0296
+            ]
+          ]
+        },
+        {
+          "label": "Example 2: STORE_101 pickup, lighting cart",
+          "why": "3 strong candidate(s) were out of stock at STORE_101.",
+          "session_theme": "lighting",
+          "fulfillment_mode": "BOPIS",
+          "store_id": "STORE_101",
+          "free_shipping_threshold": 75.0,
+          "cart": [
+            {
+              "sku_id": "SKU_1063",
+              "title": "Kiln & Kettle Emerald Floor Lamp",
+              "category_l3": "Floor Lamp",
+              "price": 104.5,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1063.png"
+            },
+            {
+              "sku_id": "SKU_1102",
+              "title": "Kiln & Kettle Burgundy Smart Bulb",
+              "category_l3": "Smart Bulb",
+              "price": 10.2,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1102.png"
+            }
+          ],
+          "target": {
+            "sku_id": "SKU_0919",
+            "title": "Casa Nova Cobalt Throw Pillow",
+            "category_l3": "Throw Pillow",
+            "price": 17.39,
+            "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0919.png"
+          },
+          "stages": {
+            "retrieval": {
+              "n_candidates": 91,
+              "source_counts": {
+                "PMI/Swing": 62,
+                "SASRec": 60,
+                "VisualCompat": 60
+              },
+              "multi_source": 62,
+              "target_in_candidates": true,
+              "target_rrf_rank": 2,
+              "ms": 5.13
+            },
+            "ranking": {
+              "n_ranked": 50,
+              "top1_attach_prob": 0.1222,
+              "mean_top10_attach_prob": 0.0433,
+              "bridging_in_ranked": 0,
+              "target_ranker_rank": 3,
+              "rank_gain_vs_rrf": -1,
+              "ms": 10.32
+            },
+            "rules": {
+              "funnel": {
+                "retrieved": 91,
+                "ranked": 50,
+                "after_dedupe": 50,
+                "after_bopis": 47,
+                "after_substitute": 46,
+                "after_price_cap": 35,
+                "final": 4
+              },
+              "drops_by_reason": {
+                "BOPIS_STORE_OUT_OF_STOCK": 3,
+                "SUBSTITUTE_SAME_CATEGORY": 1,
+                "PRICE_ANCHOR_CAP": 11,
+                "DIVERSITY_CAP_L2": 31
+              },
+              "n_dropped": 46,
+              "target_blocked_by": null,
+              "ms": 0.85
+            },
+            "carousel": {
+              "n_final": 4,
+              "target_in_carousel": true,
+              "target_position": 2,
+              "bridging_in_carousel": 0,
+              "kpis": {
+                "cart_total": 114.7,
+                "distance_to_free_shipping": 0.0,
+                "projected_new_aov": 119.85,
+                "expected_aov_lift": 5.15,
+                "expected_attach_rate": 0.1535,
+                "expected_margin_lift": 2.2
+              },
+              "total_ms": 16.81
+            }
+          },
+          "recommendations": [
+            {
+              "sku_id": "SKU_1043",
+              "title": "Kiln & Kettle Sky Blue Table Lamp",
+              "brand": "Kiln & Kettle",
+              "category_l2": "Lighting",
+              "category_l3": "Table Lamp",
+              "color": "Sky Blue",
+              "style_tag": "Minimalist",
+              "price": 42.130001068115234,
+              "margin_pct": 0.3959999978542328,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1043.png",
+              "attach_prob": 0.05187,
+              "score": 0.10484,
+              "expected_aov_lift": 2.1854,
+              "expected_margin_lift": 0.8654,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": 6,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0919",
+              "title": "Casa Nova Cobalt Throw Pillow",
+              "brand": "Casa Nova",
+              "category_l2": "Living",
+              "category_l3": "Throw Pillow",
+              "color": "Cobalt",
+              "style_tag": "Minimalist",
+              "price": 17.389999389648438,
+              "margin_pct": 0.531000018119812,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0919.png",
+              "attach_prob": 0.05187,
+              "score": 0.09043,
+              "expected_aov_lift": 0.9021,
+              "expected_margin_lift": 0.479,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": 17,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_1036",
+              "title": "Casa Nova Sky Blue Table Lamp",
+              "brand": "Casa Nova",
+              "category_l2": "Lighting",
+              "category_l3": "Table Lamp",
+              "color": "Sky Blue",
+              "style_tag": "Minimalist",
+              "price": 43.150001525878906,
+              "margin_pct": 0.36899998784065247,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1036.png",
+              "attach_prob": 0.02959,
+              "score": 0.05911,
+              "expected_aov_lift": 1.2769,
+              "expected_margin_lift": 0.4712,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": 8,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0925",
+              "title": "Hearthstone Sage Throw Pillow",
+              "brand": "Hearthstone",
+              "category_l2": "Living",
+              "category_l3": "Throw Pillow",
+              "color": "Sage",
+              "style_tag": "Minimalist",
+              "price": 26.450000762939453,
+              "margin_pct": 0.49000000953674316,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0925.png",
+              "attach_prob": 0.02959,
+              "score": 0.05615,
+              "expected_aov_lift": 0.7827,
+              "expected_margin_lift": 0.3835,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": 11,
+              "vlm_styling_rationale": null
+            }
+          ],
+          "audit_log": [
+            {
+              "sku_id": "SKU_1031",
+              "title": "Hearthstone Teal Table Lamp",
+              "score": 0.28445,
+              "price": 67.41000366210938,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_101"
+            },
+            {
+              "sku_id": "SKU_1097",
+              "title": "Kiln & Kettle Black Smart Bulb",
+              "score": 0.0345,
+              "price": 13.460000038146973,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_101"
+            },
+            {
+              "sku_id": "SKU_0936",
+              "title": "Kiln & Kettle Rust Throw Pillow",
+              "score": 0.02142,
+              "price": 23.670000076293945,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_101"
+            },
+            {
+              "sku_id": "SKU_1064",
+              "title": "Kiln & Kettle White Floor Lamp",
+              "score": 0.01219,
+              "price": 105.75,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Floor Lamp' as a cart item"
+            },
+            {
+              "sku_id": "SKU_1045",
+              "title": "Brewline Terracotta Table Lamp",
+              "score": 0.07442,
+              "price": 74.62999725341797,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 74.63 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1039",
+              "title": "Brewline Tan Table Lamp",
+              "score": 0.07028,
+              "price": 73.48999786376953,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 73.49 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1029",
+              "title": "Hearthstone Grey Table Lamp",
+              "score": 0.06816,
+              "price": 66.22000122070312,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 66.22 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1040",
+              "title": "Kiln & Kettle Grey Table Lamp",
+              "score": 0.0661,
+              "price": 67.6500015258789,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 67.65 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1028",
+              "title": "Casa Nova Navy Table Lamp",
+              "score": 0.0658,
+              "price": 62.66999816894531,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 62.67 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1047",
+              "title": "Casa Nova Blush Table Lamp",
+              "score": 0.05441,
+              "price": 59.900001525878906,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 59.90 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1030",
+              "title": "Casa Nova Cobalt Table Lamp",
+              "score": 0.02807,
+              "price": 70.52999877929688,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 70.53 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1048",
+              "title": "Kiln & Kettle Sky Blue Table Lamp",
+              "score": 0.0179,
+              "price": 61.619998931884766,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 61.62 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1051",
+              "title": "Casa Nova Blush Table Lamp",
+              "score": 0.01741,
+              "price": 72.58999633789062,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 72.59 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1033",
+              "title": "Hearthstone White Table Lamp",
+              "score": 0.01725,
+              "price": 53.66999816894531,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 53.67 > cap 51.61 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1032",
+              "title": "Casa Nova Teal Table Lamp",
+              "score": 0.0119,
+              "price": 59.11000061035156,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 59.11 > cap 51.61 (0.45 x cart)"
+            }
+          ],
+          "styling": null,
+          "latency_ms": {
+            "retrieval_ms": 5.13,
+            "ranking_ms": 10.32,
+            "rules_ms": 0.85,
+            "vlm_ms": 0.0,
+            "total_ms": 16.81
+          },
+          "ranked_preview": [
+            [
+              "SKU_1031",
+              0.1222
+            ],
+            [
+              "SKU_1043",
+              0.0519
+            ],
+            [
+              "SKU_0919",
+              0.0519
+            ],
+            [
+              "SKU_1045",
+              0.0296
+            ],
+            [
+              "SKU_1039",
+              0.0296
+            ],
+            [
+              "SKU_1029",
+              0.0296
+            ],
+            [
+              "SKU_1040",
+              0.0296
+            ],
+            [
+              "SKU_1028",
+              0.0296
+            ],
+            [
+              "SKU_1036",
+              0.0296
+            ],
+            [
+              "SKU_1044",
+              0.0296
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "guardrails",
+      "title": "Substitute suppression & price anchoring",
+      "description": "High-scoring candidates that duplicate a cart item (same category_l3) or whose price anchors above 0.45 x cart total are removed unless they bridge free shipping.",
+      "focus": "rules",
+      "population": {
+        "n_carts": 3750,
+        "retrieval": {
+          "target_recall@150": 0.8168,
+          "mean_multi_source_candidates": 47.541333333333334,
+          "mean_ms": 5.544941333333333
+        },
+        "ranking": {
+          "target_hit@10": 0.3821333333333333,
+          "target_hit@50": 0.7312,
+          "mean_top1_attach_prob": 0.08679466666666667,
+          "mean_bridging_in_ranked": 6.648,
+          "mean_ms": 9.946933333333334
+        },
+        "rules": {
+          "mean_funnel": {
+            "retrieved": 118.3,
+            "ranked": 50.0,
+            "after_dedupe": 50.0,
+            "after_bopis": 48.9,
+            "after_substitute": 42.9,
+            "after_price_cap": 32.3,
+            "final": 4.0
+          },
+          "drops_per_cart": {
+            "BOPIS_STORE_OUT_OF_STOCK": 1.11,
+            "SUBSTITUTE_SAME_CATEGORY": 5.96,
+            "PRICE_ANCHOR_CAP": 10.59,
+            "DIVERSITY_CAP_L2": 23.85
+          },
+          "target_blocked_rate": 0.5517333333333333,
+          "mean_ms": 0.7130213333333333
+        },
+        "carousel": {
+          "target_hit@6": 0.15226666666666666,
+          "mean_expected_attach_rate": 0.14517602666666668,
+          "mean_expected_aov_lift_usd": 6.761349333333333,
+          "mean_expected_margin_lift_usd": 2.9732293333333333,
+          "mean_bridging_in_carousel": 0.7613333333333333,
+          "p50_total_ms": 16.41,
+          "p95_total_ms": 18.47
+        }
+      },
+      "examples": [
+        {
+          "label": "Example 1: substitute suppression (mobile)",
+          "why": "A near-identical item from a category already in the cart ranked high and was suppressed.",
+          "session_theme": "mobile",
+          "fulfillment_mode": "BOPIS",
+          "store_id": "STORE_104",
+          "free_shipping_threshold": 50.0,
+          "cart": [
+            {
+              "sku_id": "SKU_1396",
+              "title": "Corelink White Screen Protector",
+              "category_l3": "Screen Protector",
+              "price": 19.86,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1396.png"
+            },
+            {
+              "sku_id": "SKU_1448",
+              "title": "Pulsar Cobalt Wall Charger",
+              "category_l3": "Wall Charger",
+              "price": 29.82,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1448.png"
+            },
+            {
+              "sku_id": "SKU_0470",
+              "title": "Hearth Sole Olive Sneakers",
+              "category_l3": "Sneakers",
+              "price": 83.95,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0470.png"
+            },
+            {
+              "sku_id": "SKU_1320",
+              "title": "Nimbus Mustard Headphone Case",
+              "category_l3": "Headphone Case",
+              "price": 14.59,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1320.png"
+            }
+          ],
+          "target": {
+            "sku_id": "SKU_1480",
+            "title": "Pulsar Terracotta USB Cable",
+            "category_l3": "USB Cable",
+            "price": 7.46,
+            "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1480.png"
+          },
+          "stages": {
+            "retrieval": {
+              "n_candidates": 150,
+              "source_counts": {
+                "PMI/Swing": 78,
+                "SASRec": 58,
+                "VisualCompat": 57
+              },
+              "multi_source": 38,
+              "target_in_candidates": true,
+              "target_rrf_rank": 122,
+              "ms": 6.98
+            },
+            "ranking": {
+              "n_ranked": 50,
+              "top1_attach_prob": 0.0519,
+              "mean_top10_attach_prob": 0.0406,
+              "bridging_in_ranked": 0,
+              "target_ranker_rank": 38,
+              "rank_gain_vs_rrf": 84,
+              "ms": 10.37
+            },
+            "rules": {
+              "funnel": {
+                "retrieved": 150,
+                "ranked": 50,
+                "after_dedupe": 50,
+                "after_bopis": 44,
+                "after_substitute": 40,
+                "after_price_cap": 34,
+                "final": 4
+              },
+              "drops_by_reason": {
+                "BOPIS_STORE_OUT_OF_STOCK": 6,
+                "SUBSTITUTE_SAME_CATEGORY": 4,
+                "PRICE_ANCHOR_CAP": 6,
+                "DIVERSITY_CAP_L2": 30
+              },
+              "n_dropped": 46,
+              "target_blocked_by": "DIVERSITY_CAP_L2",
+              "ms": 0.93
+            },
+            "carousel": {
+              "n_final": 4,
+              "target_in_carousel": false,
+              "target_position": null,
+              "bridging_in_carousel": 0,
+              "kpis": {
+                "cart_total": 148.22,
+                "distance_to_free_shipping": 0.0,
+                "projected_new_aov": 152.65,
+                "expected_aov_lift": 4.43,
+                "expected_attach_rate": 0.1206,
+                "expected_margin_lift": 0.97
+              },
+              "total_ms": 18.91
+            }
+          },
+          "recommendations": [
+            {
+              "sku_id": "SKU_1461",
+              "title": "Pulsar Rust Power Bank",
+              "brand": "Pulsar",
+              "category_l2": "Mobile",
+              "category_l3": "Power Bank",
+              "color": "Rust",
+              "style_tag": "Tech",
+              "price": 54.06999969482422,
+              "margin_pct": 0.2240000069141388,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1461.png",
+              "attach_prob": 0.05187,
+              "score": 0.09677,
+              "expected_aov_lift": 2.8048,
+              "expected_margin_lift": 0.6283,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": 26,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_1494",
+              "title": "Corelink Burgundy USB Cable",
+              "brand": "Corelink",
+              "category_l2": "Mobile",
+              "category_l3": "USB Cable",
+              "color": "Burgundy",
+              "style_tag": "Tech",
+              "price": 11.550000190734863,
+              "margin_pct": 0.289000004529953,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1494.png",
+              "attach_prob": 0.05187,
+              "score": 0.07012,
+              "expected_aov_lift": 0.5991,
+              "expected_margin_lift": 0.1732,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": 13,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_1297",
+              "title": "Corelink Rust Earbuds",
+              "brand": "Corelink",
+              "category_l2": "Audio",
+              "category_l3": "Earbuds",
+              "color": "Rust",
+              "style_tag": "Tech",
+              "price": 44.84000015258789,
+              "margin_pct": 0.16899999976158142,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1297.png",
+              "attach_prob": 0.01407,
+              "score": 0.02334,
+              "expected_aov_lift": 0.6309,
+              "expected_margin_lift": 0.1066,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": 14,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_1298",
+              "title": "Pulsar Emerald Earbuds",
+              "brand": "Pulsar",
+              "category_l2": "Audio",
+              "category_l3": "Earbuds",
+              "color": "Emerald",
+              "style_tag": "Streetwear",
+              "price": 51.400001525878906,
+              "margin_pct": 0.1509999930858612,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_1298.png",
+              "attach_prob": 0.00775,
+              "score": 0.01293,
+              "expected_aov_lift": 0.3983,
+              "expected_margin_lift": 0.0601,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "VisualCompat"
+              ],
+              "store_stock": 5,
+              "vlm_styling_rationale": null
+            }
+          ],
+          "audit_log": [
+            {
+              "sku_id": "SKU_1303",
+              "title": "Corelink Tan Earbuds",
+              "score": 0.0595,
+              "price": 131.6699981689453,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_104"
+            },
+            {
+              "sku_id": "SKU_1289",
+              "title": "Corelink Teal Earbuds",
+              "score": 0.01192,
+              "price": 79.02999877929688,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_104"
+            },
+            {
+              "sku_id": "SKU_1445",
+              "title": "Corelink Sky Blue Wall Charger",
+              "score": 0.01191,
+              "price": 32.189998626708984,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_104"
+            },
+            {
+              "sku_id": "SKU_1305",
+              "title": "Voltix Blush Earbuds",
+              "score": 0.01044,
+              "price": 82.38999938964844,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_104"
+            },
+            {
+              "sku_id": "SKU_1492",
+              "title": "Corelink Tan USB Cable",
+              "score": 0.00956,
+              "price": 16.229999542236328,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_104"
+            },
+            {
+              "sku_id": "SKU_1455",
+              "title": "Corelink Rust Power Bank",
+              "score": 0.00789,
+              "price": 29.1200008392334,
+              "reason_code": "BOPIS_STORE_OUT_OF_STOCK",
+              "detail": "stock<=0 at STORE_104"
+            },
+            {
+              "sku_id": "SKU_1429",
+              "title": "Pulsar Burgundy Wall Charger",
+              "score": 0.0716,
+              "price": 24.520000457763672,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Wall Charger' as a cart item"
+            },
+            {
+              "sku_id": "SKU_1444",
+              "title": "Voltix Cobalt Wall Charger",
+              "score": 0.02277,
+              "price": 34.9900016784668,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Wall Charger' as a cart item"
+            },
+            {
+              "sku_id": "SKU_1441",
+              "title": "Pulsar Grey Wall Charger",
+              "score": 0.01296,
+              "price": 31.06999969482422,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Wall Charger' as a cart item"
+            },
+            {
+              "sku_id": "SKU_1437",
+              "title": "Voltix Navy Wall Charger",
+              "score": 0.01041,
+              "price": 25.739999771118164,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Wall Charger' as a cart item"
+            },
+            {
+              "sku_id": "SKU_1283",
+              "title": "Corelink Cobalt Earbuds",
+              "score": 0.11035,
+              "price": 71.11000061035156,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 71.11 > cap 66.70 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1284",
+              "title": "Voltix Emerald Earbuds",
+              "score": 0.01844,
+              "price": 110.29000091552734,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 110.29 > cap 66.70 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1281",
+              "title": "Nimbus Brown Earbuds",
+              "score": 0.01757,
+              "price": 135.47000122070312,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 135.47 > cap 66.70 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1302",
+              "title": "Corelink Rust Earbuds",
+              "score": 0.01581,
+              "price": 86.29000091552734,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 86.29 > cap 66.70 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_1287",
+              "title": "Corelink Terracotta Earbuds",
+              "score": 0.01235,
+              "price": 161.5,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 161.50 > cap 66.70 (0.45 x cart)"
+            }
+          ],
+          "styling": null,
+          "latency_ms": {
+            "retrieval_ms": 6.98,
+            "ranking_ms": 10.37,
+            "rules_ms": 0.93,
+            "vlm_ms": 0.0,
+            "total_ms": 18.91
+          },
+          "ranked_preview": [
+            [
+              "SKU_1283",
+              0.0519
+            ],
+            [
+              "SKU_1461",
+              0.0519
+            ],
+            [
+              "SKU_1429",
+              0.0519
+            ],
+            [
+              "SKU_1494",
+              0.0519
+            ],
+            [
+              "SKU_1499",
+              0.0519
+            ],
+            [
+              "SKU_1487",
+              0.0519
+            ],
+            [
+              "SKU_1303",
+              0.0246
+            ],
+            [
+              "SKU_1473",
+              0.0193
+            ],
+            [
+              "SKU_1471",
+              0.0214
+            ],
+            [
+              "SKU_1486",
+              0.0296
+            ]
+          ]
+        },
+        {
+          "label": "Example 2: price anchoring (boho)",
+          "why": "Expensive candidates anchored far above the cart value and were capped.",
+          "session_theme": "boho",
+          "fulfillment_mode": "SHIP_TO_HOME",
+          "store_id": null,
+          "free_shipping_threshold": 50.0,
+          "cart": [
+            {
+              "sku_id": "SKU_0328",
+              "title": "Urban Loom White Maxi Dress",
+              "category_l3": "Maxi Dress",
+              "price": 60.4,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0328.png"
+            }
+          ],
+          "target": {
+            "sku_id": "SKU_0506",
+            "title": "Cobbler's Row Terracotta Sandals",
+            "category_l3": "Sandals",
+            "price": 33.4,
+            "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0506.png"
+          },
+          "stages": {
+            "retrieval": {
+              "n_candidates": 100,
+              "source_counts": {
+                "PMI/Swing": 29,
+                "SASRec": 60,
+                "VisualCompat": 60
+              },
+              "multi_source": 35,
+              "target_in_candidates": true,
+              "target_rrf_rank": 2,
+              "ms": 5.47
+            },
+            "ranking": {
+              "n_ranked": 50,
+              "top1_attach_prob": 0.0979,
+              "mean_top10_attach_prob": 0.039,
+              "bridging_in_ranked": 0,
+              "target_ranker_rank": 10,
+              "rank_gain_vs_rrf": -8,
+              "ms": 10.29
+            },
+            "rules": {
+              "funnel": {
+                "retrieved": 100,
+                "ranked": 50,
+                "after_dedupe": 50,
+                "after_bopis": 50,
+                "after_substitute": 50,
+                "after_price_cap": 4,
+                "final": 4
+              },
+              "drops_by_reason": {
+                "PRICE_ANCHOR_CAP": 46
+              },
+              "n_dropped": 46,
+              "target_blocked_by": "PRICE_ANCHOR_CAP",
+              "ms": 0.88
+            },
+            "carousel": {
+              "n_final": 4,
+              "target_in_carousel": false,
+              "target_position": null,
+              "bridging_in_carousel": 0,
+              "kpis": {
+                "cart_total": 60.4,
+                "distance_to_free_shipping": 0.0,
+                "projected_new_aov": 61.2,
+                "expected_aov_lift": 0.8,
+                "expected_attach_rate": 0.0327,
+                "expected_margin_lift": 0.43
+              },
+              "total_ms": 17.23
+            }
+          },
+          "recommendations": [
+            {
+              "sku_id": "SKU_0523",
+              "title": "Stride Cobalt Sandals",
+              "brand": "Stride",
+              "category_l2": "Casual Shoes",
+              "category_l3": "Sandals",
+              "color": "Cobalt",
+              "style_tag": "Boho",
+              "price": 24.3799991607666,
+              "margin_pct": 0.527999997138977,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0523.png",
+              "attach_prob": 0.02462,
+              "score": 0.04664,
+              "expected_aov_lift": 0.6003,
+              "expected_margin_lift": 0.317,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0507",
+              "title": "Cobbler's Row Blush Sandals",
+              "brand": "Cobbler's Row",
+              "category_l2": "Casual Shoes",
+              "category_l3": "Sandals",
+              "color": "Blush",
+              "style_tag": "Minimalist",
+              "price": 23.969999313354492,
+              "margin_pct": 0.4350000023841858,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0507.png",
+              "attach_prob": 0.00476,
+              "score": 0.00855,
+              "expected_aov_lift": 0.1141,
+              "expected_margin_lift": 0.0496,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0719",
+              "title": "Oak & Ember Grey Silk Scarf",
+              "brand": "Oak & Ember",
+              "category_l2": "Scarves & Socks",
+              "category_l3": "Silk Scarf",
+              "color": "Grey",
+              "style_tag": "Boho",
+              "price": 26.610000610351562,
+              "margin_pct": 0.7070000171661377,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0719.png",
+              "attach_prob": 0.00178,
+              "score": 0.00371,
+              "expected_aov_lift": 0.0474,
+              "expected_margin_lift": 0.0335,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0631",
+              "title": "Mesa Blush Pendant Necklace",
+              "brand": "Mesa",
+              "category_l2": "Jewelry",
+              "category_l3": "Pendant Necklace",
+              "color": "Blush",
+              "style_tag": "Boho",
+              "price": 22.68000030517578,
+              "margin_pct": 0.6460000276565552,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0631.png",
+              "attach_prob": 0.00178,
+              "score": 0.00348,
+              "expected_aov_lift": 0.0404,
+              "expected_margin_lift": 0.0261,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            }
+          ],
+          "audit_log": [
+            {
+              "sku_id": "SKU_0520",
+              "title": "Stride Burgundy Sandals",
+              "score": 0.21986,
+              "price": 59.619998931884766,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 59.62 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0517",
+              "title": "Stride Burgundy Sandals",
+              "score": 0.10549,
+              "price": 38.869998931884766,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 38.87 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0526",
+              "title": "Hearth Sole Grey Sandals",
+              "score": 0.10252,
+              "price": 35.70000076293945,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 35.70 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0575",
+              "title": "Gilded Thread Tan Tote Bag",
+              "score": 0.07804,
+              "price": 68.91000366210938,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 68.91 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0516",
+              "title": "Stride Emerald Sandals",
+              "score": 0.06527,
+              "price": 61.939998626708984,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 61.94 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0510",
+              "title": "Hearth Sole Brown Sandals",
+              "score": 0.06458,
+              "price": 42.650001525878906,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 42.65 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0515",
+              "title": "Hearth Sole Tan Sandals",
+              "score": 0.05851,
+              "price": 40.970001220703125,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 40.97 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0571",
+              "title": "Mesa Mustard Tote Bag",
+              "score": 0.05387,
+              "price": 55.630001068115234,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 55.63 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0522",
+              "title": "Stride Coral Sandals",
+              "score": 0.05361,
+              "price": 49.290000915527344,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 49.29 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0506",
+              "title": "Cobbler's Row Terracotta Sandals",
+              "score": 0.05095,
+              "price": 33.400001525878906,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 33.40 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0565",
+              "title": "Gilded Thread Navy Tote Bag",
+              "score": 0.04811,
+              "price": 51.779998779296875,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 51.78 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0579",
+              "title": "Oak & Ember White Tote Bag",
+              "score": 0.04249,
+              "price": 46.09000015258789,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 46.09 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0587",
+              "title": "Oak & Ember Black Tote Bag",
+              "score": 0.0349,
+              "price": 62.56999969482422,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 62.57 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0585",
+              "title": "Mesa Rust Tote Bag",
+              "score": 0.03305,
+              "price": 41.5,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 41.50 > cap 27.18 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0586",
+              "title": "Oak & Ember Burgundy Tote Bag",
+              "score": 0.03184,
+              "price": 38.61000061035156,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 38.61 > cap 27.18 (0.45 x cart)"
+            }
+          ],
+          "styling": null,
+          "latency_ms": {
+            "retrieval_ms": 5.47,
+            "ranking_ms": 10.29,
+            "rules_ms": 0.88,
+            "vlm_ms": 0.0,
+            "total_ms": 17.23
+          },
+          "ranked_preview": [
+            [
+              "SKU_0520",
+              0.0979
+            ],
+            [
+              "SKU_0517",
+              0.0519
+            ],
+            [
+              "SKU_0526",
+              0.053
+            ],
+            [
+              "SKU_0575",
+              0.0296
+            ],
+            [
+              "SKU_0516",
+              0.0277
+            ],
+            [
+              "SKU_0510",
+              0.0296
+            ],
+            [
+              "SKU_0515",
+              0.0296
+            ],
+            [
+              "SKU_0571",
+              0.0214
+            ],
+            [
+              "SKU_0522",
+              0.0246
+            ],
+            [
+              "SKU_0506",
+              0.0246
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vlm_look",
+      "title": "Complete the Look with the VLM stylist",
+      "description": "Cart images and the final carousel go to qwen3-vl-30b-a3b-instruct, which returns a headline, one-sentence rationale per item and a visual-harmony score. If the server is down a deterministic template is used.",
+      "focus": "vlm",
+      "population": {
+        "n_carts": 3750,
+        "retrieval": {
+          "target_recall@150": 0.8168,
+          "mean_multi_source_candidates": 47.541333333333334,
+          "mean_ms": 5.544941333333333
+        },
+        "ranking": {
+          "target_hit@10": 0.3821333333333333,
+          "target_hit@50": 0.7312,
+          "mean_top1_attach_prob": 0.08679466666666667,
+          "mean_bridging_in_ranked": 6.648,
+          "mean_ms": 9.946933333333334
+        },
+        "rules": {
+          "mean_funnel": {
+            "retrieved": 118.3,
+            "ranked": 50.0,
+            "after_dedupe": 50.0,
+            "after_bopis": 48.9,
+            "after_substitute": 42.9,
+            "after_price_cap": 32.3,
+            "final": 4.0
+          },
+          "drops_per_cart": {
+            "BOPIS_STORE_OUT_OF_STOCK": 1.11,
+            "SUBSTITUTE_SAME_CATEGORY": 5.96,
+            "PRICE_ANCHOR_CAP": 10.59,
+            "DIVERSITY_CAP_L2": 23.85
+          },
+          "target_blocked_rate": 0.5517333333333333,
+          "mean_ms": 0.7130213333333333
+        },
+        "carousel": {
+          "target_hit@6": 0.15226666666666666,
+          "mean_expected_attach_rate": 0.14517602666666668,
+          "mean_expected_aov_lift_usd": 6.761349333333333,
+          "mean_expected_margin_lift_usd": 2.9732293333333333,
+          "mean_bridging_in_carousel": 0.7613333333333333,
+          "p50_total_ms": 16.41,
+          "p95_total_ms": 18.47
+        }
+      },
+      "examples": [
+        {
+          "label": "Example 1: boho",
+          "why": "Images + attributes are sent to the VLM for styling rationale.",
+          "session_theme": "boho",
+          "fulfillment_mode": "SHIP_TO_HOME",
+          "store_id": null,
+          "free_shipping_threshold": 50.0,
+          "cart": [
+            {
+              "sku_id": "SKU_0331",
+              "title": "Marlowe & Co Mustard Maxi Dress",
+              "category_l3": "Maxi Dress",
+              "price": 125.38,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0331.png"
+            },
+            {
+              "sku_id": "SKU_0510",
+              "title": "Hearth Sole Brown Sandals",
+              "category_l3": "Sandals",
+              "price": 42.65,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0510.png"
+            },
+            {
+              "sku_id": "SKU_0575",
+              "title": "Gilded Thread Tan Tote Bag",
+              "category_l3": "Tote Bag",
+              "price": 68.91,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0575.png"
+            },
+            {
+              "sku_id": "SKU_0661",
+              "title": "Gilded Thread Mustard Bracelet",
+              "category_l3": "Bracelet",
+              "price": 45.87,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0661.png"
+            },
+            {
+              "sku_id": "SKU_0687",
+              "title": "Halcyon Coral Sunglasses",
+              "category_l3": "Sunglasses",
+              "price": 74.82,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0687.png"
+            }
+          ],
+          "target": {
+            "sku_id": "SKU_0050",
+            "title": "Atelier Lane Burgundy Denim Jacket",
+            "category_l3": "Denim Jacket",
+            "price": 84.83,
+            "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0050.png"
+          },
+          "stages": {
+            "retrieval": {
+              "n_candidates": 144,
+              "source_counts": {
+                "PMI/Swing": 73,
+                "SASRec": 60,
+                "VisualCompat": 60
+              },
+              "multi_source": 37,
+              "target_in_candidates": true,
+              "target_rrf_rank": 2,
+              "ms": 5.32
+            },
+            "ranking": {
+              "n_ranked": 50,
+              "top1_attach_prob": 0.0296,
+              "mean_top10_attach_prob": 0.0218,
+              "bridging_in_ranked": 0,
+              "target_ranker_rank": 1,
+              "rank_gain_vs_rrf": 1,
+              "ms": 10.3
+            },
+            "rules": {
+              "funnel": {
+                "retrieved": 144,
+                "ranked": 50,
+                "after_dedupe": 50,
+                "after_bopis": 50,
+                "after_substitute": 26,
+                "after_price_cap": 26,
+                "final": 6
+              },
+              "drops_by_reason": {
+                "SUBSTITUTE_SAME_CATEGORY": 24,
+                "DIVERSITY_CAP_L2": 8
+              },
+              "n_dropped": 32,
+              "target_blocked_by": null,
+              "ms": 0.68
+            },
+            "carousel": {
+              "n_final": 6,
+              "target_in_carousel": true,
+              "target_position": 1,
+              "bridging_in_carousel": 0,
+              "kpis": {
+                "cart_total": 357.63,
+                "distance_to_free_shipping": 0.0,
+                "projected_new_aov": 363.09,
+                "expected_aov_lift": 5.46,
+                "expected_attach_rate": 0.1138,
+                "expected_margin_lift": 3.19
+              },
+              "total_ms": 17.77
+            }
+          },
+          "recommendations": [
+            {
+              "sku_id": "SKU_0050",
+              "title": "Atelier Lane Burgundy Denim Jacket",
+              "brand": "Atelier Lane",
+              "category_l2": "Outerwear",
+              "category_l3": "Denim Jacket",
+              "color": "Burgundy",
+              "style_tag": "Boho",
+              "price": 84.83000183105469,
+              "margin_pct": 0.5450000166893005,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0050.png",
+              "attach_prob": 0.02959,
+              "score": 0.07716,
+              "expected_aov_lift": 2.5102,
+              "expected_margin_lift": 1.3681,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec",
+                "VisualCompat"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": "The Burgundy Denim Jacket adds a stylish layer that complements the boho vibe of the Mustard Maxi Dress and Brown Sandals."
+            },
+            {
+              "sku_id": "SKU_0635",
+              "title": "Mesa Brown Pendant Necklace",
+              "brand": "Mesa",
+              "category_l2": "Jewelry",
+              "category_l3": "Pendant Necklace",
+              "color": "Brown",
+              "style_tag": "Minimalist",
+              "price": 32.81999969482422,
+              "margin_pct": 0.6230000257492065,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0635.png",
+              "attach_prob": 0.02959,
+              "score": 0.06292,
+              "expected_aov_lift": 0.9712,
+              "expected_margin_lift": 0.605,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0627",
+              "title": "Halcyon Black Pendant Necklace",
+              "brand": "Halcyon",
+              "category_l2": "Jewelry",
+              "category_l3": "Pendant Necklace",
+              "color": "Black",
+              "style_tag": "Minimalist",
+              "price": 29.18000030517578,
+              "margin_pct": 0.609000027179718,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0627.png",
+              "attach_prob": 0.02959,
+              "score": 0.06076,
+              "expected_aov_lift": 0.8635,
+              "expected_margin_lift": 0.5259,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0045",
+              "title": "Sundown Blush Denim Jacket",
+              "brand": "Sundown",
+              "category_l2": "Outerwear",
+              "category_l3": "Denim Jacket",
+              "color": "Blush",
+              "style_tag": "Boho",
+              "price": 45.720001220703125,
+              "margin_pct": 0.6039999723434448,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0045.png",
+              "attach_prob": 0.01137,
+              "score": 0.02606,
+              "expected_aov_lift": 0.5198,
+              "expected_margin_lift": 0.3139,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": null
+            },
+            {
+              "sku_id": "SKU_0719",
+              "title": "Oak & Ember Grey Silk Scarf",
+              "brand": "Oak & Ember",
+              "category_l2": "Scarves & Socks",
+              "category_l3": "Silk Scarf",
+              "color": "Grey",
+              "style_tag": "Boho",
+              "price": 26.610000610351562,
+              "margin_pct": 0.7070000171661377,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0719.png",
+              "attach_prob": 0.01137,
+              "score": 0.02368,
+              "expected_aov_lift": 0.3025,
+              "expected_margin_lift": 0.2139,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": "The Grey Silk Scarf introduces a subtle contrast while maintaining the boho aesthetic, pairing well with the existing earthy tones."
+            },
+            {
+              "sku_id": "SKU_0728",
+              "title": "Mesa Rust Silk Scarf",
+              "brand": "Mesa",
+              "category_l2": "Scarves & Socks",
+              "category_l3": "Silk Scarf",
+              "color": "Rust",
+              "style_tag": "Boho",
+              "price": 37.13999938964844,
+              "margin_pct": 0.5519999861717224,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0728.png",
+              "attach_prob": 0.00775,
+              "score": 0.01649,
+              "expected_aov_lift": 0.2878,
+              "expected_margin_lift": 0.1588,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": "The Rust Silk Scarf enhances the warm color palette of the Mustard Maxi Dress and Brown Sandals for a cohesive look."
+            }
+          ],
+          "audit_log": [
+            {
+              "sku_id": "SKU_0665",
+              "title": "Gilded Thread Sage Bracelet",
+              "score": 0.05361,
+              "price": 37.7599983215332,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Bracelet' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0672",
+              "title": "Gilded Thread Grey Bracelet",
+              "score": 0.05064,
+              "price": 31.889999389648438,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Bracelet' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0705",
+              "title": "Oak & Ember Sky Blue Sunglasses",
+              "score": 0.04151,
+              "price": 59.84000015258789,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Sunglasses' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0715",
+              "title": "Halcyon Rust Sunglasses",
+              "score": 0.02693,
+              "price": 22.739999771118164,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Sunglasses' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0677",
+              "title": "Halcyon Rust Bracelet",
+              "score": 0.02682,
+              "price": 38.220001220703125,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Bracelet' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0709",
+              "title": "Mesa Teal Sunglasses",
+              "score": 0.02124,
+              "price": 80.80000305175781,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Sunglasses' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0704",
+              "title": "Gilded Thread Sky Blue Sunglasses",
+              "score": 0.02032,
+              "price": 69.5,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Sunglasses' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0671",
+              "title": "Halcyon Black Bracelet",
+              "score": 0.01935,
+              "price": 39.5,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Bracelet' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0712",
+              "title": "Mesa Blush Sunglasses",
+              "score": 0.01903,
+              "price": 63.4900016784668,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Sunglasses' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0694",
+              "title": "Halcyon Navy Sunglasses",
+              "score": 0.01802,
+              "price": 43.369998931884766,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Sunglasses' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0656",
+              "title": "Mesa Mustard Bracelet",
+              "score": 0.01653,
+              "price": 17.510000228881836,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Bracelet' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0662",
+              "title": "Mesa Mustard Bracelet",
+              "score": 0.01615,
+              "price": 31.530000686645508,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Bracelet' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0654",
+              "title": "Oak & Ember Burgundy Bracelet",
+              "score": 0.01566,
+              "price": 27.079999923706055,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Bracelet' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0660",
+              "title": "Gilded Thread Cobalt Bracelet",
+              "score": 0.01469,
+              "price": 18.280000686645508,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Bracelet' as a cart item"
+            },
+            {
+              "sku_id": "SKU_0679",
+              "title": "Halcyon Rust Bracelet",
+              "score": 0.01426,
+              "price": 18.93000030517578,
+              "reason_code": "SUBSTITUTE_SAME_CATEGORY",
+              "detail": "same category_l3 'Bracelet' as a cart item"
+            }
+          ],
+          "styling": {
+            "headline": "Boho Essentials for a Warm-Weather Look",
+            "visual_harmony_score": 9,
+            "source": "cache:vlm",
+            "latency_ms": 1.0001659393310547
+          },
+          "latency_ms": {
+            "retrieval_ms": 5.32,
+            "ranking_ms": 10.3,
+            "rules_ms": 0.68,
+            "vlm_ms": 0.62,
+            "total_ms": 17.77
+          },
+          "ranked_preview": [
+            [
+              "SKU_0050",
+              0.0296
+            ],
+            [
+              "SKU_0635",
+              0.0296
+            ],
+            [
+              "SKU_0627",
+              0.0296
+            ],
+            [
+              "SKU_0665",
+              0.0246
+            ],
+            [
+              "SKU_0672",
+              0.0246
+            ],
+            [
+              "SKU_0629",
+              0.0214
+            ],
+            [
+              "SKU_0705",
+              0.0171
+            ],
+            [
+              "SKU_0631",
+              0.0141
+            ],
+            [
+              "SKU_0628",
+              0.0141
+            ],
+            [
+              "SKU_0623",
+              0.0135
+            ]
+          ]
+        },
+        {
+          "label": "Example 2: espresso",
+          "why": "Images + attributes are sent to the VLM for styling rationale.",
+          "session_theme": "espresso",
+          "fulfillment_mode": "SHIP_TO_HOME",
+          "store_id": null,
+          "free_shipping_threshold": 100.0,
+          "cart": [
+            {
+              "sku_id": "SKU_0819",
+              "title": "Kiln & Kettle Brown Milk Frother",
+              "category_l3": "Milk Frother",
+              "price": 26.01,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0819.png"
+            },
+            {
+              "sku_id": "SKU_0833",
+              "title": "Casa Nova Rust Descaling Tablets",
+              "category_l3": "Descaling Tablets",
+              "price": 11.51,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0833.png"
+            },
+            {
+              "sku_id": "SKU_0867",
+              "title": "Brewline Coral Coffee Beans",
+              "category_l3": "Coffee Beans",
+              "price": 14.09,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0867.png"
+            }
+          ],
+          "target": {
+            "sku_id": "SKU_0895",
+            "title": "Hearthstone Sage Mug Set",
+            "category_l3": "Mug Set",
+            "price": 20.56,
+            "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0895.png"
+          },
+          "stages": {
+            "retrieval": {
+              "n_candidates": 111,
+              "source_counts": {
+                "PMI/Swing": 70,
+                "SASRec": 60,
+                "VisualCompat": 60
+              },
+              "multi_source": 58,
+              "target_in_candidates": true,
+              "target_rrf_rank": 14,
+              "ms": 5.39
+            },
+            "ranking": {
+              "n_ranked": 50,
+              "top1_attach_prob": 0.0519,
+              "mean_top10_attach_prob": 0.0296,
+              "bridging_in_ranked": 10,
+              "target_ranker_rank": 1,
+              "rank_gain_vs_rrf": 13,
+              "ms": 10.29
+            },
+            "rules": {
+              "funnel": {
+                "retrieved": 111,
+                "ranked": 50,
+                "after_dedupe": 50,
+                "after_bopis": 50,
+                "after_substitute": 50,
+                "after_price_cap": 37,
+                "final": 2
+              },
+              "drops_by_reason": {
+                "PRICE_ANCHOR_CAP": 13,
+                "DIVERSITY_CAP_L2": 35
+              },
+              "n_dropped": 48,
+              "target_blocked_by": null,
+              "ms": 0.85
+            },
+            "carousel": {
+              "n_final": 2,
+              "target_in_carousel": true,
+              "target_position": 1,
+              "bridging_in_carousel": 0,
+              "kpis": {
+                "cart_total": 51.61,
+                "distance_to_free_shipping": 48.39,
+                "projected_new_aov": 53.35,
+                "expected_aov_lift": 1.74,
+                "expected_attach_rate": 0.101,
+                "expected_margin_lift": 0.73
+              },
+              "total_ms": 16.95
+            }
+          },
+          "recommendations": [
+            {
+              "sku_id": "SKU_0895",
+              "title": "Hearthstone Sage Mug Set",
+              "brand": "Hearthstone",
+              "category_l2": "Kitchen",
+              "category_l3": "Mug Set",
+              "color": "Sage",
+              "style_tag": "Minimalist",
+              "price": 20.559999465942383,
+              "margin_pct": 0.421999990940094,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0895.png",
+              "attach_prob": 0.05187,
+              "score": 0.08903,
+              "expected_aov_lift": 1.0665,
+              "expected_margin_lift": 0.4501,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": "The Sage Mug Set complements the brown Milk Frother and Rust Descaling Tablets with its earthy tone, creating a cohesive kitchen aesthetic."
+            },
+            {
+              "sku_id": "SKU_0872",
+              "title": "Hearthstone Emerald Coffee Beans",
+              "brand": "Hearthstone",
+              "category_l2": "Kitchen",
+              "category_l3": "Coffee Beans",
+              "color": "Emerald",
+              "style_tag": "Minimalist",
+              "price": 12.890000343322754,
+              "margin_pct": 0.41600000858306885,
+              "image_path": "D:\\Ramakrishna_D\\Python\\GitProjects\\recommenders\\E-Commerce_and_Omnichannel-Retail\\Cart_and_Checkout-Cross-Selling\\outputs\\catalog_images\\SKU_0872.png",
+              "attach_prob": 0.05187,
+              "score": 0.07894,
+              "expected_aov_lift": 0.6686,
+              "expected_margin_lift": 0.2782,
+              "bridges_free_shipping": false,
+              "retrieval_sources": [
+                "PMI/Swing",
+                "SASRec"
+              ],
+              "store_stock": null,
+              "vlm_styling_rationale": "The Emerald Coffee Beans offer a fresh alternative to your current Coral beans, enhancing variety while matching the minimalist style of your cart."
+            }
+          ],
+          "audit_log": [
+            {
+              "sku_id": "SKU_0886",
+              "title": "Hearthstone Burgundy Mug Set",
+              "score": 0.06092,
+              "price": 34.08000183105469,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 34.08 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0902",
+              "title": "Casa Nova Navy Mug Set",
+              "score": 0.05597,
+              "price": 30.479999542236328,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 30.48 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0903",
+              "title": "Kiln & Kettle Grey Mug Set",
+              "score": 0.05592,
+              "price": 26.459999084472656,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 26.46 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0896",
+              "title": "Casa Nova Olive Mug Set",
+              "score": 0.04801,
+              "price": 30.059999465942383,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 30.06 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0893",
+              "title": "Brewline Cobalt Mug Set",
+              "score": 0.04715,
+              "price": 28.479999542236328,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 28.48 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0898",
+              "title": "Hearthstone Sky Blue Mug Set",
+              "score": 0.03867,
+              "price": 28.010000228881836,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 28.01 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0890",
+              "title": "Hearthstone Terracotta Mug Set",
+              "score": 0.03429,
+              "price": 23.639999389648438,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 23.64 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0888",
+              "title": "Casa Nova Emerald Mug Set",
+              "score": 0.02794,
+              "price": 33.099998474121094,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 33.10 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0906",
+              "title": "Brewline Mustard Mug Set",
+              "score": 0.02174,
+              "price": 30.889999389648438,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 30.89 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0910",
+              "title": "Casa Nova Terracotta Mug Set",
+              "score": 0.02066,
+              "price": 27.6200008392334,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 27.62 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0897",
+              "title": "Hearthstone Grey Mug Set",
+              "score": 0.01758,
+              "price": 29.610000610351562,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 29.61 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0885",
+              "title": "Casa Nova Teal Mug Set",
+              "score": 0.01445,
+              "price": 29.770000457763672,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 29.77 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0909",
+              "title": "Casa Nova White Mug Set",
+              "score": 0.01005,
+              "price": 25.049999237060547,
+              "reason_code": "PRICE_ANCHOR_CAP",
+              "detail": "price 25.05 > cap 23.22 (0.45 x cart)"
+            },
+            {
+              "sku_id": "SKU_0774",
+              "title": "Casa Nova Blush Espresso Machine",
+              "score": 0.06292,
+              "price": 209.44000244140625,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Kitchen'"
+            },
+            {
+              "sku_id": "SKU_0787",
+              "title": "Casa Nova Tan Espresso Machine",
+              "score": 0.06035,
+              "price": 142.80999755859375,
+              "reason_code": "DIVERSITY_CAP_L2",
+              "detail": "already 2 items from 'Kitchen'"
+            }
+          ],
+          "styling": {
+            "headline": "Warm & Earthy Morning Brew Bundle",
+            "visual_harmony_score": 8,
+            "source": "cache:vlm",
+            "latency_ms": 0.0
+          },
+          "latency_ms": {
+            "retrieval_ms": 5.39,
+            "ranking_ms": 10.29,
+            "rules_ms": 0.85,
+            "vlm_ms": 0.06,
+            "total_ms": 16.95
+          },
+          "ranked_preview": [
+            [
+              "SKU_0895",
+              0.0519
+            ],
+            [
+              "SKU_0872",
+              0.0519
+            ],
+            [
+              "SKU_0774",
+              0.015
+            ],
+            [
+              "SKU_0886",
+              0.0296
+            ],
+            [
+              "SKU_0787",
+              0.0171
+            ],
+            [
+              "SKU_0902",
+              0.0296
+            ],
+            [
+              "SKU_0903",
+              0.0296
+            ],
+            [
+              "SKU_0894",
+              0.0296
+            ],
+            [
+              "SKU_0891",
+              0.0296
+            ],
+            [
+              "SKU_0784",
+              0.0118
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "overall": {
+    "n_flows": 4,
+    "n_examples": 8,
+    "vlm_live": true,
+    "examples": {
+      "target_retrieved": 1.0,
+      "target_in_carousel": 0.75,
+      "mean_total_ms": 17.29
+    },
+    "population": {
+      "n_carts": 3750,
+      "retrieval": {
+        "target_recall@150": 0.8168,
+        "mean_multi_source_candidates": 47.541333333333334,
+        "mean_ms": 5.544941333333333
+      },
+      "ranking": {
+        "target_hit@10": 0.3821333333333333,
+        "target_hit@50": 0.7312,
+        "mean_top1_attach_prob": 0.08679466666666667,
+        "mean_bridging_in_ranked": 6.648,
+        "mean_ms": 9.946933333333334
+      },
+      "rules": {
+        "mean_funnel": {
+          "retrieved": 118.3,
+          "ranked": 50.0,
+          "after_dedupe": 50.0,
+          "after_bopis": 48.9,
+          "after_substitute": 42.9,
+          "after_price_cap": 32.3,
+          "final": 4.0
+        },
+        "drops_per_cart": {
+          "BOPIS_STORE_OUT_OF_STOCK": 1.11,
+          "SUBSTITUTE_SAME_CATEGORY": 5.96,
+          "PRICE_ANCHOR_CAP": 10.59,
+          "DIVERSITY_CAP_L2": 23.85
+        },
+        "target_blocked_rate": 0.5517333333333333,
+        "mean_ms": 0.7130213333333333
+      },
+      "carousel": {
+        "target_hit@6": 0.15226666666666666,
+        "mean_expected_attach_rate": 0.14517602666666668,
+        "mean_expected_aov_lift_usd": 6.761349333333333,
+        "mean_expected_margin_lift_usd": 2.9732293333333333,
+        "mean_bridging_in_carousel": 0.7613333333333333,
+        "p50_total_ms": 16.41,
+        "p95_total_ms": 18.47
+      }
+    }
+  }
+}

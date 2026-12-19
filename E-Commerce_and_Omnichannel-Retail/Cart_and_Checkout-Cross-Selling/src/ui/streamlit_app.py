@@ -78,7 +78,8 @@ if "cart" not in st.session_state:
 
 st.title("🛒 Omnichannel Cart Cross-Sell Workbench")
 st.caption("Complete the Look / Frequently Bought Together · BOPIS parity · free-shipping bridging · substitute suppression · price anchoring")
-t1, t2, t3, t4 = st.tabs(["🧺 Live Cart & Checkout", "🛡️ Rules & Guardrail X-Ray", "🧠 Model & Graph Explorer", "📊 Evaluation & GPU Telemetry"])
+t1, tF, t2, t3, t4 = st.tabs(["🧺 Live Cart & Checkout", "🧭 End-to-End Flows", "🛡️ Rules & Guardrail X-Ray", "🧠 Model & Graph Explorer",
+                              "📊 Evaluation & GPU Telemetry"])
 
 # ------------------------------------------------------------------------------------------------ Tab 1
 with t1:
@@ -148,6 +149,131 @@ with t1:
                         st.markdown("</div>", unsafe_allow_html=True)
             if not recs:
                 st.warning("No recommendations survived the guardrails.")
+
+# ------------------------------------------------------------------------------------------------ Tab: flows
+def _pct(x: float) -> str:
+    return f"{100 * x:.1f}%"
+
+
+def _funnel_fig(f: dict) -> go.Figure:
+    names = [("Retrieved", "retrieved"), ("Ranked", "ranked"), ("Cart dedupe", "after_dedupe"), ("BOPIS parity", "after_bopis"),
+             ("Substitutes", "after_substitute"), ("Price cap", "after_price_cap"), ("Carousel", "final")]
+    fig = go.Figure(go.Funnel(y=[n for n, _ in names], x=[f.get(k, 0) for _, k in names], textinfo="value"))
+    fig.update_layout(height=300, margin=dict(l=5, r=5, t=5, b=5))
+    return fig
+
+
+def _mini(it: dict, mark: bool = False, extra: str = "", size: int | None = None) -> None:
+    st.image(it["image_path"], width=size if size else "stretch")
+    st.caption(("⭐ " if mark else "") + f"{it['title']} · ${it['price']:.0f}" + extra)
+
+
+with tF:
+    fpath = METRIC_DIR / "flow_results.json"
+    if not fpath.exists():
+        st.warning("No flow_results.json yet - run `python run_pipeline.py --flows-only`.")
+    else:
+        FR = json.loads(fpath.read_text(encoding="utf-8"))
+        ov, pop = FR["overall"], FR["overall"]["population"]
+        st.subheader("End-to-end flows: every stage, with metrics")
+        st.caption(f"4 flows x 2 real held-out test baskets (cart = basket prefix, ⭐ = the item the shopper really added next). "
+                   f"Population metrics cover {pop['n_carts']:,} test carts · VLM live during generation: {ov['vlm_live']}")
+        st.markdown("**Overall scorecard (all test carts, live pipeline)**")
+        a = st.columns(6)
+        a[0].metric("① Retrieval: target recall@150", _pct(pop["retrieval"]["target_recall@150"]))
+        a[1].metric("② Ranker: target in top-10", _pct(pop["ranking"]["target_hit@10"]), f"top-50 {_pct(pop['ranking']['target_hit@50'])}")
+        a[2].metric("③ Guardrails: carousel hit@6", _pct(pop["carousel"]["target_hit@6"]), f"{pop['rules']['mean_funnel']['ranked']:.0f} → {pop['rules']['mean_funnel']['final']:.1f} items")
+        a[3].metric("④ Expected attach rate", _pct(pop["carousel"]["mean_expected_attach_rate"]))
+        a[4].metric("④ Expected AOV / margin lift", f"+${pop['carousel']['mean_expected_aov_lift_usd']:.2f}", f"margin +${pop['carousel']['mean_expected_margin_lift_usd']:.2f}")
+        a[5].metric("Latency p50 / p95", f"{pop['carousel']['p50_total_ms']:.0f} / {pop['carousel']['p95_total_ms']:.0f} ms")
+        off = pipe.metrics().get("metrics", {}).get("models", {}).get("Full Hybrid + Multi-Objective Ranker")
+        if off:
+            st.caption(f"Offline benchmark (relevance only, no guardrails): HitRate@10 {off['HitRate@10']:.3f} · NDCG@10 {off['NDCG@10']:.3f} · "
+                       f"Complementarity {off['Complementarity_Score']:.3f} · Simulated AOV lift {off['Simulated_AOV_Lift_%']:.2f}%")
+        fl_titles = [f["title"] for f in FR["flows"]]
+        sel = st.radio("Flow", fl_titles, horizontal=True, key="flow_sel")
+        fl = FR["flows"][fl_titles.index(sel)]
+        st.info(fl["description"])
+        pp = fl["population"]
+        st.markdown(f"**Population for this flow: {pp['n_carts']:,} carts**")
+        b = st.columns(6)
+        b[0].metric("Retrieved recall", _pct(pp["retrieval"]["target_recall@150"]))
+        b[1].metric("Ranker top-10", _pct(pp["ranking"]["target_hit@10"]))
+        b[2].metric("Target blocked by rules", _pct(pp["rules"]["target_blocked_rate"]))
+        b[3].metric("Carousel hit@6", _pct(pp["carousel"]["target_hit@6"]))
+        b[4].metric("Bridging items / carousel", f"{pp['carousel']['mean_bridging_in_carousel']:.2f}")
+        b[5].metric("Drops / cart", f"{sum(pp['rules']['drops_per_cart'].values()):.1f}")
+        pc1, pc2 = st.columns([1, 1])
+        pc1.plotly_chart(_funnel_fig(pp["rules"]["mean_funnel"]), width="stretch", key=f"pf{fl['id']}")
+        dr = pd.Series(pp["rules"]["drops_per_cart"], name="drops per cart")
+        pc2.plotly_chart(px.bar(dr, orientation="v", title="Average guardrail drops per cart", height=300), width="stretch", key=f"pd{fl['id']}")
+        ex_tabs = st.tabs([e["label"] for e in fl["examples"]])
+        for et, ex in zip(ex_tabs, fl["examples"]):
+            with et:
+                S = ex["stages"]
+                st.markdown(f"_{ex['why']}_  \nMode **{ex['fulfillment_mode']}**" + (f" at **{ex['store_id']}**" if ex["store_id"] else "") +
+                            f" · free-shipping threshold ${ex['free_shipping_threshold']:.0f} · cart ${S['carousel']['kpis']['cart_total']:.2f}")
+                cc = st.columns(min(len(ex["cart"]) + 1, 6) + 2)
+                for c_, it in zip(cc, ex["cart"] + [ex["target"]]):
+                    with c_:
+                        _mini(it, it is ex["target"], " (held-out target)" if it is ex["target"] else "", size=120)
+                g1, g2, g3, g4 = st.columns(4)
+                with g1:
+                    st.markdown("**① Retrieval**")
+                    st.metric("Candidates", S["retrieval"]["n_candidates"], f"{S['retrieval']['multi_source']} multi-source")
+                    sc = S["retrieval"]["source_counts"]
+                    st.caption(f"PMI/Swing {sc['PMI/Swing']} · SASRec {sc['SASRec']} · Visual {sc['VisualCompat']}")
+                    st.caption(f"Target retrieved: **{S['retrieval']['target_in_candidates']}** (RRF rank {S['retrieval']['target_rrf_rank']}) · {S['retrieval']['ms']} ms")
+                with g2:
+                    st.markdown("**② Ranking**")
+                    st.metric("Top-1 attach prob", _pct(S["ranking"]["top1_attach_prob"]), f"top-10 mean {_pct(S['ranking']['mean_top10_attach_prob'])}")
+                    gain = S["ranking"]["rank_gain_vs_rrf"]
+                    st.caption(f"Target rank: RRF {S['retrieval']['target_rrf_rank']} → ranker **{S['ranking']['target_ranker_rank']}**" + (f" ({gain:+d})" if gain is not None else ""))
+                    st.caption(f"{S['ranking']['bridging_in_ranked']} bridging items in top-50 · {S['ranking']['ms']} ms")
+                with g3:
+                    st.markdown("**③ Guardrails**")
+                    st.metric("Dropped", S["rules"]["n_dropped"], f"{S['rules']['funnel']['ranked']} → {S['rules']['funnel']['final']}")
+                    st.caption(", ".join(f"{k.replace('_', ' ').title()}: {v}" for k, v in S["rules"]["drops_by_reason"].items()) or "no drops")
+                    st.caption(f"Target blocked by: **{S['rules']['target_blocked_by'] or '-'}** · {S['rules']['ms']} ms")
+                with g4:
+                    st.markdown("**④ Carousel**")
+                    k_ = S["carousel"]["kpis"]
+                    st.metric("Projected AOV", f"${k_['projected_new_aov']:.2f}", f"+${k_['expected_aov_lift']:.2f}")
+                    st.caption(f"Attach {_pct(k_['expected_attach_rate'])} · margin +${k_['expected_margin_lift']:.2f} · {S['carousel']['bridging_in_carousel']} bridging")
+                    st.caption(f"Target in carousel: **{S['carousel']['target_in_carousel']}** (pos {S['carousel']['target_position']}) · total {S['carousel']['total_ms']} ms")
+                st.plotly_chart(_funnel_fig(S["rules"]["funnel"]), width="stretch", key=f"ef{fl['id']}{ex['label']}")
+                if ex["styling"]:
+                    st.success(f"✨ **{ex['styling']['headline']}** · harmony {ex['styling']['visual_harmony_score']}/10 · source `{ex['styling']['source']}` · VLM {ex['latency_ms']['vlm_ms']:.0f} ms")
+                st.markdown("**Final carousel**")
+                rc = st.columns(6)
+                for c_, it in zip(rc, ex["recommendations"]):
+                    with c_:
+                        _mini(it, it["sku_id"] == ex["target"]["sku_id"], f" · {_pct(it['attach_prob'])}" + (" 🚚" if it["bridges_free_shipping"] else ""))
+                        for tag in it["retrieval_sources"]:
+                            st.caption(f"`{tag}`")
+                        if it["vlm_styling_rationale"]:
+                            st.caption(f"💬 {it['vlm_styling_rationale']}")
+                if ex["audit_log"]:
+                    st.markdown("**Guardrail audit (first 15)**")
+                    st.dataframe(pd.DataFrame(ex["audit_log"])[["sku_id", "title", "price", "score", "reason_code", "detail"]], hide_index=True, width="stretch")
+        st.markdown("**Flow comparison (populations and examples)**")
+        rows = []
+        for f_ in FR["flows"]:
+            p_ = f_["population"]
+            rows.append({"flow": f_["title"], "scope": f"population ({p_['n_carts']:,})", "recall@150": p_["retrieval"]["target_recall@150"],
+                         "ranker top-10": p_["ranking"]["target_hit@10"], "carousel hit@6": p_["carousel"]["target_hit@6"],
+                         "attach rate": p_["carousel"]["mean_expected_attach_rate"], "AOV lift $": p_["carousel"]["mean_expected_aov_lift_usd"],
+                         "latency ms": p_["carousel"]["p50_total_ms"]})
+            for e_ in f_["examples"]:
+                S_ = e_["stages"]
+                rows.append({"flow": f_["title"], "scope": e_["label"].split(":")[0], "recall@150": float(S_["retrieval"]["target_in_candidates"]),
+                             "ranker top-10": float((S_["ranking"]["target_ranker_rank"] or 99) <= 10), "carousel hit@6": float(S_["carousel"]["target_in_carousel"]),
+                             "attach rate": S_["carousel"]["kpis"]["expected_attach_rate"], "AOV lift $": S_["carousel"]["kpis"]["expected_aov_lift"],
+                             "latency ms": S_["carousel"]["total_ms"]})
+        st.dataframe(pd.DataFrame(rows).style.format({"recall@150": "{:.3f}", "ranker top-10": "{:.3f}", "carousel hit@6": "{:.3f}", "attach rate": "{:.3f}",
+                                                      "AOV lift $": "{:.2f}", "latency ms": "{:.1f}"}), hide_index=True, width="stretch")
+        if (PLOT_DIR / "flow_metrics.png").exists():
+            st.image(str(PLOT_DIR / "flow_metrics.png"))
 
 # ------------------------------------------------------------------------------------------------ Tab 2
 with t2:

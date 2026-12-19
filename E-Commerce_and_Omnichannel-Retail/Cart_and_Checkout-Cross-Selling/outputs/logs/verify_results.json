@@ -17,7 +17,7 @@
   {
     "check": "recommend SHIP_TO_HOME",
     "pass": true,
-    "detail": "6 recs, {'ranking_ms': 8.96, 'retrieval_ms': 4.97, 'rules_ms': 0.21, 'total_ms': 14.68, 'vlm_ms': 0.0}"
+    "detail": "6 recs, {'ranking_ms': 6.32, 'retrieval_ms': 4.59, 'rules_ms': 0.18, 'total_ms': 11.56, 'vlm_ms': 0.0}"
   },
   {
     "check": "recommend BOPIS (all in stock at STORE_102)",
@@ -27,7 +27,7 @@
   {
     "check": "VLM stylist source (fallback)",
     "pass": true,
-    "detail": "source=fallback headline='Complete Your Minimalist Look' vlm_ms=1.51"
+    "detail": "source=fallback headline='Complete Your Minimalist Look' vlm_ms=1.1"
   },
   {
     "check": "explain-vlm endpoint",
@@ -62,7 +62,7 @@
   {
     "check": "recommend SHIP_TO_HOME",
     "pass": true,
-    "detail": "6 recs, {'ranking_ms': 7.73, 'retrieval_ms': 4.58, 'rules_ms': 0.22, 'total_ms': 13.04, 'vlm_ms': 0.0}"
+    "detail": "6 recs, {'ranking_ms': 8.64, 'retrieval_ms': 4.15, 'rules_ms': 0.21, 'total_ms': 13.55, 'vlm_ms': 0.0}"
   },
   {
     "check": "recommend BOPIS (all in stock at STORE_102)",
@@ -72,12 +72,12 @@
   {
     "check": "VLM stylist source (live)",
     "pass": true,
-    "detail": "source=vlm headline='Classic Minimalist Ensemble with a Pop of Color' vlm_ms=4696.77"
+    "detail": "source=cache:vlm headline='Classic Minimalist Ensemble with a Pop of Color' vlm_ms=0.29"
   },
   {
     "check": "explain-vlm endpoint",
     "pass": true,
-    "detail": "source=vlm"
+    "detail": "source=cache:vlm"
   },
   {
     "check": "/api/v1/metrics",
