@@ -1,0 +1,62 @@
+2026-12-19 10:57:01,370 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 10:57:01,378 INFO omni.pipeline: === stage: data ===
+2026-12-19 10:57:01,799 INFO omni.data: Events: 150000 | click 0.330 atc 0.162 purchase 0.082 return|purchase 0.176 repeat7 0.486
+2026-12-19 10:57:01,814 INFO omni.pipeline: Data saved (10000 users, 5000 items, 150000 events)
+2026-12-19 10:57:01,817 INFO omni.pipeline: stage data done in 0.4s
+2026-12-19 10:57:01,818 INFO omni.pipeline: === stage: train ===
+2026-12-19 10:57:01,969 INFO omni.pipeline: Two-Tower params: 1.05M | alloc 10 MB / reserved 27 MB
+2026-12-19 10:57:06,258 INFO omni.two_tower: TT ep 01 train 5.8204 val 5.8974 R@50 0.2472 (2.1s)
+2026-12-19 10:57:07,727 INFO omni.two_tower: TT ep 02 train 5.2967 val 5.6722 R@50 0.2850 (1.4s)
+2026-12-19 10:57:09,312 INFO omni.two_tower: TT ep 03 train 5.1406 val 5.5743 R@50 0.3074 (1.6s)
+2026-12-19 10:57:10,777 INFO omni.two_tower: TT ep 04 train 5.0438 val 5.5216 R@50 0.3291 (1.5s)
+2026-12-19 10:57:12,221 INFO omni.two_tower: TT ep 05 train 4.9896 val 5.4804 R@50 0.3287 (1.4s)
+2026-12-19 10:57:13,677 INFO omni.two_tower: TT ep 06 train 4.9343 val 5.4608 R@50 0.3454 (1.5s)
+2026-12-19 10:57:15,237 INFO omni.two_tower: TT ep 07 train 4.8896 val 5.4300 R@50 0.3509 (1.5s)
+2026-12-19 10:57:16,664 INFO omni.two_tower: TT ep 08 train 4.8527 val 5.4075 R@50 0.3523 (1.4s)
+2026-12-19 10:57:18,230 INFO omni.two_tower: TT ep 09 train 4.8055 val 5.4169 R@50 0.3568 (1.6s)
+2026-12-19 10:57:19,733 INFO omni.two_tower: TT ep 10 train 4.7599 val 5.4090 R@50 0.3584 (1.5s)
+2026-12-19 10:57:21,262 INFO omni.two_tower: TT ep 11 train 4.7123 val 5.4087 R@50 0.3659 (1.5s)
+2026-12-19 10:57:22,699 INFO omni.two_tower: TT ep 12 train 4.6589 val 5.4563 R@50 0.3637 (1.4s)
+2026-12-19 10:57:24,188 INFO omni.two_tower: TT ep 13 train 4.5903 val 5.4550 R@50 0.3608 (1.5s)
+2026-12-19 10:57:25,702 INFO omni.two_tower: TT ep 14 train 4.5121 val 5.5005 R@50 0.3596 (1.5s)
+2026-12-19 10:57:27,196 INFO omni.two_tower: TT ep 15 train 4.4188 val 5.5638 R@50 0.3554 (1.5s)
+2026-12-19 10:57:27,197 INFO omni.two_tower: Early stopping at epoch 15
+2026-12-19 10:57:27,674 INFO omni.pipeline: MMoE params: 0.26M | input dim 268 (cross 11)
+2026-12-19 10:57:28,971 INFO omni.mmoe: MMoE ep 01 loss 2.1856 val 1.9180 AUC 0.818 0.798 0.774 0.534 0.636
+2026-12-19 10:57:30,002 INFO omni.mmoe: MMoE ep 02 loss 1.8556 val 1.8862 AUC 0.828 0.806 0.788 0.626 0.637
+2026-12-19 10:57:30,955 INFO omni.mmoe: MMoE ep 03 loss 1.8309 val 1.8738 AUC 0.829 0.808 0.792 0.629 0.639
+2026-12-19 10:57:31,984 INFO omni.mmoe: MMoE ep 04 loss 1.8152 val 1.8684 AUC 0.829 0.809 0.793 0.640 0.641
+2026-12-19 10:57:32,988 INFO omni.mmoe: MMoE ep 05 loss 1.7996 val 1.8690 AUC 0.827 0.808 0.793 0.646 0.641
+2026-12-19 10:57:33,920 INFO omni.mmoe: MMoE ep 06 loss 1.7902 val 1.8752 AUC 0.825 0.808 0.794 0.650 0.641
+2026-12-19 10:57:34,860 INFO omni.mmoe: MMoE ep 07 loss 1.7814 val 1.8755 AUC 0.825 0.807 0.793 0.650 0.641
+2026-12-19 10:57:35,805 INFO omni.mmoe: MMoE ep 08 loss 1.7776 val 1.8779 AUC 0.824 0.807 0.793 0.650 0.642
+2026-12-19 10:57:36,740 INFO omni.mmoe: MMoE ep 09 loss 1.7725 val 1.8803 AUC 0.823 0.807 0.793 0.651 0.642
+2026-12-19 10:57:37,784 INFO omni.mmoe: MMoE ep 10 loss 1.7718 val 1.8792 AUC 0.823 0.807 0.793 0.651 0.642
+2026-12-19 10:57:37,807 INFO omni.pipeline: stage train done in 36.0s
+2026-12-19 10:57:37,808 INFO omni.pipeline: === stage: index ===
+2026-12-19 10:57:37,857 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 10:57:37,864 INFO omni.pipeline: Index saved (5000 vectors, backend=torch-cuda)
+2026-12-19 10:57:37,868 INFO omni.pipeline: stage index done in 0.1s
+2026-12-19 10:57:37,869 INFO omni.pipeline: === stage: eval ===
+2026-12-19 10:57:37,952 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 10:57:38,312 INFO omni.eval: Retrieval: {'recall@50': 0.3678, 'warm_recall@50': 0.4092, 'cold_start_recall@50': 0.076, 'random_recall@50': 0.01, 'recall@200': 0.5629, 'warm_recall@200': 0.5976, 'cold_start_recall@200': 0.319, 'random_recall@200': 0.04, 'recall@500': 0.801, 'warm_recall@500': 0.8159, 'cold_start_recall@500': 0.6959, 'random_recall@500': 0.1}
+2026-12-19 10:58:45,406 INFO omni.eval: Eval summary written. NDCG@10=0.0131 latency p50/p95/p99={'p50': 17.817949992604554, 'p95': 23.644814992439926, 'p99': 25.829329984262586}
+2026-12-19 10:58:45,410 INFO omni.pipeline: stage eval done in 67.5s
+2026-12-19 10:58:45,411 INFO omni.pipeline: === stage: viz ===
+2026-12-19 10:58:45,998 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 10:59:08,126 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\two_tower_training_curves.png
+2026-12-19 10:59:08,707 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\mmoe_multitask_loss_and_auc.png
+2026-12-19 10:59:09,376 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\mmoe_roc_pr_curves.png
+2026-12-19 10:59:09,832 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\mmr_diversity_vs_margin_tradeoff.png
+2026-12-19 10:59:10,523 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\inference_latency_breakdown.png
+2026-12-19 11:00:01,127 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\item_embedding_umap_categories.png
+2026-12-19 11:00:01,580 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\cold_vs_warm_item_alignment.png
+2026-12-19 11:00:02,277 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\user_session_intent_drift.png
+2026-12-19 11:00:02,787 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\mmoe_expert_gate_heatmap.png
+2026-12-19 11:00:04,514 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\omnichannel_feature_distributions.png
+2026-12-19 11:00:04,518 INFO omni.pipeline: stage viz done in 79.1s
+2026-12-19 11:00:04,518 INFO omni.pipeline: Pipeline finished in 183.1s
+2026-12-19 11:00:19,983 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 11:00:20,404 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:01:33,163 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 11:01:33,577 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda

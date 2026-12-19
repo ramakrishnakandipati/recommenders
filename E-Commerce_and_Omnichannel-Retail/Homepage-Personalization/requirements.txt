@@ -1,0 +1,19 @@
+torch>=2.2
+numpy>=1.26
+pandas>=2.0
+pyyaml>=6.0
+rich>=13.0
+faiss-gpu>=1.7.2; sys_platform == "linux"
+faiss-cpu>=1.7.4; sys_platform != "linux"
+flask>=3.0
+flasgger>=0.9.7
+flask-cors>=4.0
+streamlit>=1.35
+plotly>=5.20
+matplotlib>=3.8
+seaborn>=0.13
+umap-learn>=0.5.5
+scikit-learn>=1.4
+requests>=2.31
+pytest>=8.0
+playwright>=1.44

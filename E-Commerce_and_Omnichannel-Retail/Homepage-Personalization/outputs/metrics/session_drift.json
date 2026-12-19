@@ -1,0 +1,6 @@
+{
+  "n_users": 200.0,
+  "mean_share_target_before": 0.0353333333,
+  "mean_share_target_after": 0.553,
+  "frac_users_shifted_toward_intent": 0.975
+}

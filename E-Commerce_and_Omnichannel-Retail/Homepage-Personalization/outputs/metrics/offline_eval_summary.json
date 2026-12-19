@@ -1,0 +1,104 @@
+{
+  "retrieval_backend": "torch-cuda",
+  "retrieval": {
+    "n_test_positives": 4869,
+    "n_cold_positives": 605,
+    "recall@50": 0.3678373382624769,
+    "warm_recall@50": 0.40924015009380865,
+    "cold_start_recall@50": 0.07603305785123966,
+    "random_recall@50": 0.01,
+    "recall@200": 0.5629492708975149,
+    "warm_recall@200": 0.5975609756097561,
+    "cold_start_recall@200": 0.31900826446280994,
+    "random_recall@200": 0.04,
+    "recall@500": 0.8009858287122612,
+    "warm_recall@500": 0.8159005628517824,
+    "cold_start_recall@500": 0.6958677685950413,
+    "random_recall@500": 0.1
+  },
+  "task_auc": {
+    "pCTR": 0.8374354996577085,
+    "pATC": 0.819954208260586,
+    "pCVR": 0.7985211830877635,
+    "pReturn": 0.6172764227642277,
+    "pRetention": 0.6510388532200613
+  },
+  "gauc": {
+    "pCTR": 0.8374772256728784,
+    "pATC": 0.8139735022320028,
+    "pCVR": 0.7834783371519394,
+    "pReturn": null,
+    "pRetention": 0.635064380188099
+  },
+  "ndcg@10": 0.013065731152892113,
+  "ndcg@10_business_score": 0.005458031315356493,
+  "homepage": {
+    "gini_diversity": 0.1785333333333333,
+    "net_margin@10": 189.06733135232247,
+    "n_unique_items": 998,
+    "catalog_coverage": 0.5228,
+    "exposure_gini": 0.7529027666666667,
+    "n_requests": 300
+  },
+  "mmr_sweep": [
+    {
+      "mmr_lambda": 1.0,
+      "gini_diversity": 0.14053333333333332,
+      "net_margin@10": 191.6935383741653,
+      "n_unique_items": 746
+    },
+    {
+      "mmr_lambda": 0.9,
+      "gini_diversity": 0.15013333333333334,
+      "net_margin@10": 190.8217454476097,
+      "n_unique_items": 745
+    },
+    {
+      "mmr_lambda": 0.8,
+      "gini_diversity": 0.1664,
+      "net_margin@10": 190.68029768725842,
+      "n_unique_items": 736
+    },
+    {
+      "mmr_lambda": 0.7,
+      "gini_diversity": 0.19946666666666663,
+      "net_margin@10": 187.85225070441484,
+      "n_unique_items": 734
+    },
+    {
+      "mmr_lambda": 0.6,
+      "gini_diversity": 0.23586666666666664,
+      "net_margin@10": 185.8065219105573,
+      "n_unique_items": 737
+    },
+    {
+      "mmr_lambda": 0.5,
+      "gini_diversity": 0.3126666666666666,
+      "net_margin@10": 177.69897778157372,
+      "n_unique_items": 723
+    },
+    {
+      "mmr_lambda": 0.4,
+      "gini_diversity": 0.5758666666666666,
+      "net_margin@10": 141.84506893241524,
+      "n_unique_items": 615
+    },
+    {
+      "mmr_lambda": 0.3,
+      "gini_diversity": 0.8190666666666666,
+      "net_margin@10": 82.38583279332852,
+      "n_unique_items": 390
+    },
+    {
+      "mmr_lambda": 0.2,
+      "gini_diversity": 0.8377333333333333,
+      "net_margin@10": 64.1681973510024,
+      "n_unique_items": 367
+    }
+  ],
+  "latency_ms": {
+    "p50": 17.817949992604554,
+    "p95": 23.644814992439926,
+    "p99": 25.829329984262586
+  }
+}

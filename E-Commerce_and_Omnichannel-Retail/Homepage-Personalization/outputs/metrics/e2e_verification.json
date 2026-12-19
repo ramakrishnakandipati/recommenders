@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "name": "Flask API started",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Streamlit started",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "GET /health",
+      "passed": true,
+      "detail": "device=cuda index=5000 backend=torch-cuda"
+    },
+    {
+      "name": "GET /users/presets returns 4 personas",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "recommend[loyalist] 4 carousels, deduplicated",
+      "passed": true,
+      "detail": "displayed=40 funnel={'after_geo_fence': 467, 'after_inventory': 473, 'after_purchase_suppression': 467, 'displayed': 40, 'retrieved': 501, 'scored': 467}"
+    },
+    {
+      "name": "recommend[shifter] 4 carousels, deduplicated",
+      "passed": true,
+      "detail": "displayed=40 funnel={'after_geo_fence': 476, 'after_inventory': 481, 'after_purchase_suppression': 476, 'displayed': 40, 'retrieved': 502, 'scored': 476}"
+    },
+    {
+      "name": "recommend[bopis] 4 carousels, deduplicated",
+      "passed": true,
+      "detail": "displayed=40 funnel={'after_geo_fence': 157, 'after_inventory': 157, 'after_purchase_suppression': 157, 'displayed': 40, 'retrieved': 501, 'scored': 157}"
+    },
+    {
+      "name": "recommend[cold] 4 carousels, deduplicated",
+      "passed": true,
+      "detail": "displayed=40 funnel={'after_geo_fence': 456, 'after_inventory': 475, 'after_purchase_suppression': 456, 'displayed': 40, 'retrieved': 500, 'scored': 456}"
+    },
+    {
+      "name": "inference latency < 50 ms (p50/p95/p99)",
+      "passed": true,
+      "detail": "pipeline 18.5/22.8/28.7 ms; HTTP round-trip p50 23.7 ms"
+    },
+    {
+      "name": "POST /session/event accepts clicks",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "real-time clicks in 'Appliances' adapt the homepage",
+      "passed": true,
+      "detail": "homepage share 0% -> 22%; Continue carousel 0% -> 90%; Top Picks 0% -> 0%"
+    },
+    {
+      "name": "session recommend latency after clicks < budget",
+      "passed": true,
+      "detail": "19.6 ms"
+    },
+    {
+      "name": "GET /metrics serves saved evaluation",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid payload -> 400",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Swagger UI served at /apidocs",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Streamlit renders without exceptions",
+      "passed": true,
+      "detail": "0 exception blocks"
+    },
+    {
+      "name": "6 screenshots captured",
+      "passed": true,
+      "detail": "{'swagger_ui.png': 112151, 'api_recommend_response.png': 296091, 'streamlit_tab1_simulator.png': 194440, 'streamlit_tab2_explainability.png': 186798, 'streamlit_tab3_coldstart_lab.png': 148305, 'streamlit_tab4_metrics_gallery.png': 143224}"
+    }
+  ],
+  "screenshots": [
+    "swagger_ui.png",
+    "api_recommend_response.png",
+    "streamlit_tab1_simulator.png",
+    "streamlit_tab2_explainability.png",
+    "streamlit_tab3_coldstart_lab.png",
+    "streamlit_tab4_metrics_gallery.png"
+  ],
+  "latency": {
+    "pipeline_ms": {
+      "p50": 18.47729997825809,
+      "p95": 22.79514997790102,
+      "p99": 28.71768999379129
+    },
+    "http_roundtrip_ms": {
+      "p50": 23.722150013782084,
+      "p95": 27.94646001420915
+    },
+    "n": 120
+  },
+  "all_passed": true
+}
