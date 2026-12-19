@@ -25,13 +25,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.82529998710379,
-                "retrieval": 0.9833999793045223,
-                "business_rules": 0.49860001308843493,
-                "mmoe_scoring": 1.6835000133141875,
-                "rerank_assembly": 3.8146000006236136,
-                "response_build": 0.2294000005349517,
-                "total": 9.44980001077056
+                "user_encoding": 3.245099971536547,
+                "retrieval": 1.9316000398248434,
+                "business_rules": 1.0526999831199646,
+                "mmoe_scoring": 4.501899995375425,
+                "rerank_assembly": 6.607800023630261,
+                "response_build": 0.48069999320432544,
+                "total": 18.757800047751516
               },
               "funnel": {
                 "retrieved": 501,
@@ -120,8 +120,8 @@
                       "gini_simpson": 0.0,
                       "new_arrivals": 6,
                       "store_pickup_share": 0.2,
-                      "mean_pCTR": 0.6056053578853607,
-                      "expected_net_margin": 8.628801154099722
+                      "mean_pCTR": 0.6073869943618775,
+                      "expected_net_margin": 10.206813943763365
                     }
                   },
                   "displayed": 40,
@@ -521,30 +521,6 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
-                      "item_id": 1181,
-                      "name": "Brand-06 Grocery #1181",
-                      "category": "Grocery",
-                      "price": 14.61,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.8696635365486145,
-                      "pCTR": 0.6767918467521667,
-                      "pCVR": 0.280643105506897,
-                      "pReturn": 0.18161681294441223
-                    },
-                    {
-                      "item_id": 2870,
-                      "name": "Brand-16 Grocery #2870",
-                      "category": "Grocery",
-                      "price": 11.12,
-                      "badge": "Ship or Pick up today (Store #13)",
-                      "is_new_arrival": true,
-                      "score": 0.8165258169174194,
-                      "pCTR": 0.5964048504829407,
-                      "pCVR": 0.24786417186260223,
-                      "pReturn": 0.14704489707946777
-                    },
-                    {
                       "item_id": 3953,
                       "name": "Brand-30 Grocery #3953",
                       "category": "Grocery",
@@ -557,40 +533,64 @@
                       "pReturn": 0.14473794400691986
                     },
                     {
-                      "item_id": 2717,
-                      "name": "Brand-30 Grocery #2717",
+                      "item_id": 1126,
+                      "name": "Brand-31 Grocery #1126",
                       "category": "Grocery",
-                      "price": 20.71,
+                      "price": 10.56,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.8252835869789124,
+                      "pCTR": 0.606703519821167,
+                      "pCVR": 0.23704230785369873,
+                      "pReturn": 0.18265341222286224
+                    },
+                    {
+                      "item_id": 3352,
+                      "name": "Brand-06 Grocery #3352",
+                      "category": "Grocery",
+                      "price": 43.13,
                       "badge": "Ship or Pick up today (Store #13)",
                       "is_new_arrival": true,
-                      "score": 0.7869963049888611,
-                      "pCTR": 0.5551942586898804,
-                      "pCVR": 0.2365630716085434,
-                      "pReturn": 0.14970116317272186
+                      "score": 0.7496620416641235,
+                      "pCTR": 0.5224509835243225,
+                      "pCVR": 0.27131110429763794,
+                      "pReturn": 0.14275242388248444
                     },
                     {
-                      "item_id": 87,
-                      "name": "Brand-12 Grocery #87",
+                      "item_id": 2850,
+                      "name": "Brand-30 Grocery #2850",
                       "category": "Grocery",
-                      "price": 24.92,
-                      "badge": "Ships online",
+                      "price": 30.08,
+                      "badge": "Ship or Pick up today (Store #13)",
                       "is_new_arrival": true,
-                      "score": 0.705022931098938,
-                      "pCTR": 0.4831150770187378,
-                      "pCVR": 0.1906515210866928,
-                      "pReturn": 0.18515929579734802
+                      "score": 0.7447533011436462,
+                      "pCTR": 0.502016007900238,
+                      "pCVR": 0.24191762506961823,
+                      "pReturn": 0.13928323984146118
                     },
                     {
-                      "item_id": 3366,
-                      "name": "Brand-24 Grocery #3366",
+                      "item_id": 154,
+                      "name": "Brand-18 Grocery #154",
                       "category": "Grocery",
-                      "price": 18.68,
+                      "price": 17.4,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 0.8191532492637634,
-                      "pCTR": 0.5917715430259705,
-                      "pCVR": 0.23033133149147034,
-                      "pReturn": 0.14855115115642548
+                      "score": 0.8624081015586853,
+                      "pCTR": 0.6526398658752441,
+                      "pCVR": 0.27238336205482483,
+                      "pReturn": 0.1629287153482437
+                    },
+                    {
+                      "item_id": 2385,
+                      "name": "Brand-30 Grocery #2385",
+                      "category": "Grocery",
+                      "price": 18.16,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.8909740447998047,
+                      "pCTR": 0.6372835636138916,
+                      "pCVR": 0.2443452775478363,
+                      "pReturn": 0.1591954082250595
                     },
                     {
                       "item_id": 3351,
@@ -668,13 +668,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.3809000374749303,
-                "retrieval": 0.8978999685496092,
-                "business_rules": 0.45490002958104014,
-                "mmoe_scoring": 1.6926999669522047,
-                "rerank_assembly": 4.233800049405545,
-                "response_build": 0.23419997887685895,
-                "total": 9.070900036022067
+                "user_encoding": 3.092000028118491,
+                "retrieval": 2.520799986086786,
+                "business_rules": 1.0554000036790967,
+                "mmoe_scoring": 4.167500010225922,
+                "rerank_assembly": 7.0665000239387155,
+                "response_build": 0.5146999610587955,
+                "total": 18.73329997761175
               },
               "funnel": {
                 "retrieved": 502,
@@ -762,9 +762,9 @@
                       "n_categories": 1,
                       "gini_simpson": 0.0,
                       "new_arrivals": 6,
-                      "store_pickup_share": 0.3,
-                      "mean_pCTR": 0.5858227729797363,
-                      "expected_net_margin": 77.22734735527631
+                      "store_pickup_share": 0.2,
+                      "mean_pCTR": 0.594145655632019,
+                      "expected_net_margin": 72.96947282272129
                     }
                   },
                   "displayed": 40,
@@ -1164,28 +1164,52 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
-                      "item_id": 4617,
-                      "name": "Brand-47 Pet Supplies #4617",
+                      "item_id": 4354,
+                      "name": "Brand-47 Pet Supplies #4354",
                       "category": "Pet Supplies",
-                      "price": 175.23,
+                      "price": 129.8,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 0.9600867629051208,
-                      "pCTR": 0.4958178997039795,
-                      "pCVR": 0.16572409868240356,
-                      "pReturn": 0.1399679034948349
+                      "score": 1.1238278150558472,
+                      "pCTR": 0.643255889415741,
+                      "pCVR": 0.22354355454444885,
+                      "pReturn": 0.16072916984558105
                     },
                     {
-                      "item_id": 827,
-                      "name": "Brand-23 Pet Supplies #827",
+                      "item_id": 3335,
+                      "name": "Brand-47 Pet Supplies #3335",
                       "category": "Pet Supplies",
-                      "price": 113.09,
+                      "price": 169.8,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.9793660640716553,
+                      "pCTR": 0.5400638580322266,
+                      "pCVR": 0.1902022510766983,
+                      "pReturn": 0.14561699330806732
+                    },
+                    {
+                      "item_id": 2357,
+                      "name": "Brand-36 Pet Supplies #2357",
+                      "category": "Pet Supplies",
+                      "price": 133.04,
                       "badge": "Ship or Pick up today (Store #12)",
                       "is_new_arrival": true,
-                      "score": 1.098813772201538,
-                      "pCTR": 0.6542748808860779,
-                      "pCVR": 0.24439354240894318,
-                      "pReturn": 0.13195659220218658
+                      "score": 0.9205301403999329,
+                      "pCTR": 0.6644793748855591,
+                      "pCVR": 0.2646791934967041,
+                      "pReturn": 0.12797993421554565
+                    },
+                    {
+                      "item_id": 4064,
+                      "name": "Brand-23 Pet Supplies #4064",
+                      "category": "Pet Supplies",
+                      "price": 188.59,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.9866889715194702,
+                      "pCTR": 0.5001224279403687,
+                      "pCVR": 0.16492751240730286,
+                      "pReturn": 0.13765716552734375
                     },
                     {
                       "item_id": 836,
@@ -1200,40 +1224,16 @@
                       "pReturn": 0.13524103164672852
                     },
                     {
-                      "item_id": 825,
-                      "name": "Brand-09 Pet Supplies #825",
+                      "item_id": 2350,
+                      "name": "Brand-47 Pet Supplies #2350",
                       "category": "Pet Supplies",
-                      "price": 81.21,
+                      "price": 81.39,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 0.8894739747047424,
-                      "pCTR": 0.5928196310997009,
-                      "pCVR": 0.2648651897907257,
-                      "pReturn": 0.19457006454467773
-                    },
-                    {
-                      "item_id": 2139,
-                      "name": "Brand-16 Pet Supplies #2139",
-                      "category": "Pet Supplies",
-                      "price": 157.94,
-                      "badge": "Ship or Pick up today (Store #12)",
-                      "is_new_arrival": true,
-                      "score": 1.034598708152771,
-                      "pCTR": 0.48393988609313965,
-                      "pCVR": 0.1819218546152115,
-                      "pReturn": 0.12677854299545288
-                    },
-                    {
-                      "item_id": 1964,
-                      "name": "Brand-05 Pet Supplies #1964",
-                      "category": "Pet Supplies",
-                      "price": 159.99,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.9544863700866699,
-                      "pCTR": 0.5834336876869202,
-                      "pCVR": 0.21799562871456146,
-                      "pReturn": 0.1319974660873413
+                      "score": 0.8392203450202942,
+                      "pCTR": 0.54559326171875,
+                      "pCVR": 0.2024937868118286,
+                      "pReturn": 0.16614031791687012
                     },
                     {
                       "item_id": 3287,
@@ -1292,12 +1292,12 @@
         }
       ],
       "aggregate": {
-        "latency_ms": 9.260350023396313,
+        "latency_ms": 18.745550012681633,
         "pass_rate": 0.9092949559049233,
         "page_gini_simpson": 0.33437499999999987,
         "new_arrivals": 12.0,
-        "mean_pCTR": 0.5115363112185151,
-        "expected_net_margin": 271.55714783236,
+        "mean_pCTR": 0.512799376109615,
+        "expected_net_margin": 270.2172169609143,
         "bopis_pickup_share": 1.0,
         "duplicates": 0.0
       }
@@ -1323,13 +1323,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.4078000094741583,
-                "retrieval": 0.8900999673642218,
-                "business_rules": 0.46060001477599144,
-                "mmoe_scoring": 1.6765000182203948,
-                "rerank_assembly": 3.666199976578355,
-                "response_build": 0.21060003200545907,
-                "total": 8.480200020130724
+                "user_encoding": 3.4672999754548073,
+                "retrieval": 2.107100037392229,
+                "business_rules": 1.0780000011436641,
+                "mmoe_scoring": 4.611599957570434,
+                "rerank_assembly": 8.156900003086776,
+                "response_build": 0.5572999943979084,
+                "total": 20.69179998943582
               },
               "funnel": {
                 "retrieved": 500,
@@ -1414,24 +1414,23 @@
                     },
                     "discovery": {
                       "n_items": 10,
-                      "n_categories": 2,
-                      "gini_simpson": 0.17999999999999994,
+                      "n_categories": 1,
+                      "gini_simpson": 0.0,
                       "new_arrivals": 6,
                       "store_pickup_share": 0.3,
-                      "mean_pCTR": 0.8047089040279388,
-                      "expected_net_margin": 49.614900536348316
+                      "mean_pCTR": 0.8275969386100769,
+                      "expected_net_margin": 49.77920105724002
                     }
                   },
                   "displayed": 40,
                   "unique": 40,
                   "duplicates": 0,
-                  "page_gini_simpson": 0.04875000000000007,
+                  "page_gini_simpson": 0.0,
                   "new_arrivals": 10
                 }
               },
               "page_category_share": {
-                "Apparel": 0.975,
-                "Furniture": 0.025
+                "Apparel": 1.0
               },
               "target_category_share_page": 0.0,
               "target_category_share_continue": 0.0,
@@ -1819,28 +1818,16 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
-                      "item_id": 3975,
-                      "name": "Brand-27 Apparel #3975",
+                      "item_id": 51,
+                      "name": "Brand-39 Apparel #51",
                       "category": "Apparel",
-                      "price": 60.76,
+                      "price": 50.98,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 1.1240453720092773,
-                      "pCTR": 0.803077220916748,
-                      "pCVR": 0.21814651787281036,
-                      "pReturn": 0.17338331043720245
-                    },
-                    {
-                      "item_id": 372,
-                      "name": "Brand-02 Furniture #372",
-                      "category": "Furniture",
-                      "price": 380.99,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.983230471611023,
-                      "pCTR": 0.6609988808631897,
-                      "pCVR": 0.20125895738601685,
-                      "pReturn": 0.12006255984306335
+                      "score": 1.1934491395950317,
+                      "pCTR": 0.8411802649497986,
+                      "pCVR": 0.2399541288614273,
+                      "pReturn": 0.23132435977458954
                     },
                     {
                       "item_id": 2500,
@@ -1855,40 +1842,52 @@
                       "pReturn": 0.15644511580467224
                     },
                     {
-                      "item_id": 926,
-                      "name": "Brand-03 Apparel #926",
+                      "item_id": 1578,
+                      "name": "Brand-15 Apparel #1578",
                       "category": "Apparel",
-                      "price": 97.64,
-                      "badge": "Ship or Pick up today (Store #15)",
+                      "price": 66.4,
+                      "badge": "Pick up today (Store #15)",
                       "is_new_arrival": true,
-                      "score": 1.0815037488937378,
-                      "pCTR": 0.69835364818573,
-                      "pCVR": 0.183278888463974,
-                      "pReturn": 0.19504494965076447
+                      "score": 1.2166694402694702,
+                      "pCTR": 0.817351758480072,
+                      "pCVR": 0.23925042152404785,
+                      "pReturn": 0.18264594674110413
                     },
                     {
-                      "item_id": 4591,
-                      "name": "Brand-25 Apparel #4591",
+                      "item_id": 1795,
+                      "name": "Brand-03 Apparel #1795",
                       "category": "Apparel",
-                      "price": 70.21,
-                      "badge": "Ship or Pick up today (Store #15)",
-                      "is_new_arrival": true,
-                      "score": 1.2127898931503296,
-                      "pCTR": 0.8283953666687012,
-                      "pCVR": 0.26837384700775146,
-                      "pReturn": 0.1884312629699707
-                    },
-                    {
-                      "item_id": 4923,
-                      "name": "Brand-39 Apparel #4923",
-                      "category": "Apparel",
-                      "price": 57.43,
+                      "price": 107.92,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 1.2048218250274658,
-                      "pCTR": 0.868091344833374,
-                      "pCVR": 0.26554253697395325,
-                      "pReturn": 0.18653492629528046
+                      "score": 1.1464238166809082,
+                      "pCTR": 0.8222357034683228,
+                      "pCVR": 0.2771424949169159,
+                      "pReturn": 0.23297728598117828
+                    },
+                    {
+                      "item_id": 4120,
+                      "name": "Brand-27 Apparel #4120",
+                      "category": "Apparel",
+                      "price": 40.44,
+                      "badge": "Ship or Pick up today (Store #15)",
+                      "is_new_arrival": true,
+                      "score": 1.2094672918319702,
+                      "pCTR": 0.8904698491096497,
+                      "pCVR": 0.3258056342601776,
+                      "pReturn": 0.17962588369846344
+                    },
+                    {
+                      "item_id": 2245,
+                      "name": "Brand-03 Apparel #2245",
+                      "category": "Apparel",
+                      "price": 143.74,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 1.201066493988037,
+                      "pCTR": 0.7165592312812805,
+                      "pCVR": 0.1849592924118042,
+                      "pReturn": 0.2221761792898178
                     },
                     {
                       "item_id": 2632,
@@ -1958,13 +1957,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.3553999597206712,
-                "retrieval": 0.8835000335238874,
-                "business_rules": 0.4175999783910811,
-                "mmoe_scoring": 1.9035000004805624,
-                "rerank_assembly": 4.065099987201393,
-                "response_build": 0.2639000304043293,
-                "total": 9.046200022567064
+                "user_encoding": 3.673399973195046,
+                "retrieval": 2.425700018648058,
+                "business_rules": 1.129099982790649,
+                "mmoe_scoring": 4.329200019128621,
+                "rerank_assembly": 7.882600009907037,
+                "response_build": 0.49979996401816607,
+                "total": 20.329399965703487
               },
               "funnel": {
                 "retrieved": 500,
@@ -2052,9 +2051,9 @@
                       "n_categories": 3,
                       "gini_simpson": 0.4600000000000001,
                       "new_arrivals": 6,
-                      "store_pickup_share": 0.5,
-                      "mean_pCTR": 0.5833390474319458,
-                      "expected_net_margin": 28.958126128114657
+                      "store_pickup_share": 0.4,
+                      "mean_pCTR": 0.5696263313293457,
+                      "expected_net_margin": 33.87346332690368
                     }
                   },
                   "displayed": 40,
@@ -2455,6 +2454,18 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
+                      "item_id": 1069,
+                      "name": "Brand-03 Apparel #1069",
+                      "category": "Apparel",
+                      "price": 43.86,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 1.0156575441360474,
+                      "pCTR": 0.7764696478843689,
+                      "pCVR": 0.24338269233703613,
+                      "pReturn": 0.2572712004184723
+                    },
+                    {
                       "item_id": 4591,
                       "name": "Brand-25 Apparel #4591",
                       "category": "Apparel",
@@ -2465,30 +2476,6 @@
                       "pCTR": 0.6347246766090393,
                       "pCVR": 0.20626865327358246,
                       "pReturn": 0.2153104990720749
-                    },
-                    {
-                      "item_id": 1240,
-                      "name": "Brand-24 Electronics #1240",
-                      "category": "Electronics",
-                      "price": 417.14,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.7018269300460815,
-                      "pCTR": 0.4190249443054199,
-                      "pCVR": 0.052295442670583725,
-                      "pReturn": 0.26915809512138367
-                    },
-                    {
-                      "item_id": 3597,
-                      "name": "Brand-15 Apparel #3597",
-                      "category": "Apparel",
-                      "price": 37.97,
-                      "badge": "Ship or Pick up today (Store #15)",
-                      "is_new_arrival": true,
-                      "score": 0.8899312615394592,
-                      "pCTR": 0.6708863377571106,
-                      "pCVR": 0.18968364596366882,
-                      "pReturn": 0.18723268806934357
                     },
                     {
                       "item_id": 864,
@@ -2503,6 +2490,18 @@
                       "pReturn": 0.25863614678382874
                     },
                     {
+                      "item_id": 1240,
+                      "name": "Brand-24 Electronics #1240",
+                      "category": "Electronics",
+                      "price": 417.14,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.7018269300460815,
+                      "pCTR": 0.4190249443054199,
+                      "pCVR": 0.052295442670583725,
+                      "pReturn": 0.26915809512138367
+                    },
+                    {
                       "item_id": 1450,
                       "name": "Brand-15 Apparel #1450",
                       "category": "Apparel",
@@ -2515,16 +2514,16 @@
                       "pReturn": 0.17596060037612915
                     },
                     {
-                      "item_id": 1069,
-                      "name": "Brand-03 Apparel #1069",
+                      "item_id": 3342,
+                      "name": "Brand-06 Apparel #3342",
                       "category": "Apparel",
-                      "price": 43.86,
+                      "price": 139.39,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 1.0156575441360474,
-                      "pCTR": 0.7764696478843689,
-                      "pCVR": 0.24338269233703613,
-                      "pReturn": 0.2572712004184723
+                      "score": 0.9416742920875549,
+                      "pCTR": 0.5337591767311096,
+                      "pCVR": 0.18489427864551544,
+                      "pReturn": 0.28217390179634094
                     },
                     {
                       "item_id": 3280,
@@ -2597,13 +2596,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.7814000020734966,
-                "retrieval": 1.0519999777898192,
-                "business_rules": 0.556300044991076,
-                "mmoe_scoring": 1.8900999566540122,
-                "rerank_assembly": 3.859999997075647,
-                "response_build": 0.22230000467970967,
-                "total": 9.585599997080863
+                "user_encoding": 3.3577000140212476,
+                "retrieval": 2.5680999970063567,
+                "business_rules": 1.4468000154010952,
+                "mmoe_scoring": 4.239599977154285,
+                "rerank_assembly": 6.691300019156188,
+                "response_build": 0.49209996359422803,
+                "total": 19.76589998230338
               },
               "funnel": {
                 "retrieved": 500,
@@ -2692,8 +2691,8 @@
                       "gini_simpson": 0.0,
                       "new_arrivals": 6,
                       "store_pickup_share": 0.2,
-                      "mean_pCTR": 0.7802058577537536,
-                      "expected_net_margin": 347.4243320815219
+                      "mean_pCTR": 0.7795399367809296,
+                      "expected_net_margin": 344.98827459517895
                     }
                   },
                   "displayed": 40,
@@ -3092,30 +3091,6 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
-                      "item_id": 3646,
-                      "name": "Brand-02 Appliances #3646",
-                      "category": "Appliances",
-                      "price": 359.41,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 2.2496941089630127,
-                      "pCTR": 0.8332493901252747,
-                      "pCVR": 0.2732180655002594,
-                      "pReturn": 0.2107698917388916
-                    },
-                    {
-                      "item_id": 2151,
-                      "name": "Brand-49 Appliances #2151",
-                      "category": "Appliances",
-                      "price": 576.09,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 2.179054021835327,
-                      "pCTR": 0.8058217167854309,
-                      "pCVR": 0.24578186869621277,
-                      "pReturn": 0.12241517007350922
-                    },
-                    {
                       "item_id": 2674,
                       "name": "Brand-24 Appliances #2674",
                       "category": "Appliances",
@@ -3140,6 +3115,42 @@
                       "pReturn": 0.12038472294807434
                     },
                     {
+                      "item_id": 2151,
+                      "name": "Brand-49 Appliances #2151",
+                      "category": "Appliances",
+                      "price": 576.09,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 2.179054021835327,
+                      "pCTR": 0.8058217167854309,
+                      "pCVR": 0.24578186869621277,
+                      "pReturn": 0.12241517007350922
+                    },
+                    {
+                      "item_id": 3646,
+                      "name": "Brand-02 Appliances #3646",
+                      "category": "Appliances",
+                      "price": 359.41,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 2.2496941089630127,
+                      "pCTR": 0.8332493901252747,
+                      "pCVR": 0.2732180655002594,
+                      "pReturn": 0.2107698917388916
+                    },
+                    {
+                      "item_id": 247,
+                      "name": "Brand-13 Appliances #247",
+                      "category": "Appliances",
+                      "price": 479.44,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 2.1320300102233887,
+                      "pCTR": 0.7659957408905029,
+                      "pCVR": 0.23649819195270538,
+                      "pReturn": 0.18417760729789734
+                    },
+                    {
                       "item_id": 4811,
                       "name": "Brand-01 Appliances #4811",
                       "category": "Appliances",
@@ -3150,18 +3161,6 @@
                       "pCTR": 0.8978559374809265,
                       "pCVR": 0.33628028631210327,
                       "pReturn": 0.1399216651916504
-                    },
-                    {
-                      "item_id": 2240,
-                      "name": "Brand-13 Appliances #2240",
-                      "category": "Appliances",
-                      "price": 510.34,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 2.202308177947998,
-                      "pCTR": 0.7726549506187439,
-                      "pCVR": 0.22314244508743286,
-                      "pReturn": 0.1412346512079239
                     },
                     {
                       "item_id": 3748,
@@ -3231,13 +3230,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.4521999983116984,
-                "retrieval": 1.0577999637462199,
-                "business_rules": 0.4950000438839197,
-                "mmoe_scoring": 3.5444999812170863,
-                "rerank_assembly": 6.374899996444583,
-                "response_build": 0.3209999995306134,
-                "total": 13.409800012595952
+                "user_encoding": 5.240200029220432,
+                "retrieval": 2.700699958950281,
+                "business_rules": 1.6338000423274934,
+                "mmoe_scoring": 5.881199962459505,
+                "rerank_assembly": 8.542400028090924,
+                "response_build": 0.5605000187642872,
+                "total": 24.860799952875823
               },
               "funnel": {
                 "retrieved": 500,
@@ -3325,9 +3324,9 @@
                       "n_categories": 1,
                       "gini_simpson": 0.0,
                       "new_arrivals": 6,
-                      "store_pickup_share": 0.4,
-                      "mean_pCTR": 0.569011253118515,
-                      "expected_net_margin": 210.42217251815728
+                      "store_pickup_share": 0.3,
+                      "mean_pCTR": 0.582132488489151,
+                      "expected_net_margin": 207.64425757106065
                     }
                   },
                   "displayed": 40,
@@ -3739,6 +3738,18 @@
                       "pReturn": 0.14469046890735626
                     },
                     {
+                      "item_id": 2674,
+                      "name": "Brand-24 Appliances #2674",
+                      "category": "Appliances",
+                      "price": 522.64,
+                      "badge": "Ship or Pick up today (Store #10)",
+                      "is_new_arrival": true,
+                      "score": 1.4864176511764526,
+                      "pCTR": 0.47499847412109375,
+                      "pCVR": 0.18192324042320251,
+                      "pReturn": 0.12843330204486847
+                    },
+                    {
                       "item_id": 2907,
                       "name": "Brand-27 Appliances #2907",
                       "category": "Appliances",
@@ -3763,40 +3774,28 @@
                       "pReturn": 0.17000946402549744
                     },
                     {
-                      "item_id": 2674,
-                      "name": "Brand-24 Appliances #2674",
+                      "item_id": 2240,
+                      "name": "Brand-13 Appliances #2240",
                       "category": "Appliances",
-                      "price": 522.64,
-                      "badge": "Ship or Pick up today (Store #10)",
-                      "is_new_arrival": true,
-                      "score": 1.4864176511764526,
-                      "pCTR": 0.47499847412109375,
-                      "pCVR": 0.18192324042320251,
-                      "pReturn": 0.12843330204486847
-                    },
-                    {
-                      "item_id": 192,
-                      "name": "Brand-25 Appliances #192",
-                      "category": "Appliances",
-                      "price": 383.19,
-                      "badge": "Ship or Pick up today (Store #10)",
-                      "is_new_arrival": true,
-                      "score": 1.393033742904663,
-                      "pCTR": 0.5757445693016052,
-                      "pCVR": 0.17703427374362946,
-                      "pReturn": 0.11758904904127121
-                    },
-                    {
-                      "item_id": 247,
-                      "name": "Brand-13 Appliances #247",
-                      "category": "Appliances",
-                      "price": 479.44,
+                      "price": 510.34,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 1.310451865196228,
-                      "pCTR": 0.3955790102481842,
-                      "pCVR": 0.1550409346818924,
-                      "pReturn": 0.2002101093530655
+                      "score": 1.3852825164794922,
+                      "pCTR": 0.41775795817375183,
+                      "pCVR": 0.14704178273677826,
+                      "pReturn": 0.15082095563411713
+                    },
+                    {
+                      "item_id": 3984,
+                      "name": "Brand-12 Appliances #3984",
+                      "category": "Appliances",
+                      "price": 314.45,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 1.2988617420196533,
+                      "pCTR": 0.6847779750823975,
+                      "pCVR": 0.2570013105869293,
+                      "pReturn": 0.1497013419866562
                     },
                     {
                       "item_id": 4268,
@@ -3855,12 +3854,12 @@
         }
       ],
       "aggregate": {
-        "latency_ms": 10.13045001309365,
+        "latency_ms": 21.41197497257963,
         "pass_rate": 0.9255,
-        "page_gini_simpson": 0.2209375,
+        "page_gini_simpson": 0.20875,
         "new_arrivals": 10.25,
-        "mean_pCTR": 0.6758723116479814,
-        "expected_net_margin": 796.7484265396668,
+        "mean_pCTR": 0.6772242262028157,
+        "expected_net_margin": 796.7148428612272,
         "bopis_pickup_share": 1.0,
         "duplicates": 0.0
       }
@@ -3890,13 +3889,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 2.771599974948913,
-                "retrieval": 1.235900039318949,
-                "business_rules": 0.4352999967522919,
-                "mmoe_scoring": 1.5468999627046287,
-                "rerank_assembly": 3.746100002899766,
-                "response_build": 0.21490000654011965,
-                "total": 10.234099987428635
+                "user_encoding": 4.135399998631328,
+                "retrieval": 2.8644000412896276,
+                "business_rules": 1.1070999898947775,
+                "mmoe_scoring": 4.1924999677576125,
+                "rerank_assembly": 6.381100043654442,
+                "response_build": 0.4867999814450741,
+                "total": 19.632000010460615
               },
               "funnel": {
                 "retrieved": 501,
@@ -3985,8 +3984,8 @@
                       "gini_simpson": 0.0,
                       "new_arrivals": 6,
                       "store_pickup_share": 0.4,
-                      "mean_pCTR": 0.7249716818332672,
-                      "expected_net_margin": 131.1732807110284
+                      "mean_pCTR": 0.7169625878334045,
+                      "expected_net_margin": 127.46292470009514
                     }
                   },
                   "displayed": 40,
@@ -4409,40 +4408,40 @@
                       "pReturn": 0.14611168205738068
                     },
                     {
-                      "item_id": 3335,
-                      "name": "Brand-47 Pet Supplies #3335",
+                      "item_id": 827,
+                      "name": "Brand-23 Pet Supplies #827",
                       "category": "Pet Supplies",
-                      "price": 169.8,
-                      "badge": "Ship or Pick up today (Store #10)",
-                      "is_new_arrival": true,
-                      "score": 1.2485915422439575,
-                      "pCTR": 0.7281166315078735,
-                      "pCVR": 0.23354820907115936,
-                      "pReturn": 0.12974387407302856
-                    },
-                    {
-                      "item_id": 4354,
-                      "name": "Brand-47 Pet Supplies #4354",
-                      "category": "Pet Supplies",
-                      "price": 129.8,
+                      "price": 113.09,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 1.3331366777420044,
-                      "pCTR": 0.7961826920509338,
-                      "pCVR": 0.25368306040763855,
-                      "pReturn": 0.15305398404598236
+                      "score": 1.2868056297302246,
+                      "pCTR": 0.8094650506973267,
+                      "pCVR": 0.26264187693595886,
+                      "pReturn": 0.13467223942279816
                     },
                     {
-                      "item_id": 322,
-                      "name": "Brand-12 Pet Supplies #322",
+                      "item_id": 2916,
+                      "name": "Brand-44 Pet Supplies #2916",
                       "category": "Pet Supplies",
-                      "price": 132.11,
+                      "price": 149.97,
                       "badge": "Ship or Pick up today (Store #10)",
                       "is_new_arrival": true,
-                      "score": 1.3969755172729492,
-                      "pCTR": 0.7981561422348022,
-                      "pCVR": 0.2539709210395813,
-                      "pReturn": 0.13073228299617767
+                      "score": 1.3605329990386963,
+                      "pCTR": 0.7140070796012878,
+                      "pCVR": 0.24164116382598877,
+                      "pReturn": 0.1486457735300064
+                    },
+                    {
+                      "item_id": 3284,
+                      "name": "Brand-38 Pet Supplies #3284",
+                      "category": "Pet Supplies",
+                      "price": 91.17,
+                      "badge": "Ship or Pick up today (Store #10)",
+                      "is_new_arrival": true,
+                      "score": 1.1149042844772339,
+                      "pCTR": 0.7188923954963684,
+                      "pCVR": 0.25424855947494507,
+                      "pReturn": 0.14675754308700562
                     },
                     {
                       "item_id": 980,
@@ -4523,13 +4522,13 @@
               ],
               "bopis_only": true,
               "latency_ms": {
-                "user_encoding": 1.318100024946034,
-                "retrieval": 0.921199971344322,
-                "business_rules": 0.4081000224687159,
-                "mmoe_scoring": 9.74289997247979,
-                "rerank_assembly": 5.83760003792122,
-                "response_build": 0.22350001381710172,
-                "total": 18.60590005526319
+                "user_encoding": 4.168400017078966,
+                "retrieval": 2.387800021097064,
+                "business_rules": 1.1946999584324658,
+                "mmoe_scoring": 16.679099993780255,
+                "rerank_assembly": 6.70140003785491,
+                "response_build": 0.45489997137337923,
+                "total": 31.920799985527992
               },
               "funnel": {
                 "retrieved": 501,
@@ -4618,8 +4617,8 @@
                       "gini_simpson": 0.0,
                       "new_arrivals": 6,
                       "store_pickup_share": 1.0,
-                      "mean_pCTR": 0.7484912276268005,
-                      "expected_net_margin": 92.47174538986582
+                      "mean_pCTR": 0.7433322072029114,
+                      "expected_net_margin": 96.90320731455768
                     }
                   },
                   "displayed": 40,
@@ -5018,30 +5017,6 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
-                      "item_id": 2916,
-                      "name": "Brand-44 Pet Supplies #2916",
-                      "category": "Pet Supplies",
-                      "price": 149.97,
-                      "badge": "Ship or Pick up today (Store #10)",
-                      "is_new_arrival": true,
-                      "score": 1.3605329990386963,
-                      "pCTR": 0.7140070796012878,
-                      "pCVR": 0.24164116382598877,
-                      "pReturn": 0.1486457735300064
-                    },
-                    {
-                      "item_id": 4809,
-                      "name": "Brand-35 Pet Supplies #4809",
-                      "category": "Pet Supplies",
-                      "price": 125.53,
-                      "badge": "Pick up today (Store #10)",
-                      "is_new_arrival": true,
-                      "score": 1.2523088455200195,
-                      "pCTR": 0.7814573645591736,
-                      "pCVR": 0.26311177015304565,
-                      "pReturn": 0.13313408195972443
-                    },
-                    {
                       "item_id": 501,
                       "name": "Brand-35 Pet Supplies #501",
                       "category": "Pet Supplies",
@@ -5052,6 +5027,18 @@
                       "pCTR": 0.7152724266052246,
                       "pCVR": 0.23248718678951263,
                       "pReturn": 0.14611168205738068
+                    },
+                    {
+                      "item_id": 293,
+                      "name": "Brand-44 Pet Supplies #293",
+                      "category": "Pet Supplies",
+                      "price": 157.6,
+                      "badge": "Ship or Pick up today (Store #10)",
+                      "is_new_arrival": true,
+                      "score": 1.235749363899231,
+                      "pCTR": 0.6928883194923401,
+                      "pCVR": 0.21418078243732452,
+                      "pReturn": 0.16372500360012054
                     },
                     {
                       "item_id": 3335,
@@ -5066,28 +5053,40 @@
                       "pReturn": 0.12974387407302856
                     },
                     {
-                      "item_id": 2516,
-                      "name": "Brand-35 Pet Supplies #2516",
+                      "item_id": 4809,
+                      "name": "Brand-35 Pet Supplies #4809",
                       "category": "Pet Supplies",
-                      "price": 91.42,
-                      "badge": "Ship or Pick up today (Store #10)",
+                      "price": 125.53,
+                      "badge": "Pick up today (Store #10)",
                       "is_new_arrival": true,
-                      "score": 1.149106502532959,
-                      "pCTR": 0.7346024513244629,
-                      "pCVR": 0.2382001280784607,
-                      "pReturn": 0.1241987943649292
+                      "score": 1.2523088455200195,
+                      "pCTR": 0.7814573645591736,
+                      "pCVR": 0.26311177015304565,
+                      "pReturn": 0.13313408195972443
                     },
                     {
-                      "item_id": 657,
-                      "name": "Brand-17 Pet Supplies #657",
+                      "item_id": 1184,
+                      "name": "Brand-37 Pet Supplies #1184",
                       "category": "Pet Supplies",
-                      "price": 92.89,
+                      "price": 98.22,
                       "badge": "Ship or Pick up today (Store #10)",
                       "is_new_arrival": true,
-                      "score": 1.133957028388977,
-                      "pCTR": 0.7816386222839355,
-                      "pCVR": 0.2840496897697449,
-                      "pReturn": 0.12044636905193329
+                      "score": 1.1618603467941284,
+                      "pCTR": 0.7717625498771667,
+                      "pCVR": 0.24429501593112946,
+                      "pReturn": 0.1227937638759613
+                    },
+                    {
+                      "item_id": 2916,
+                      "name": "Brand-44 Pet Supplies #2916",
+                      "category": "Pet Supplies",
+                      "price": 149.97,
+                      "badge": "Ship or Pick up today (Store #10)",
+                      "is_new_arrival": true,
+                      "score": 1.3605329990386963,
+                      "pCTR": 0.7140070796012878,
+                      "pCVR": 0.24164116382598877,
+                      "pReturn": 0.1486457735300064
                     },
                     {
                       "item_id": 3175,
@@ -5162,13 +5161,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.4634999679401517,
-                "retrieval": 0.9103000047616661,
-                "business_rules": 0.43489999370649457,
-                "mmoe_scoring": 1.8089000368490815,
-                "rerank_assembly": 3.740799962542951,
-                "response_build": 0.21229998674243689,
-                "total": 8.79769999301061
+                "user_encoding": 3.377600049134344,
+                "retrieval": 1.8226999673061073,
+                "business_rules": 0.992199988104403,
+                "mmoe_scoring": 3.6259000189602375,
+                "rerank_assembly": 6.03009999031201,
+                "response_build": 0.7763000321574509,
+                "total": 16.924800002016127
               },
               "funnel": {
                 "retrieved": 503,
@@ -5256,9 +5255,9 @@
                       "n_categories": 1,
                       "gini_simpson": 0.0,
                       "new_arrivals": 6,
-                      "store_pickup_share": 0.0,
-                      "mean_pCTR": 0.6061370134353637,
-                      "expected_net_margin": 75.65903356781297
+                      "store_pickup_share": 0.1,
+                      "mean_pCTR": 0.6146240293979645,
+                      "expected_net_margin": 68.00622803065178
                     }
                   },
                   "displayed": 40,
@@ -5670,28 +5669,16 @@
                       "pReturn": 0.15278087556362152
                     },
                     {
-                      "item_id": 701,
-                      "name": "Brand-44 Sports #701",
+                      "item_id": 1111,
+                      "name": "Brand-32 Sports #1111",
                       "category": "Sports",
-                      "price": 111.76,
+                      "price": 152.85,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 1.0422693490982056,
-                      "pCTR": 0.6059132218360901,
-                      "pCVR": 0.20756986737251282,
-                      "pReturn": 0.15633733570575714
-                    },
-                    {
-                      "item_id": 2029,
-                      "name": "Brand-20 Sports #2029",
-                      "category": "Sports",
-                      "price": 144.95,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.952734112739563,
-                      "pCTR": 0.5748649835586548,
-                      "pCVR": 0.1895214021205902,
-                      "pReturn": 0.14640341699123383
+                      "score": 1.089607834815979,
+                      "pCTR": 0.627110481262207,
+                      "pCVR": 0.2406165450811386,
+                      "pReturn": 0.1560904085636139
                     },
                     {
                       "item_id": 1574,
@@ -5706,28 +5693,40 @@
                       "pReturn": 0.15377622842788696
                     },
                     {
-                      "item_id": 4826,
-                      "name": "Brand-06 Sports #4826",
+                      "item_id": 701,
+                      "name": "Brand-44 Sports #701",
                       "category": "Sports",
-                      "price": 190.67,
+                      "price": 111.76,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 0.8723137378692627,
-                      "pCTR": 0.5571516156196594,
-                      "pCVR": 0.1968839168548584,
-                      "pReturn": 0.15713655948638916
+                      "score": 1.0422693490982056,
+                      "pCTR": 0.6059132218360901,
+                      "pCVR": 0.20756986737251282,
+                      "pReturn": 0.15633733570575714
                     },
                     {
-                      "item_id": 2254,
-                      "name": "Brand-32 Sports #2254",
+                      "item_id": 291,
+                      "name": "Brand-08 Sports #291",
                       "category": "Sports",
-                      "price": 183.46,
+                      "price": 74.41,
+                      "badge": "Ship or Pick up today (Store #15)",
+                      "is_new_arrival": true,
+                      "score": 0.8741286993026733,
+                      "pCTR": 0.5358219742774963,
+                      "pCVR": 0.23550376296043396,
+                      "pReturn": 0.1648246794939041
+                    },
+                    {
+                      "item_id": 2094,
+                      "name": "Brand-44 Sports #2094",
+                      "category": "Sports",
+                      "price": 79.23,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 1.1052286624908447,
-                      "pCTR": 0.5540204048156738,
-                      "pCVR": 0.19799493253231049,
-                      "pReturn": 0.15197615325450897
+                      "score": 0.7809767127037048,
+                      "pCTR": 0.6079747080802917,
+                      "pCVR": 0.2667534649372101,
+                      "pReturn": 0.15570467710494995
                     },
                     {
                       "item_id": 1877,
@@ -5794,13 +5793,13 @@
               ],
               "bopis_only": true,
               "latency_ms": {
-                "user_encoding": 1.3737999834120274,
-                "retrieval": 0.8417000062763691,
-                "business_rules": 0.5150999641045928,
-                "mmoe_scoring": 2.26239999756217,
-                "rerank_assembly": 6.567200005520135,
-                "response_build": 0.22789998911321163,
-                "total": 11.938199982978404
+                "user_encoding": 3.628400037996471,
+                "retrieval": 2.2745999740436673,
+                "business_rules": 0.9685999830253422,
+                "mmoe_scoring": 4.1600000113248825,
+                "rerank_assembly": 7.556400028988719,
+                "response_build": 0.4665000014938414,
+                "total": 19.41940002143383
               },
               "funnel": {
                 "retrieved": 503,
@@ -5889,8 +5888,8 @@
                       "gini_simpson": 0.0,
                       "new_arrivals": 6,
                       "store_pickup_share": 1.0,
-                      "mean_pCTR": 0.5472167611122132,
-                      "expected_net_margin": 34.45312334394684
+                      "mean_pCTR": 0.5409853786230088,
+                      "expected_net_margin": 36.32361080126047
                     }
                   },
                   "displayed": 40,
@@ -6290,28 +6289,28 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
-                      "item_id": 1368,
-                      "name": "Brand-18 Sports #1368",
+                      "item_id": 4188,
+                      "name": "Brand-24 Sports #4188",
                       "category": "Sports",
-                      "price": 136.64,
+                      "price": 96.77,
                       "badge": "Ship or Pick up today (Store #15)",
                       "is_new_arrival": true,
-                      "score": 0.8584355115890503,
-                      "pCTR": 0.6600659489631653,
-                      "pCVR": 0.26134365797042847,
-                      "pReturn": 0.14189182221889496
+                      "score": 0.8122105002403259,
+                      "pCTR": 0.5183757543563843,
+                      "pCVR": 0.22356157004833221,
+                      "pReturn": 0.14265567064285278
                     },
                     {
-                      "item_id": 291,
-                      "name": "Brand-08 Sports #291",
+                      "item_id": 1277,
+                      "name": "Brand-08 Sports #1277",
                       "category": "Sports",
-                      "price": 74.41,
+                      "price": 64.82,
                       "badge": "Ship or Pick up today (Store #15)",
                       "is_new_arrival": true,
-                      "score": 0.8741286993026733,
-                      "pCTR": 0.5358219742774963,
-                      "pCVR": 0.23550376296043396,
-                      "pReturn": 0.1648246794939041
+                      "score": 0.7177560925483704,
+                      "pCTR": 0.40857020020484924,
+                      "pCVR": 0.1858677715063095,
+                      "pReturn": 0.15161606669425964
                     },
                     {
                       "item_id": 1576,
@@ -6326,40 +6325,40 @@
                       "pReturn": 0.1472073197364807
                     },
                     {
-                      "item_id": 4188,
-                      "name": "Brand-24 Sports #4188",
+                      "item_id": 291,
+                      "name": "Brand-08 Sports #291",
                       "category": "Sports",
-                      "price": 96.77,
+                      "price": 74.41,
                       "badge": "Ship or Pick up today (Store #15)",
                       "is_new_arrival": true,
-                      "score": 0.8122105002403259,
-                      "pCTR": 0.5183757543563843,
-                      "pCVR": 0.22356157004833221,
-                      "pReturn": 0.14265567064285278
+                      "score": 0.8741286993026733,
+                      "pCTR": 0.5358219742774963,
+                      "pCVR": 0.23550376296043396,
+                      "pReturn": 0.1648246794939041
                     },
                     {
-                      "item_id": 4997,
-                      "name": "Brand-12 Sports #4997",
+                      "item_id": 1368,
+                      "name": "Brand-18 Sports #1368",
                       "category": "Sports",
-                      "price": 30.48,
+                      "price": 136.64,
                       "badge": "Ship or Pick up today (Store #15)",
                       "is_new_arrival": true,
-                      "score": 0.6625091433525085,
-                      "pCTR": 0.4687351584434509,
-                      "pCVR": 0.2059967964887619,
-                      "pReturn": 0.1372842788696289
+                      "score": 0.8584355115890503,
+                      "pCTR": 0.6600659489631653,
+                      "pCVR": 0.26134365797042847,
+                      "pReturn": 0.14189182221889496
                     },
                     {
-                      "item_id": 1277,
-                      "name": "Brand-08 Sports #1277",
+                      "item_id": 2146,
+                      "name": "Brand-10 Sports #2146",
                       "category": "Sports",
-                      "price": 64.82,
+                      "price": 47.63,
                       "badge": "Ship or Pick up today (Store #15)",
                       "is_new_arrival": true,
-                      "score": 0.7177560925483704,
-                      "pCTR": 0.40857020020484924,
-                      "pCVR": 0.1858677715063095,
-                      "pReturn": 0.15161606669425964
+                      "score": 0.6696614623069763,
+                      "pCTR": 0.40642133355140686,
+                      "pCVR": 0.18207518756389618,
+                      "pReturn": 0.15061023831367493
                     },
                     {
                       "item_id": 1649,
@@ -6418,12 +6417,12 @@
         }
       ],
       "aggregate": {
-        "latency_ms": 12.39397500467021,
+        "latency_ms": 21.97425000485964,
         "pass_rate": 0.6294746491113201,
         "page_gini_simpson": 0.14437500000000003,
         "new_arrivals": 10.25,
-        "mean_pCTR": 0.6378732142969967,
-        "expected_net_margin": 459.0728235324417,
+        "mean_pCTR": 0.6371911842375995,
+        "expected_net_margin": 457.8075204909195,
         "bopis_pickup_share": 1.0,
         "duplicates": 0.0
       }
@@ -6448,13 +6447,13 @@
               "session_items": [],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.4467000146396458,
-                "retrieval": 0.8614999824203551,
-                "business_rules": 0.47909998102113605,
-                "mmoe_scoring": 4.109100031200796,
-                "rerank_assembly": 6.459600001107901,
-                "response_build": 0.35340001340955496,
-                "total": 13.79670004826039
+                "user_encoding": 3.032199980225414,
+                "retrieval": 1.7382000223733485,
+                "business_rules": 0.978900003246963,
+                "mmoe_scoring": 4.198199952952564,
+                "rerank_assembly": 6.887399998959154,
+                "response_build": 0.48780004726722836,
+                "total": 17.477399960625917
               },
               "funnel": {
                 "retrieved": 500,
@@ -6539,28 +6538,28 @@
                     },
                     "discovery": {
                       "n_items": 10,
-                      "n_categories": 6,
-                      "gini_simpson": 0.7599999999999999,
+                      "n_categories": 7,
+                      "gini_simpson": 0.82,
                       "new_arrivals": 6,
                       "store_pickup_share": 0.5,
-                      "mean_pCTR": 0.45697948038578035,
-                      "expected_net_margin": 37.374996873739384
+                      "mean_pCTR": 0.5046301156282424,
+                      "expected_net_margin": 23.22310532383088
                     }
                   },
                   "displayed": 40,
                   "unique": 40,
                   "duplicates": 0,
-                  "page_gini_simpson": 0.5275,
+                  "page_gini_simpson": 0.5587500000000001,
                   "new_arrivals": 11
                 }
               },
               "page_category_share": {
-                "Appliances": 0.675,
+                "Appliances": 0.65,
                 "Books": 0.075,
                 "Footwear": 0.075,
                 "Furniture": 0.05,
+                "Grocery": 0.05,
                 "Electronics": 0.025,
-                "Grocery": 0.025,
                 "Sports": 0.025,
                 "Pet Supplies": 0.025,
                 "Toys": 0.025
@@ -6963,64 +6962,64 @@
                       "pReturn": 0.13257427513599396
                     },
                     {
-                      "item_id": 4336,
-                      "name": "Brand-45 Books #4336",
-                      "category": "Books",
-                      "price": 286.93,
-                      "badge": "Ship or Pick up today (Store #4)",
-                      "is_new_arrival": true,
-                      "score": 0.7276538014411926,
-                      "pCTR": 0.478819876909256,
-                      "pCVR": 0.09605518728494644,
-                      "pReturn": 0.11310721188783646
-                    },
-                    {
-                      "item_id": 2537,
-                      "name": "Brand-36 Sports #2537",
-                      "category": "Sports",
-                      "price": 63.54,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.5294107794761658,
-                      "pCTR": 0.3867895305156708,
-                      "pCVR": 0.06051301211118698,
-                      "pReturn": 0.09597281366586685
-                    },
-                    {
-                      "item_id": 172,
-                      "name": "Brand-47 Appliances #172",
-                      "category": "Appliances",
-                      "price": 359.56,
-                      "badge": "Ship or Pick up today (Store #4)",
-                      "is_new_arrival": true,
-                      "score": 0.8454127311706543,
-                      "pCTR": 0.4283982217311859,
-                      "pCVR": 0.0523231215775013,
-                      "pReturn": 0.17367669939994812
-                    },
-                    {
-                      "item_id": 2208,
-                      "name": "Brand-49 Appliances #2208",
-                      "category": "Appliances",
-                      "price": 635.3,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.8306342363357544,
-                      "pCTR": 0.4294170141220093,
-                      "pCVR": 0.1330430954694748,
-                      "pReturn": 0.15351444482803345
-                    },
-                    {
-                      "item_id": 4135,
-                      "name": "Brand-16 Footwear #4135",
+                      "item_id": 4229,
+                      "name": "Brand-16 Footwear #4229",
                       "category": "Footwear",
-                      "price": 28.53,
+                      "price": 26.31,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 0.5432808995246887,
-                      "pCTR": 0.40473464131355286,
-                      "pCVR": 0.051140010356903076,
-                      "pReturn": 0.36821311712265015
+                      "score": 0.7505201101303101,
+                      "pCTR": 0.6204133033752441,
+                      "pCVR": 0.19171692430973053,
+                      "pReturn": 0.2393544614315033
+                    },
+                    {
+                      "item_id": 866,
+                      "name": "Brand-42 Sports #866",
+                      "category": "Sports",
+                      "price": 28.86,
+                      "badge": "Ship or Pick up today (Store #4)",
+                      "is_new_arrival": true,
+                      "score": 0.649592399597168,
+                      "pCTR": 0.497427761554718,
+                      "pCVR": 0.12684401869773865,
+                      "pReturn": 0.16380728781223297
+                    },
+                    {
+                      "item_id": 3189,
+                      "name": "Brand-06 Grocery #3189",
+                      "category": "Grocery",
+                      "price": 18.55,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.7068349123001099,
+                      "pCTR": 0.5666754841804504,
+                      "pCVR": 0.13407079875469208,
+                      "pReturn": 0.2454599291086197
+                    },
+                    {
+                      "item_id": 4753,
+                      "name": "Brand-02 Appliances #4753",
+                      "category": "Appliances",
+                      "price": 142.44,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.7465231418609619,
+                      "pCTR": 0.5450443029403687,
+                      "pCVR": 0.0834953635931015,
+                      "pReturn": 0.24413402378559113
+                    },
+                    {
+                      "item_id": 3589,
+                      "name": "Brand-21 Books #3589",
+                      "category": "Books",
+                      "price": 410.25,
+                      "badge": "Ship or Pick up today (Store #4)",
+                      "is_new_arrival": true,
+                      "score": 0.6909770965576172,
+                      "pCTR": 0.37510478496551514,
+                      "pCVR": 0.07397788017988205,
+                      "pReturn": 0.2061028778553009
                     },
                     {
                       "item_id": 3287,
@@ -7084,13 +7083,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 2.2486999514512718,
-                "retrieval": 1.0151000460609794,
-                "business_rules": 0.4602999542839825,
-                "mmoe_scoring": 1.7569000483490527,
-                "rerank_assembly": 3.6841999972239137,
-                "response_build": 0.2340999781154096,
-                "total": 9.711200022138655
+                "user_encoding": 3.2012000447139144,
+                "retrieval": 2.2721999557688832,
+                "business_rules": 1.1364000383764505,
+                "mmoe_scoring": 4.662099992856383,
+                "rerank_assembly": 6.371299969032407,
+                "response_build": 0.4941000370308757,
+                "total": 18.497600045520812
               },
               "funnel": {
                 "retrieved": 500,
@@ -7179,8 +7178,8 @@
                       "gini_simpson": 0.31999999999999984,
                       "new_arrivals": 6,
                       "store_pickup_share": 0.2,
-                      "mean_pCTR": 0.4949323028326035,
-                      "expected_net_margin": 23.37091309361175
+                      "mean_pCTR": 0.518672326207161,
+                      "expected_net_margin": 27.73185621966335
                     }
                   },
                   "displayed": 40,
@@ -7580,16 +7579,40 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
-                      "item_id": 2200,
-                      "name": "Brand-07 Toys #2200",
+                      "item_id": 4374,
+                      "name": "Brand-45 Toys #4374",
                       "category": "Toys",
-                      "price": 48.29,
+                      "price": 58.61,
                       "badge": "Ship or Pick up today (Store #4)",
                       "is_new_arrival": true,
-                      "score": 0.7070297002792358,
-                      "pCTR": 0.535038411617279,
-                      "pCVR": 0.18177707493305206,
-                      "pReturn": 0.12479180842638016
+                      "score": 0.7119828462600708,
+                      "pCTR": 0.4981364607810974,
+                      "pCVR": 0.1808314472436905,
+                      "pReturn": 0.10434955358505249
+                    },
+                    {
+                      "item_id": 1727,
+                      "name": "Brand-19 Toys #1727",
+                      "category": "Toys",
+                      "price": 123.41,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.8061582446098328,
+                      "pCTR": 0.49110695719718933,
+                      "pCVR": 0.1736491322517395,
+                      "pReturn": 0.10943146049976349
+                    },
+                    {
+                      "item_id": 2216,
+                      "name": "Brand-43 Toys #2216",
+                      "category": "Toys",
+                      "price": 35.86,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.6847407221794128,
+                      "pCTR": 0.4956337511539459,
+                      "pCVR": 0.09270769357681274,
+                      "pReturn": 0.08712911605834961
                     },
                     {
                       "item_id": 2708,
@@ -7604,52 +7627,28 @@
                       "pReturn": 0.13762708008289337
                     },
                     {
-                      "item_id": 4434,
-                      "name": "Brand-19 Toys #4434",
+                      "item_id": 2200,
+                      "name": "Brand-07 Toys #2200",
                       "category": "Toys",
-                      "price": 60.12,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.649376630783081,
-                      "pCTR": 0.4438198208808899,
-                      "pCVR": 0.09146975725889206,
-                      "pReturn": 0.1785152703523636
-                    },
-                    {
-                      "item_id": 1520,
-                      "name": "Brand-43 Toys #1520",
-                      "category": "Toys",
-                      "price": 7.09,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.6804370880126953,
-                      "pCTR": 0.5148340463638306,
-                      "pCVR": 0.14136794209480286,
-                      "pReturn": 0.09809940308332443
-                    },
-                    {
-                      "item_id": 4429,
-                      "name": "Brand-31 Toys #4429",
-                      "category": "Toys",
-                      "price": 64.05,
+                      "price": 48.29,
                       "badge": "Ship or Pick up today (Store #4)",
                       "is_new_arrival": true,
-                      "score": 0.640677809715271,
-                      "pCTR": 0.46155205368995667,
-                      "pCVR": 0.11591985821723938,
-                      "pReturn": 0.1566794365644455
+                      "score": 0.7070297002792358,
+                      "pCTR": 0.535038411617279,
+                      "pCVR": 0.18177707493305206,
+                      "pReturn": 0.12479180842638016
                     },
                     {
-                      "item_id": 1092,
-                      "name": "Brand-33 Toys #1092",
+                      "item_id": 3240,
+                      "name": "Brand-31 Toys #3240",
                       "category": "Toys",
-                      "price": 35.65,
+                      "price": 26.81,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 0.5868766903877258,
-                      "pCTR": 0.42650505900382996,
-                      "pCVR": 0.06218608841300011,
-                      "pReturn": 0.17203043401241302
+                      "score": 0.7717610001564026,
+                      "pCTR": 0.5992340445518494,
+                      "pCVR": 0.1638132631778717,
+                      "pReturn": 0.16152113676071167
                     },
                     {
                       "item_id": 4880,
@@ -7721,13 +7720,13 @@
               "session_items": [],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.3695999514311552,
-                "retrieval": 0.8256000000983477,
-                "business_rules": 0.4472000291571021,
-                "mmoe_scoring": 1.6397999715991318,
-                "rerank_assembly": 3.5179000115022063,
-                "response_build": 0.21780002862215042,
-                "total": 8.099200029391795
+                "user_encoding": 3.4463999909348786,
+                "retrieval": 2.341100014746189,
+                "business_rules": 1.0748999775387347,
+                "mmoe_scoring": 4.7997000510804355,
+                "rerank_assembly": 6.271699967328459,
+                "response_build": 0.46910002129152417,
+                "total": 18.575599999167025
               },
               "funnel": {
                 "retrieved": 500,
@@ -7812,26 +7811,26 @@
                     },
                     "discovery": {
                       "n_items": 10,
-                      "n_categories": 4,
-                      "gini_simpson": 0.4800000000000001,
+                      "n_categories": 5,
+                      "gini_simpson": 0.6,
                       "new_arrivals": 6,
-                      "store_pickup_share": 0.2,
-                      "mean_pCTR": 0.5520700812339783,
-                      "expected_net_margin": 87.12653355646441
+                      "store_pickup_share": 0.3,
+                      "mean_pCTR": 0.5439051866531373,
+                      "expected_net_margin": 79.9100417343518
                     }
                   },
                   "displayed": 40,
                   "unique": 40,
                   "duplicates": 0,
-                  "page_gini_simpson": 0.35,
+                  "page_gini_simpson": 0.385,
                   "new_arrivals": 16
                 }
               },
               "page_category_share": {
-                "Electronics": 0.8,
-                "Appliances": 0.075,
+                "Electronics": 0.775,
+                "Appliances": 0.1,
                 "Furniture": 0.05,
-                "Books": 0.025,
+                "Footwear": 0.025,
                 "Pet Supplies": 0.025,
                 "Toys": 0.025
               },
@@ -8221,6 +8220,42 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
+                      "item_id": 1626,
+                      "name": "Brand-12 Electronics #1626",
+                      "category": "Electronics",
+                      "price": 861.28,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 1.0010571479797363,
+                      "pCTR": 0.5448645949363708,
+                      "pCVR": 0.0887485221028328,
+                      "pReturn": 0.1489483267068863
+                    },
+                    {
+                      "item_id": 4817,
+                      "name": "Brand-05 Appliances #4817",
+                      "category": "Appliances",
+                      "price": 320.9,
+                      "badge": "Ships online",
+                      "is_new_arrival": true,
+                      "score": 0.7850614190101624,
+                      "pCTR": 0.45614317059516907,
+                      "pCVR": 0.06191667541861534,
+                      "pReturn": 0.20881403982639313
+                    },
+                    {
+                      "item_id": 3116,
+                      "name": "Brand-42 Footwear #3116",
+                      "category": "Footwear",
+                      "price": 35.63,
+                      "badge": "Pick up today (Store #13)",
+                      "is_new_arrival": true,
+                      "score": 0.7981647253036499,
+                      "pCTR": 0.6106319427490234,
+                      "pCVR": 0.17748691141605377,
+                      "pReturn": 0.21327197551727295
+                    },
+                    {
                       "item_id": 1462,
                       "name": "Brand-24 Electronics #1462",
                       "category": "Electronics",
@@ -8233,40 +8268,16 @@
                       "pReturn": 0.17547082901000977
                     },
                     {
-                      "item_id": 3589,
-                      "name": "Brand-21 Books #3589",
-                      "category": "Books",
-                      "price": 410.25,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.9582509994506836,
-                      "pCTR": 0.5314834117889404,
-                      "pCVR": 0.11047318577766418,
-                      "pReturn": 0.22339987754821777
-                    },
-                    {
-                      "item_id": 361,
-                      "name": "Brand-12 Electronics #361",
+                      "item_id": 3790,
+                      "name": "Brand-30 Electronics #3790",
                       "category": "Electronics",
-                      "price": 583.27,
+                      "price": 661.06,
                       "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 0.954120397567749,
-                      "pCTR": 0.536531925201416,
-                      "pCVR": 0.06728097796440125,
-                      "pReturn": 0.11775200814008713
-                    },
-                    {
-                      "item_id": 1214,
-                      "name": "Brand-48 Electronics #1214",
-                      "category": "Electronics",
-                      "price": 643.6,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 0.9894266724586487,
-                      "pCTR": 0.5424081683158875,
-                      "pCVR": 0.07138393074274063,
-                      "pReturn": 0.170201376080513
+                      "score": 0.8570650219917297,
+                      "pCTR": 0.45923230051994324,
+                      "pCVR": 0.048082876950502396,
+                      "pReturn": 0.13458369672298431
                     },
                     {
                       "item_id": 1737,
@@ -8279,18 +8290,6 @@
                       "pCTR": 0.5541219711303711,
                       "pCVR": 0.0821756049990654,
                       "pReturn": 0.09965818375349045
-                    },
-                    {
-                      "item_id": 4218,
-                      "name": "Brand-12 Electronics #4218",
-                      "category": "Electronics",
-                      "price": 572.41,
-                      "badge": "Ships online",
-                      "is_new_arrival": true,
-                      "score": 1.037499189376831,
-                      "pCTR": 0.5420974493026733,
-                      "pCVR": 0.05736785754561424,
-                      "pReturn": 0.22844120860099792
                     },
                     {
                       "item_id": 3287,
@@ -8354,13 +8353,13 @@
               ],
               "bopis_only": false,
               "latency_ms": {
-                "user_encoding": 1.417500025127083,
-                "retrieval": 0.8995999814942479,
-                "business_rules": 0.40880002779886127,
-                "mmoe_scoring": 1.658799999859184,
-                "rerank_assembly": 3.6657999735325575,
-                "response_build": 0.21110003581270576,
-                "total": 8.421000035014004
+                "user_encoding": 3.144599962979555,
+                "retrieval": 1.7524000140838325,
+                "business_rules": 0.984499987680465,
+                "mmoe_scoring": 3.9811000460758805,
+                "rerank_assembly": 6.206099991686642,
+                "response_build": 0.4476999747566879,
+                "total": 16.82499999878928
               },
               "funnel": {
                 "retrieved": 500,
@@ -8448,9 +8447,9 @@
                       "n_categories": 3,
                       "gini_simpson": 0.33999999999999986,
                       "new_arrivals": 6,
-                      "store_pickup_share": 0.4,
-                      "mean_pCTR": 0.5559618353843689,
-                      "expected_net_margin": 19.926420033135262
+                      "store_pickup_share": 0.5,
+                      "mean_pCTR": 0.542045533657074,
+                      "expected_net_margin": 18.68854454872578
                     }
                   },
                   "displayed": 40,
@@ -8852,40 +8851,40 @@
                   "title": "New Arrivals & Trending Discovery",
                   "items": [
                     {
-                      "item_id": 4279,
-                      "name": "Brand-20 Sports #4279",
+                      "item_id": 3336,
+                      "name": "Brand-31 Sports #3336",
                       "category": "Sports",
-                      "price": 84.78,
-                      "badge": "Pick up today (Store #13)",
+                      "price": 77.18,
+                      "badge": "Ships online",
                       "is_new_arrival": true,
-                      "score": 0.7731499075889587,
-                      "pCTR": 0.5955362319946289,
-                      "pCVR": 0.15102413296699524,
-                      "pReturn": 0.14502856135368347
+                      "score": 0.7191540598869324,
+                      "pCTR": 0.47750407457351685,
+                      "pCVR": 0.08562273532152176,
+                      "pReturn": 0.19066168367862701
                     },
                     {
-                      "item_id": 4095,
-                      "name": "Brand-44 Sports #4095",
+                      "item_id": 610,
+                      "name": "Brand-40 Sports #610",
                       "category": "Sports",
-                      "price": 191.17,
+                      "price": 76.86,
                       "badge": "Ship or Pick up today (Store #13)",
                       "is_new_arrival": true,
-                      "score": 0.7557051777839661,
-                      "pCTR": 0.452613890171051,
-                      "pCVR": 0.09993156045675278,
-                      "pReturn": 0.28550639748573303
+                      "score": 0.710091233253479,
+                      "pCTR": 0.5420583486557007,
+                      "pCVR": 0.14653918147087097,
+                      "pReturn": 0.20094525814056396
                     },
                     {
-                      "item_id": 866,
-                      "name": "Brand-42 Sports #866",
+                      "item_id": 4188,
+                      "name": "Brand-24 Sports #4188",
                       "category": "Sports",
-                      "price": 28.86,
+                      "price": 96.77,
                       "badge": "Ship or Pick up today (Store #13)",
                       "is_new_arrival": true,
-                      "score": 0.7323824763298035,
-                      "pCTR": 0.53502357006073,
-                      "pCVR": 0.16519516706466675,
-                      "pReturn": 0.16615667939186096
+                      "score": 0.7928207516670227,
+                      "pCTR": 0.5561560392379761,
+                      "pCVR": 0.13734234869480133,
+                      "pReturn": 0.12706270813941956
                     },
                     {
                       "item_id": 2692,
@@ -8900,28 +8899,28 @@
                       "pReturn": 0.1625967025756836
                     },
                     {
-                      "item_id": 4395,
-                      "name": "Brand-20 Sports #4395",
+                      "item_id": 4279,
+                      "name": "Brand-20 Sports #4279",
                       "category": "Sports",
-                      "price": 95.62,
-                      "badge": "Ships online",
+                      "price": 84.78,
+                      "badge": "Pick up today (Store #13)",
                       "is_new_arrival": true,
-                      "score": 0.8113020658493042,
-                      "pCTR": 0.5806397199630737,
-                      "pCVR": 0.10525070130825043,
-                      "pReturn": 0.11860589683055878
+                      "score": 0.7731499075889587,
+                      "pCTR": 0.5955362319946289,
+                      "pCVR": 0.15102413296699524,
+                      "pReturn": 0.14502856135368347
                     },
                     {
-                      "item_id": 2094,
-                      "name": "Brand-44 Sports #2094",
+                      "item_id": 866,
+                      "name": "Brand-42 Sports #866",
                       "category": "Sports",
-                      "price": 79.23,
-                      "badge": "Ships online",
+                      "price": 28.86,
+                      "badge": "Ship or Pick up today (Store #13)",
                       "is_new_arrival": true,
-                      "score": 0.8455077409744263,
-                      "pCTR": 0.6816278696060181,
-                      "pCVR": 0.2463189661502838,
-                      "pReturn": 0.16768749058246613
+                      "score": 0.7323824763298035,
+                      "pCTR": 0.53502357006073,
+                      "pCVR": 0.16519516706466675,
+                      "pReturn": 0.16615667939186096
                     },
                     {
                       "item_id": 2534,
@@ -8980,12 +8979,12 @@
         }
       ],
       "aggregate": {
-        "latency_ms": 10.007025033701211,
+        "latency_ms": 17.84390000102576,
         "pass_rate": 0.917,
-        "page_gini_simpson": 0.32062499999999994,
+        "page_gini_simpson": 0.3371875,
         "new_arrivals": 12.0,
-        "mean_pCTR": 0.5829015037044882,
-        "expected_net_margin": 305.3626920184458,
+        "mean_pCTR": 0.5859833450987935,
+        "expected_net_margin": 300.80136308585105,
         "bopis_pickup_share": 1.0,
         "duplicates": 0.0
       }

@@ -13,6 +13,7 @@ from collections import Counter
 from typing import Any, Dict, List, Optional
 
 import numpy as np
+import torch
 
 from src.ranking.reranker import Objective
 
@@ -131,6 +132,7 @@ def run_flows(eng: Any, pm: Optional[Any] = None) -> Dict[str, Any]:
     p0 = eng.presets[0]
     for _ in range(3):  # warm the traced code path so the first example is not penalised by one-off kernel setup
         eng.recommend(p0["user_id"], p0["store_id"], False, p0["initial_session"], trace=True)
+    torch.manual_seed(int(eng.cfg["seed"]))  # Thompson Sampling is stochastic; seed so flow results are reproducible
     result: Dict[str, Any] = {"flows": []}
     for fl in build_flows(eng):
         agg: List[Dict[str, float]] = []

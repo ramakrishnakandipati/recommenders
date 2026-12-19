@@ -1,0 +1,69 @@
+{
+  "retrieval": {
+    "Popularity (train clicks)": {
+      "recall@50": 0.26596837132881496,
+      "cold_recall@50": 0.0,
+      "recall@200": 0.4056274388991579,
+      "cold_recall@200": 0.0,
+      "recall@500": 0.5134524543027316,
+      "cold_recall@500": 0.0
+    },
+    "Long-term affinity x popularity": {
+      "recall@50": 0.3596220989936332,
+      "cold_recall@50": 0.0,
+      "recall@200": 0.5192031217909222,
+      "cold_recall@200": 0.0,
+      "recall@500": 0.6510577120558636,
+      "cold_recall@500": 0.0
+    },
+    "Two-Tower without session encoder input": {
+      "recall@50": 0.31875128363113575,
+      "cold_recall@50": 0.03636363636363636,
+      "recall@200": 0.4680632573423701,
+      "cold_recall@200": 0.19008264462809918,
+      "recall@500": 0.6524953789279113,
+      "cold_recall@500": 0.48925619834710743
+    },
+    "Two-Tower (full)": {
+      "recall@50": 0.3678373382624769,
+      "cold_recall@50": 0.07603305785123966,
+      "recall@200": 0.5629492708975149,
+      "cold_recall@200": 0.31900826446280994,
+      "recall@500": 0.8009858287122612,
+      "cold_recall@500": 0.6958677685950413
+    }
+  },
+  "ranking_auc": {
+    "Logistic regression": {
+      "pCTR": 0.8162959966683316,
+      "pATC": 0.7970234537602313,
+      "pCVR": 0.7764167805345155,
+      "pReturn": 0.5989684959349594,
+      "pRetention": 0.6494726251437661
+    },
+    "MMoE": {
+      "pCTR": 0.8374354996577085,
+      "pATC": 0.819954208260586,
+      "pCVR": 0.7985211830877635,
+      "pReturn": 0.6172764227642277,
+      "pRetention": 0.6510388532200613
+    }
+  },
+  "objective": {
+    "pCTR only, no MMR": {
+      "gini_diversity": 0.11813333333333333,
+      "net_margin@10": 92.35263460060528,
+      "n_unique_items": 775
+    },
+    "Business score, no MMR": {
+      "gini_diversity": 0.14053333333333332,
+      "net_margin@10": 191.6935383741653,
+      "n_unique_items": 746
+    },
+    "Business score + MMR (default)": {
+      "gini_diversity": 0.19946666666666663,
+      "net_margin@10": 187.85225070441484,
+      "n_unique_items": 734
+    }
+  }
+}

@@ -88,3 +88,18 @@
 2026-12-19 11:21:14,863 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
 2026-12-19 11:22:15,283 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
 2026-12-19 11:22:15,570 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:31:26,889 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 11:31:26,896 INFO omni.pipeline: === stage: flows ===
+2026-12-19 11:31:27,304 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:31:28,697 INFO omni.pipeline: stage flows done in 1.8s
+2026-12-19 11:31:28,698 INFO omni.pipeline: Pipeline finished in 1.8s
+2026-12-19 11:31:34,114 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 11:31:34,122 INFO omni.pipeline: === stage: flows ===
+2026-12-19 11:31:34,478 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:31:35,750 INFO omni.pipeline: stage flows done in 1.6s
+2026-12-19 11:31:35,752 INFO omni.pipeline: Pipeline finished in 1.6s
+2026-12-19 11:31:46,119 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 11:31:46,126 INFO omni.pipeline: === stage: flows ===
+2026-12-19 11:31:46,491 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:31:47,800 INFO omni.pipeline: stage flows done in 1.7s
+2026-12-19 11:31:47,801 INFO omni.pipeline: Pipeline finished in 1.7s
