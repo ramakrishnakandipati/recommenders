@@ -1,0 +1,71 @@
+seed: 42
+data:
+  n_skus: 1500
+  n_baskets: 25000
+  n_days: 120
+  start_date: "2026-06-01"
+  stores: [STORE_101, STORE_102, STORE_103, STORE_104, STORE_105]
+  warehouse: WAREHOUSE_ONLINE
+  store_stockout_rate: 0.08
+  image_size: 224
+  free_shipping_thresholds: [50.0, 75.0, 100.0]
+split:            # time-ordered: A (retrieval models) | B (ranker) | test
+  retrieval_frac: 0.65
+  ranker_frac: 0.20
+co_visitation:
+  half_life_days: 45.0
+  min_pair_count: 2
+  pmi_shrink: 3.0
+  swing_alpha: 1.0
+  swing_max_baskets: 200
+  hub_penalty: 0.25
+  top_n: 100
+visual:
+  embed_dim: 128
+  hidden: 512
+  batch_size: 1024
+  epochs: 30
+  lr: 0.001
+  weight_decay: 0.0001
+  temperature: 0.07
+sasrec:
+  embed_dim: 64
+  n_layers: 2
+  n_heads: 2
+  max_len: 10
+  dropout: 0.2
+  batch_size: 256
+  epochs: 60
+  lr: 0.001
+  n_negatives: 256
+  patience: 6
+  val_frac: 0.08
+retrieval:
+  per_source: 60
+  n_candidates: 150
+  n_ranked: 50
+  rrf_k: 60
+ranker:
+  n_estimators: 500
+  max_depth: 6
+  learning_rate: 0.06
+  subsample: 0.8
+  colsample_bytree: 0.8
+  early_stopping_rounds: 30
+  label_mode: next   # next = item added next to the cart | basket = any later basket item
+  alpha: 0.25        # exponent on (price * margin)
+  beta: 0.30         # free-shipping bridge boost
+rules:
+  max_price_ratio: 0.45
+  max_per_l2: 2
+  default_threshold: 75.0
+  top_k: 6
+vlm:
+  timeout_s: 90
+  probe_timeout_s: 2
+  max_cart_images: 3
+  max_rec_images: 6
+eval:
+  ks: [5, 10]
+  carousel_k: 6
+  complement_lift_min: 1.5

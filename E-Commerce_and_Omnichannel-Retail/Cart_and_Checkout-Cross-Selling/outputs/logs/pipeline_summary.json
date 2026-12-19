@@ -1,0 +1,17 @@
+{
+  "timings_s": {
+    "data": 0.2876567840576172,
+    "graph": 2.599627733230591,
+    "visual": 43.796539545059204,
+    "sasrec": 201.1376416683197,
+    "ranker": 15.769526243209839,
+    "eval": 41.07873272895813
+  },
+  "gpu": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 3090",
+    "vram_gb": 25.8,
+    "cuda_version": "13.2",
+    "torch_version": "2.15.0+cu132"
+  }
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "check": "pytest",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Flask boots (VLM offline)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "/health (fallback)",
+    "pass": true,
+    "detail": "gpu=NVIDIA GeForce RTX 3090 vram=25.8GB vlm_reachable=False"
+  },
+  {
+    "check": "recommend SHIP_TO_HOME",
+    "pass": true,
+    "detail": "6 recs, {'ranking_ms': 8.96, 'retrieval_ms': 4.97, 'rules_ms': 0.21, 'total_ms': 14.68, 'vlm_ms': 0.0}"
+  },
+  {
+    "check": "recommend BOPIS (all in stock at STORE_102)",
+    "pass": true,
+    "detail": "6 recs, 12 audited drops"
+  },
+  {
+    "check": "VLM stylist source (fallback)",
+    "pass": true,
+    "detail": "source=fallback headline='Complete Your Minimalist Look' vlm_ms=1.51"
+  },
+  {
+    "check": "explain-vlm endpoint",
+    "pass": true,
+    "detail": "source=fallback"
+  },
+  {
+    "check": "/api/v1/metrics",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "/api/v1/catalog",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "/apidocs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Flask boots (VLM live)",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "/health (live)",
+    "pass": true,
+    "detail": "gpu=NVIDIA GeForce RTX 3090 vram=25.8GB vlm_reachable=True"
+  },
+  {
+    "check": "recommend SHIP_TO_HOME",
+    "pass": true,
+    "detail": "6 recs, {'ranking_ms': 7.73, 'retrieval_ms': 4.58, 'rules_ms': 0.22, 'total_ms': 13.04, 'vlm_ms': 0.0}"
+  },
+  {
+    "check": "recommend BOPIS (all in stock at STORE_102)",
+    "pass": true,
+    "detail": "6 recs, 12 audited drops"
+  },
+  {
+    "check": "VLM stylist source (live)",
+    "pass": true,
+    "detail": "source=vlm headline='Classic Minimalist Ensemble with a Pop of Color' vlm_ms=4696.77"
+  },
+  {
+    "check": "explain-vlm endpoint",
+    "pass": true,
+    "detail": "source=vlm"
+  },
+  {
+    "check": "/api/v1/metrics",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "/api/v1/catalog",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "/apidocs",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Streamlit boots",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "check": "Streamlit script runs without exceptions",
+    "pass": true,
+    "detail": "exceptions=[]"
+  }
+]
