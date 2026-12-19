@@ -195,7 +195,7 @@ flowchart LR
 ```
 
 1. Compute the **expected net margin** of each candidate from its predicted GMV and unit economics.
-2. **Scale** every term by its maximum absolute value in the request, so a weight of 0.3 means the same thing for a $20 order and a $500 stay.
+2. **Scale** every term by its maximum absolute value in the request, so a weight of 0.3 means the same thing for a \$20 order and a \$500 stay.
 3. **Combine** with the five business weights (UI sliders / API `weights`) and subtract the friction penalty.
 4. **Return the decomposition** per item, which the API exposes and the VLM auditor explains.
 
@@ -240,28 +240,51 @@ flowchart LR
 
 ## Mathematical formulation
 
-**Value utility** (each term is max-abs scaled per request so weights are comparable):
+**Value utility.** Each term is max-abs scaled per request, so the weights are comparable across requests.
 
-$$U(u,i)=w_{ctr}\,p_{CTR}+w_{margin}\,p_{CVR}(1-p_{Cancel})\,NM_i+w_{gmv}\,p_{CVR}\,\mathbb{E}[GMV_i]+w_{repeat}\,p_{Repeat}-\lambda_{eta}\,F_i$$
+```math
+U(u,i) = w_{ctr}\, p_{CTR} + w_{margin}\, p_{CVR}\,(1 - p_{Cancel})\, NM_i + w_{gmv}\, p_{CVR}\, E[GMV_i] + w_{repeat}\, p_{Repeat} - \lambda_{eta}\, F_i
+```
 
-$$NM_i=\mathbb{E}[GMV_i]\cdot \text{TakeRate}_i-\text{Subsidy}_i-\text{FulfillmentCost}_i$$
+```math
+NM_i = E[GMV_i] \cdot \mathrm{TakeRate}_i - \mathrm{Subsidy}_i - \mathrm{FulfillmentCost}_i
+```
 
 `F_i` is a friction penalty built from ETA, surge and the seller's cancellation rate (`src/utils/h3_geo.py`).
 
-**Seller-exposure floors via Lagrangian duals.** For each seller $s$ with target exposure share $\tau_s$ and trailing share $\hat e_s$ (an EMA over served feeds, position-weighted):
+**Seller-exposure floors via Lagrangian duals.** For each seller $s$ with target exposure share $\tau_s$ and trailing share $\hat{e}_s$ (an EMA over served feeds, position-weighted), the multiplier is updated as:
 
-$$\mu_s \leftarrow \operatorname{clip}\!\Big(\mu_s+\eta\,\frac{\tau_s-\hat e_s}{\tau_s},\;0,\;\mu_{cap}\Big),\qquad
-\text{fairness\_bonus}_s=\kappa\,(\beta\,\mu_s+\gamma\,\mathbb{1}[\text{cold-start}_s])$$
+```math
+\mu_s \leftarrow \mathrm{clip}\left(\mu_s + \eta\,\frac{\tau_s - \hat{e}_s}{\tau_s},\; 0,\; \mu_{cap}\right)
+```
+
+and the score bonus applied in Stage 4 is:
+
+```math
+\mathrm{bonus}_s = \kappa\,\left(\beta\,\mu_s + \gamma\, \mathbf{1}[\mathrm{cold\ start}_s]\right)
+```
 
 where $\kappa$ is the `fairness_strength` slider. Under-exposed sellers' multipliers grow; sellers meeting their floor decay to 0.
 
-**Liquidity.** `liquidity_bonus = boost · scale · urgency(hours) · 1[hours<48 ∧ inventory>0]`; a scarcity penalty applies when `inventory = 1` and the seller is over its exposure quota.
+**Liquidity.** `liquidity_bonus = boost * scale * urgency(hours) * 1[hours < 48 and inventory > 0]`. A scarcity penalty applies when `inventory = 1` and the seller is over its exposure quota.
 
-**Diversity.** Fast-greedy DPP MAP (Chen et al., 2018) with kernel $L=\operatorname{diag}(q)\,[(1-\lambda)I+\lambda S]\,\operatorname{diag}(q)$, $q_i=\exp(\gamma z_i)$, where $S$ is the category / price-tier / H3-sub-zone similarity. $\lambda=0$ reduces exactly to score ordering (unit-tested). An MMR variant is included.
+**Diversity.** Fast-greedy DPP MAP (Chen et al., 2018) with kernel:
 
-**Sponsored slots.** GSP auction on `bid × pCTR`, restricted to ads passing `pCVR ≥ floor` and a quality-percentile floor. The winner pays the minimum CPC that holds its rank. Ads fill slots 3 and 8.
+```math
+L = \mathrm{diag}(q)\,\left[(1-\lambda) I + \lambda S\right]\,\mathrm{diag}(q), \qquad q_i = \exp(\gamma z_i)
+```
 
-**Position bias (PAL).** Training uses $P(\text{click})=\sigma(e_{slot})\cdot\sigma(r_{user,item})$. Only the relevance logit $r$ is used at inference, so the position tower is dropped. CVR uses an ESMM-style `pCTCVR` term plus a click-conditional term.
+where $S$ is the category / price-tier / H3-sub-zone similarity matrix and $z_i$ is the standardised utility. $\lambda = 0$ reduces exactly to score ordering (unit-tested). An MMR variant is included.
+
+**Sponsored slots.** GSP auction on `bid * pCTR`, restricted to ads passing `pCVR >= floor` and a quality-percentile floor. The winner pays the minimum CPC that holds its rank. Ads fill slots 3 and 8.
+
+**Position bias (PAL).** Training uses:
+
+```math
+P(\mathrm{click}) = \sigma(e_{slot}) \cdot \sigma(r_{user,item})
+```
+
+Only the relevance logit $r$ is used at inference, so the position tower is dropped. CVR uses an ESMM-style `pCTCVR` term plus a click-conditional term.
 
 ## Quick start
 
@@ -384,18 +407,18 @@ Calibration lowers logloss and ECE for cancel and repeat; for CVR it is neutral.
 
 | Metric | Pure relevance | Margin-only | Balanced constrained |
 |---|---|---|---|
-| GMV | $800,747 | $759,941 | **$824,639** |
-| Net margin | $84,702 | **$99,738** | $96,468 |
+| GMV | \$800,747 | \$759,941 | **\$824,639** |
+| Net margin | \$84,702 | **\$99,738** | \$96,468 |
 | Cancel rate (lower is better) | 0.279 | **0.267** | 0.269 |
 | Fill rate | **0.530** | 0.287 | 0.434 |
 | Distressed fill rate | **0.592** | 0.356 | 0.543 |
 | Exposure Gini (lower is fairer) | **0.429** | 0.724 | 0.494 |
 | Cold-start exposure share | 11.8% | **28.3%** | 28.1% |
-| Ad revenue | $0 | $0 | **$3,707** |
+| Ad revenue | \$0 | \$0 | **\$3,707** |
 | Catalog coverage | **0.963** | 0.616 | 0.928 |
 
 - **Pure relevance** orders by predicted click value only; **margin-only** puts all weight on net margin; **balanced** uses the full utility plus fairness, liquidity, diversity and ads.
-- Balanced gives the best GMV ($824,639, +3.0% vs relevance), +14% net margin, and 2.4x the cold-start exposure.
+- Balanced gives the best GMV (\$824,639, +3.0% vs relevance), +14% net margin, and 2.4x the cold-start exposure.
 - It does **not** win everywhere: pure relevance has a lower exposure Gini and a higher fill rate; margin-only has the highest net margin but roughly halves fill.
 - Outcomes come from the data-generating funnel (oracle), so they show relative trade-offs, not production lift.
 
@@ -433,18 +456,18 @@ Exposure Gini: pure relevance 0.429, margin-only 0.724, balanced 0.494. Cold-sta
 
 | Preset | GMV | Net margin | Fill | Gini | Cold share | Pareto-optimal |
 |---|---|---|---|---|---|---|
-| pure_relevance | $406,131 | $44,552 | 0.238 | 0.585 | 8.1% | no |
-| margin_only | $472,923 | $69,980 | 0.117 | 0.858 | 27.8% | yes |
-| balanced | $507,483 | $66,108 | 0.186 | 0.681 | 33.4% | yes |
-| balanced_no_fairness | $528,852 | $69,961 | 0.167 | 0.789 | 21.9% | yes |
-| fairness_max | $436,542 | $53,978 | 0.191 | 0.558 | 44.2% | yes |
-| liquidity_push | $505,488 | $65,567 | 0.187 | 0.688 | 32.2% | yes |
-| gmv_focus | $535,431 | $66,031 | 0.176 | 0.736 | 30.9% | yes |
-| margin_focus | $489,844 | $68,193 | 0.163 | 0.754 | 31.4% | yes |
-| diverse | $501,003 | $65,296 | 0.186 | 0.680 | 33.7% | yes |
-| relevance_heavy | $455,198 | $52,831 | 0.242 | 0.570 | 17.2% | yes |
-| fair_and_liquid | $449,200 | $56,039 | 0.192 | 0.579 | 41.7% | yes |
-| cautious_cancel | $511,735 | $68,140 | 0.182 | 0.705 | 32.2% | yes |
+| pure_relevance | \$406,131 | \$44,552 | 0.238 | 0.585 | 8.1% | no |
+| margin_only | \$472,923 | \$69,980 | 0.117 | 0.858 | 27.8% | yes |
+| balanced | \$507,483 | \$66,108 | 0.186 | 0.681 | 33.4% | yes |
+| balanced_no_fairness | \$528,852 | \$69,961 | 0.167 | 0.789 | 21.9% | yes |
+| fairness_max | \$436,542 | \$53,978 | 0.191 | 0.558 | 44.2% | yes |
+| liquidity_push | \$505,488 | \$65,567 | 0.187 | 0.688 | 32.2% | yes |
+| gmv_focus | \$535,431 | \$66,031 | 0.176 | 0.736 | 30.9% | yes |
+| margin_focus | \$489,844 | \$68,193 | 0.163 | 0.754 | 31.4% | yes |
+| diverse | \$501,003 | \$65,296 | 0.186 | 0.680 | 33.7% | yes |
+| relevance_heavy | \$455,198 | \$52,831 | 0.242 | 0.570 | 17.2% | yes |
+| fair_and_liquid | \$449,200 | \$56,039 | 0.192 | 0.579 | 41.7% | yes |
+| cautious_cancel | \$511,735 | \$68,140 | 0.182 | 0.705 | 32.2% | yes |
 
 11 of 12 presets are Pareto-optimal on GMV, net margin, fill and Gini, so no single setting wins every metric; the weights are a business choice (Streamlit tab 2).
 
@@ -512,7 +535,7 @@ Cold-start bookings rise and total bookings fall in every example: the constrain
 | 1 Candidates after geo filter | 163 | 194 | 236 | 168 | 242 | 171 | 185 | 267 |
 | 2 Mean pCTR | 0.384 | 0.336 | 0.346 | 0.334 | 0.385 | 0.380 | 0.338 | 0.453 |
 | 2 Mean pCancel | 0.198 | 0.269 | 0.350 | 0.194 | 0.320 | 0.161 | 0.256 | 0.309 |
-| 3 Mean net margin | $50.5 | $29.7 | $33.4 | $84.6 | $28.3 | $15.0 | $35.8 | $18.8 |
+| 3 Mean net margin | \$50.5 | \$29.7 | \$33.4 | \$84.6 | \$28.3 | \$15.0 | \$35.8 | \$18.8 |
 | 3 Negative-margin share | 18% | 13% | 20% | 5% | 18% | 37% | 11% | 30% |
 | 4 Cold-start in feed | 4 | 9 | 14 | 8 | 9 | 6 | 7 | 7 |
 | 4 Distressed in feed | 7 | 7 | 4 | 3 | 5 | 2 | 8 | 6 |
@@ -540,30 +563,30 @@ _A traveller searches a few hours before check-in. Rooms expiring in <48 h are p
 | Stage | Metrics (balanced policy) |
 |---|---|
 | 1 Geo + ANN | catalog 1200 → geo 163 → in stock 163 → retrieved 163; backend `faiss-cpu`; 5.9 ms |
-| 2 PLE | mean pCTR 0.384, pCVR 0.228, pCancel 0.198 (p90 0.462), E[GMV] $369; 25.8 ms |
-| 3 Utility | mean U 0.439 (max 1.114), mean net margin $50.5, negative-margin share 18%; 3.1 ms |
+| 2 PLE | mean pCTR 0.384, pCVR 0.228, pCancel 0.198 (p90 0.462), E[GMV] \$369; 25.8 ms |
+| 3 Utility | mean U 0.439 (max 1.114), mean net margin \$50.5, negative-margin share 18%; 3.1 ms |
 | 4 Re-rank | cold-start in feed 4, distressed 7, ads 2 (guardrail rejected 18), top-10 overlap with relevance 0/10, diversity 0.71 vs 0.69; 16.2 ms |
 
 | Policy (per 1,000 sessions) | GMV | Net margin | Cancel rate | Distressed bookings | Cold-start bookings | Ad revenue |
 |---|---|---|---|---|---|---|
-| Pure relevance | $100,966 | $1,250 | 0.202 | 213.3 | 47.8 | $0 |
-| Margin-only | $132,924 | $23,211 | 0.159 | 1.9 | 110.3 | $0 |
-| Balanced (constrained) | $187,215 | $26,153 | 0.207 | 309.8 | 198.8 | $822 |
+| Pure relevance | \$100,966 | \$1,250 | 0.202 | 213.3 | 47.8 | \$0 |
+| Margin-only | \$132,924 | \$23,211 | 0.159 | 1.9 | 110.3 | \$0 |
+| Balanced (constrained) | \$187,215 | \$26,153 | 0.207 | 309.8 | 198.8 | \$822 |
 
 **B · San Francisco luxury guest, tomorrow** — user 24 (luxury), San Francisco, hour 17, lead 1 d, levers `{'liquidity_boost': 0.9}`
 
 | Stage | Metrics (balanced policy) |
 |---|---|
 | 1 Geo + ANN | catalog 1200 → geo 194 → in stock 194 → retrieved 194; backend `faiss-cpu`; 8.8 ms |
-| 2 PLE | mean pCTR 0.336, pCVR 0.219, pCancel 0.269 (p90 0.467), E[GMV] $266; 22.6 ms |
-| 3 Utility | mean U 0.327 (max 1.224), mean net margin $29.7, negative-margin share 13%; 1.8 ms |
+| 2 PLE | mean pCTR 0.336, pCVR 0.219, pCancel 0.269 (p90 0.467), E[GMV] \$266; 22.6 ms |
+| 3 Utility | mean U 0.327 (max 1.224), mean net margin \$29.7, negative-margin share 13%; 1.8 ms |
 | 4 Re-rank | cold-start in feed 9, distressed 7, ads 2 (guardrail rejected 18), top-10 overlap with relevance 5/10, diversity 0.66 vs 0.65; 16.2 ms |
 
 | Policy (per 1,000 sessions) | GMV | Net margin | Cancel rate | Distressed bookings | Cold-start bookings | Ad revenue |
 |---|---|---|---|---|---|---|
-| Pure relevance | $1,037,347 | $149,413 | 0.165 | 737.5 | 280.4 | $0 |
-| Margin-only | $865,465 | $161,993 | 0.162 | 506.7 | 679.5 | $0 |
-| Balanced (constrained) | $898,670 | $149,846 | 0.156 | 809.5 | 785.2 | $671 |
+| Pure relevance | \$1,037,347 | \$149,413 | 0.165 | 737.5 | 280.4 | \$0 |
+| Margin-only | \$865,465 | \$161,993 | 0.162 | 506.7 | 679.5 | \$0 |
+| Balanced (constrained) | \$898,670 | \$149,846 | 0.156 | 809.5 | 785.2 | \$671 |
 
 #### Flow 2 · Cold-start seller discovery (Lagrangian fairness)
 _New sellers have no interaction history. Dual multipliers mu_s plus a cold-start prior give them exposure that pure relevance never would._
@@ -573,30 +596,30 @@ _New sellers have no interaction history. Dual multipliers mu_s plus a cold-star
 | Stage | Metrics (balanced policy) |
 |---|---|
 | 1 Geo + ANN | catalog 1200 → geo 236 → in stock 236 → retrieved 200; backend `faiss-cpu`; 5.2 ms |
-| 2 PLE | mean pCTR 0.346, pCVR 0.179, pCancel 0.350 (p90 0.525), E[GMV] $275; 21.1 ms |
-| 3 Utility | mean U 0.258 (max 1.191), mean net margin $33.4, negative-margin share 20%; 4.9 ms |
+| 2 PLE | mean pCTR 0.346, pCVR 0.179, pCancel 0.350 (p90 0.525), E[GMV] \$275; 21.1 ms |
+| 3 Utility | mean U 0.258 (max 1.191), mean net margin \$33.4, negative-margin share 20%; 4.9 ms |
 | 4 Re-rank | cold-start in feed 14, distressed 4, ads 2 (guardrail rejected 17), top-10 overlap with relevance 4/10, diversity 0.71 vs 0.70; 18.3 ms |
 
 | Policy (per 1,000 sessions) | GMV | Net margin | Cancel rate | Distressed bookings | Cold-start bookings | Ad revenue |
 |---|---|---|---|---|---|---|
-| Pure relevance | $508,749 | $49,967 | 0.236 | 232.6 | 103.2 | $0 |
-| Margin-only | $365,157 | $68,133 | 0.268 | 239.3 | 589.7 | $0 |
-| Balanced (constrained) | $378,703 | $60,849 | 0.254 | 282.9 | 649.5 | $705 |
+| Pure relevance | \$508,749 | \$49,967 | 0.236 | 232.6 | 103.2 | \$0 |
+| Margin-only | \$365,157 | \$68,133 | 0.268 | 239.3 | 589.7 | \$0 |
+| Balanced (constrained) | \$378,703 | \$60,849 | 0.254 | 282.9 | 649.5 | \$705 |
 
 **B · New York budget user, fairness 0.9** — user 3 (budget), New York, hour 21, lead 7 d, levers `{'fairness_strength': 0.9}`
 
 | Stage | Metrics (balanced policy) |
 |---|---|
 | 1 Geo + ANN | catalog 1200 → geo 168 → in stock 168 → retrieved 168; backend `faiss-cpu`; 6.2 ms |
-| 2 PLE | mean pCTR 0.334, pCVR 0.209, pCancel 0.194 (p90 0.513), E[GMV] $568; 23.8 ms |
-| 3 Utility | mean U 0.360 (max 1.081), mean net margin $84.6, negative-margin share 5%; 2.1 ms |
+| 2 PLE | mean pCTR 0.334, pCVR 0.209, pCancel 0.194 (p90 0.513), E[GMV] \$568; 23.8 ms |
+| 3 Utility | mean U 0.360 (max 1.081), mean net margin \$84.6, negative-margin share 5%; 2.1 ms |
 | 4 Re-rank | cold-start in feed 8, distressed 3, ads 2 (guardrail rejected 18), top-10 overlap with relevance 2/10, diversity 0.72 vs 0.69; 17.2 ms |
 
 | Policy (per 1,000 sessions) | GMV | Net margin | Cancel rate | Distressed bookings | Cold-start bookings | Ad revenue |
 |---|---|---|---|---|---|---|
-| Pure relevance | $128,240 | $16,767 | 0.227 | 537.9 | 44.6 | $0 |
-| Margin-only | $178,941 | $32,742 | 0.180 | 109.0 | 205.5 | $0 |
-| Balanced (constrained) | $211,734 | $36,863 | 0.200 | 336.9 | 385.3 | $829 |
+| Pure relevance | \$128,240 | \$16,767 | 0.227 | 537.9 | 44.6 | \$0 |
+| Margin-only | \$178,941 | \$32,742 | 0.180 | 109.0 | 205.5 | \$0 |
+| Balanced (constrained) | \$211,734 | \$36,863 | 0.200 | 336.9 | 385.3 | \$829 |
 
 #### Flow 3 · Margin vs cancellation-risk trade-off
 _Margin-heavy weights favour high take-rate sellers; the pCancel factor and friction penalty keep flaky sellers from taking over._
@@ -606,30 +629,30 @@ _Margin-heavy weights favour high take-rate sellers; the pCancel factor and fric
 | Stage | Metrics (balanced policy) |
 |---|---|
 | 1 Geo + ANN | catalog 1200 → geo 242 → in stock 242 → retrieved 200; backend `faiss-cpu`; 5.7 ms |
-| 2 PLE | mean pCTR 0.385, pCVR 0.228, pCancel 0.320 (p90 0.513), E[GMV] $251; 21.3 ms |
-| 3 Utility | mean U 0.119 (max 0.921), mean net margin $28.3, negative-margin share 18%; 2.5 ms |
+| 2 PLE | mean pCTR 0.385, pCVR 0.228, pCancel 0.320 (p90 0.513), E[GMV] \$251; 21.3 ms |
+| 3 Utility | mean U 0.119 (max 0.921), mean net margin \$28.3, negative-margin share 18%; 2.5 ms |
 | 4 Re-rank | cold-start in feed 9, distressed 5, ads 2 (guardrail rejected 17), top-10 overlap with relevance 5/10, diversity 0.60 vs 0.58; 16.0 ms |
 
 | Policy (per 1,000 sessions) | GMV | Net margin | Cancel rate | Distressed bookings | Cold-start bookings | Ad revenue |
 |---|---|---|---|---|---|---|
-| Pure relevance | $706,386 | $78,030 | 0.374 | 330.8 | 478.1 | $0 |
-| Margin-only | $498,383 | $88,709 | 0.285 | 133.0 | 359.1 | $0 |
-| Balanced (constrained) | $563,105 | $81,035 | 0.322 | 197.7 | 747.9 | $1,235 |
+| Pure relevance | \$706,386 | \$78,030 | 0.374 | 330.8 | 478.1 | \$0 |
+| Margin-only | \$498,383 | \$88,709 | 0.285 | 133.0 | 359.1 | \$0 |
+| Balanced (constrained) | \$563,105 | \$81,035 | 0.322 | 197.7 | 747.9 | \$1,235 |
 
 **B · Miami mid-tier guest, margin 0.8** — user 8 (mid), Miami, hour 15, lead 4 d, levers `{'w_margin': 0.8, 'w_gmv': 0.1}`
 
 | Stage | Metrics (balanced policy) |
 |---|---|
 | 1 Geo + ANN | catalog 1200 → geo 171 → in stock 171 → retrieved 171; backend `faiss-cpu`; 5.7 ms |
-| 2 PLE | mean pCTR 0.380, pCVR 0.245, pCancel 0.161 (p90 0.426), E[GMV] $179; 23.4 ms |
-| 3 Utility | mean U 0.375 (max 1.344), mean net margin $15.0, negative-margin share 37%; 2.9 ms |
+| 2 PLE | mean pCTR 0.380, pCVR 0.245, pCancel 0.161 (p90 0.426), E[GMV] \$179; 23.4 ms |
+| 3 Utility | mean U 0.375 (max 1.344), mean net margin \$15.0, negative-margin share 37%; 2.9 ms |
 | 4 Re-rank | cold-start in feed 6, distressed 2, ads 2 (guardrail rejected 14), top-10 overlap with relevance 1/10, diversity 0.67 vs 0.67; 18.1 ms |
 
 | Policy (per 1,000 sessions) | GMV | Net margin | Cancel rate | Distressed bookings | Cold-start bookings | Ad revenue |
 |---|---|---|---|---|---|---|
-| Pure relevance | $143,621 | $11,442 | 0.235 | 447.5 | 49.2 | $0 |
-| Margin-only | $241,238 | $39,563 | 0.172 | 8.0 | 152.7 | $0 |
-| Balanced (constrained) | $241,960 | $36,398 | 0.171 | 8.5 | 246.8 | $683 |
+| Pure relevance | \$143,621 | \$11,442 | 0.235 | 447.5 | 49.2 | \$0 |
+| Margin-only | \$241,238 | \$39,563 | 0.172 | 8.0 | 152.7 | \$0 |
+| Balanced (constrained) | \$241,960 | \$36,398 | 0.171 | 8.5 | 246.8 | \$683 |
 
 #### Flow 4 · Dinner-time delivery with sponsored slots (GSP + diversity)
 _Dining feeds are repetitive. DPP diversity spreads categories and price tiers, and the GSP auction fills slots 3 and 8 only with ads that pass the quality/CVR guardrail._
@@ -639,30 +662,30 @@ _Dining feeds are repetitive. DPP diversity spreads categories and price tiers, 
 | Stage | Metrics (balanced policy) |
 |---|---|
 | 1 Geo + ANN | catalog 1200 → geo 185 → in stock 185 → retrieved 185; backend `faiss-cpu`; 6.3 ms |
-| 2 PLE | mean pCTR 0.338, pCVR 0.158, pCancel 0.256 (p90 0.493), E[GMV] $306; 23.0 ms |
-| 3 Utility | mean U 0.295 (max 0.989), mean net margin $35.8, negative-margin share 11%; 2.3 ms |
+| 2 PLE | mean pCTR 0.338, pCVR 0.158, pCancel 0.256 (p90 0.493), E[GMV] \$306; 23.0 ms |
+| 3 Utility | mean U 0.295 (max 0.989), mean net margin \$35.8, negative-margin share 11%; 2.3 ms |
 | 4 Re-rank | cold-start in feed 7, distressed 8, ads 2 (guardrail rejected 15), top-10 overlap with relevance 5/10, diversity 0.81 vs 0.80; 17.9 ms |
 
 | Policy (per 1,000 sessions) | GMV | Net margin | Cancel rate | Distressed bookings | Cold-start bookings | Ad revenue |
 |---|---|---|---|---|---|---|
-| Pure relevance | $126,208 | $14,875 | 0.145 | 858.5 | 44.9 | $0 |
-| Margin-only | $351,591 | $58,703 | 0.117 | 206.6 | 233.8 | $0 |
-| Balanced (constrained) | $324,523 | $47,260 | 0.115 | 509.8 | 285.0 | $675 |
+| Pure relevance | \$126,208 | \$14,875 | 0.145 | 858.5 | 44.9 | \$0 |
+| Margin-only | \$351,591 | \$58,703 | 0.117 | 206.6 | 233.8 | \$0 |
+| Balanced (constrained) | \$324,523 | \$47,260 | 0.115 | 509.8 | 285.0 | \$675 |
 
 **B · Austin lunch order, 12:30** — user 14 (budget), Austin, hour 12.5, lead 0 d, levers `{'diversity_lambda': 0.9}`
 
 | Stage | Metrics (balanced policy) |
 |---|---|
 | 1 Geo + ANN | catalog 1200 → geo 267 → in stock 267 → retrieved 200; backend `faiss-cpu`; 10.0 ms |
-| 2 PLE | mean pCTR 0.453, pCVR 0.208, pCancel 0.309 (p90 0.513), E[GMV] $192; 25.6 ms |
-| 3 Utility | mean U 0.303 (max 0.977), mean net margin $18.8, negative-margin share 30%; 3.2 ms |
+| 2 PLE | mean pCTR 0.453, pCVR 0.208, pCancel 0.309 (p90 0.513), E[GMV] \$192; 25.6 ms |
+| 3 Utility | mean U 0.303 (max 0.977), mean net margin \$18.8, negative-margin share 30%; 3.2 ms |
 | 4 Re-rank | cold-start in feed 7, distressed 6, ads 2 (guardrail rejected 20), top-10 overlap with relevance 1/10, diversity 0.71 vs 0.70; 18.3 ms |
 
 | Policy (per 1,000 sessions) | GMV | Net margin | Cancel rate | Distressed bookings | Cold-start bookings | Ad revenue |
 |---|---|---|---|---|---|---|
-| Pure relevance | $208,789 | $12,335 | 0.121 | 298.4 | 78.4 | $0 |
-| Margin-only | $188,839 | $27,442 | 0.187 | 232.9 | 321.2 | $0 |
-| Balanced (constrained) | $233,742 | $26,383 | 0.198 | 499.0 | 354.8 | $859 |
+| Pure relevance | \$208,789 | \$12,335 | 0.121 | 298.4 | 78.4 | \$0 |
+| Margin-only | \$188,839 | \$27,442 | 0.187 | 232.9 | 321.2 | \$0 |
+| Balanced (constrained) | \$233,742 | \$26,383 | 0.198 | 499.0 | 354.8 | \$859 |
 
 <!-- FLOWS:END -->
 
