@@ -1,0 +1,68 @@
+"""Headless Playwright verification of the 5 Streamlit tabs + full-page screenshots into outputs/screenshots/."""
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.config import load_settings, out_dir  # noqa: E402
+
+UI = os.getenv("UI_URL", f"http://127.0.0.1:{load_settings().ui.port}")
+TABS = [
+    ("1 · Live Feed Simulator", "Live Two-Sided Feed Simulator", "tab1_live_feed_simulator.png", ["Unconstrained Relevance Feed", "Constrained Marketplace Feed"]),
+    ("2 · Trade-off & Pareto", "Marketplace Trade-off & Pareto Frontier", "tab2_pareto_tradeoff.png", ["Policy comparison"]),
+    ("3 · Model Diagnostics & GPU", "Multi-Objective Model Diagnostics & GPU Telemetry", "tab3_model_diagnostics_gpu.png", ["Live CUDA telemetry"]),
+    ("4 · Liquidity & Fairness", "Supply Liquidity & Seller Fairness Inspector", "tab4_liquidity_fairness.png", ["Distressed inventory"]),
+    ("5 · VLM Co-Pilot", "Qwen3-VL Multimodal Merchandising Co-Pilot", "tab5_vlm_copilot.png", ["Natural-language objective"]),
+]
+
+
+def settle(page, timeout: int = 90_000) -> None:
+    """Wait until Streamlit is idle (no running status widget, no skeleton)."""
+    page.wait_for_timeout(600)
+    page.wait_for_function("() => !document.querySelector('[data-testid=\"stStatusWidget\"]') && !document.querySelector('[data-testid=\"stSkeleton\"]')", timeout=timeout)
+    page.wait_for_timeout(1200)
+
+
+def main() -> int:
+    shots = out_dir("screenshots")
+    failures: list[str] = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        page = browser.new_page(viewport={"width": 1700, "height": 3400})
+        page.goto(UI, wait_until="networkidle", timeout=120_000)
+        page.wait_for_selector('[data-testid="stApp"]', timeout=60_000)
+        settle(page)
+        for tab_label, heading, fname, expect in TABS:
+            page.get_by_role("tab", name=tab_label).click()
+            settle(page)
+            try:
+                page.get_by_role("heading", name=heading).first.wait_for(timeout=30_000)
+            except Exception:
+                failures.append(f"{tab_label}: heading '{heading}' not found")
+            exc = page.locator('[data-testid="stException"]').count()
+            if exc:
+                failures.append(f"{tab_label}: {exc} Streamlit exception(s): {page.locator('[data-testid=\"stException\"]').first.inner_text()[:300]}")
+            alerts = [t for t in page.locator('[data-testid="stAlert"]').all_inner_texts() if "API" in t and ("unreachable" in t or "->" in t)]
+            if alerts:
+                failures.append(f"{tab_label}: API error banner: {alerts[0][:200]}")
+            body = page.locator("body").inner_text()
+            for e in expect:
+                if e not in body:
+                    failures.append(f"{tab_label}: expected text '{e}' missing")
+            page.screenshot(path=str(shots / fname), full_page=True)
+            print(f"[{'FAIL' if any(f.startswith(tab_label) for f in failures) else 'ok'}] {tab_label} -> {shots / fname}")
+        browser.close()
+    if failures:
+        print("\nUI VERIFICATION FAILED:\n  " + "\n  ".join(failures))
+        return 1
+    print(f"\nAll 5 tabs rendered without errors. Screenshots: {shots}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

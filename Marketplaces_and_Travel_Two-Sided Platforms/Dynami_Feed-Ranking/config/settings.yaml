@@ -1,0 +1,69 @@
+seed: 42
+paths:
+  outputs: outputs
+data:
+  n_users: 2500
+  n_listings: 1200
+  n_impressions: 60000
+  slots: 20
+  cold_start_frac: 0.20
+  h3_res: 8
+  h3_subzone_res: 7
+  exam_alpha: 0.7
+metros: [Miami, New York, Austin, San Francisco]
+retrieval:
+  emb_dim: 64
+  top_k: 200
+  geo_k_ring: 6
+  epochs: 12
+  batch_size: 512
+  lr: 0.002
+ranker:
+  expert_dim: 64
+  n_shared: 2
+  n_task: 2
+  n_layers: 2
+  epochs: 30
+  batch_size: 1024
+  lr: 0.002
+  task_weights: {ctr: 1.0, cvr: 1.0, cancel: 1.0, gmv: 0.5, repeat: 0.7}
+weights:
+  w_ctr: 0.4
+  w_margin: 0.4
+  w_gmv: 0.3
+  w_repeat: 0.2
+  lambda_eta: 0.15
+  fairness_strength: 0.5
+  liquidity_boost: 0.4
+  diversity_lambda: 0.3
+fairness:
+  eta: 0.5
+  mu_cap: 3.0
+  cold_start_boost: 0.25
+  trailing_decay: 0.98
+  bonus_scale: 0.15
+liquidity:
+  bonus_scale: 0.25
+  distress_hours: 48
+  scarcity_penalty: 0.10
+  overload_ratio: 1.25
+dpp:
+  gamma: 1.0
+  w_category: 1.0
+  w_price_tier: 0.6
+  w_subzone: 0.8
+sim:
+  n_sessions: 500
+  traffic_scale: 12
+  n_slots: 20
+ads:
+  slots: [3, 8]
+  min_pcvr: 0.01
+  min_quality: 0.35
+api: {host: 127.0.0.1, port: 5000}
+ui: {port: 8501}
+llm:
+  base_url: http://127.0.0.1:1234
+  model: qwen3-vl-30b-a3b-instruct
+  timeout_s: 120
+  probe_timeout_s: 1.0
