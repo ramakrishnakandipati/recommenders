@@ -1,0 +1,9 @@
+{
+  "name": "presentation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds the Dynamic Feed Ranking deck from outputs/ metrics and screenshots",
+  "type": "commonjs",
+  "scripts": { "build": "node build_deck.js" },
+  "dependencies": { "pptxgenjs": "^4.0.1", "sharp": "^0.34.0" }
+}
