@@ -13,11 +13,12 @@ make setup      # pip install -r requirements.txt && playwright install chromium
 make pipeline   # data -> train -> index -> evaluate -> plots   (~3 min on an RTX 3090)
 make api        # Flask on :5055, Swagger UI at http://127.0.0.1:5055/apidocs/
 make ui         # Streamlit on :8511
-make test       # pytest tests/ -v   (33 tests, tiny model trained in a temp dir)
+make flows      # run the 4 end-to-end flows (2 examples each) -> outputs/metrics/flow_results.json
+make test       # pytest tests/ -v   (39 tests, tiny model trained in a temp dir)
 make verify     # launches API + UI, live requests, latency check, Playwright screenshots
 ```
 
-Individual stages: `python scripts/run_pipeline.py --stage data --stage train --stage index --stage eval --stage viz`.
+Individual stages: `python scripts/run_pipeline.py --stage data --stage train --stage index --stage eval --stage flows --stage viz`.
 All settings (dimensions, loss weights, business weights, carousel templates, paths) are in `configs/config.yaml`.
 
 ## Architecture
@@ -126,7 +127,7 @@ Test split: 4,869 clicked impressions, of which 605 target zero-interaction cold
 - **NDCG@10** (retrieval + MMoE, single clicked item among 500 candidates): 0.013 when ranking by pCTR, 0.005 when ranking by the business score. These are low because many items are plausible for each user; they are reported as measured.
 - **Homepage (300 users):** catalog coverage 52%, exposure Gini 0.75, Top-Picks category Gini-Simpson diversity 0.18, expected net margin@10 $189 per slate.
 - **MMR trade-off (`mmr_sweep.csv`):** diversity rises from 0.14 (λ=1.0) to 0.58 (λ=0.4) while expected net margin falls from $192 to $142 per slate. It collapses below λ≈0.3.
-- **Latency** (500 end-to-end requests, warm GPU): p50 / p95 / p99 = **17.8 / 23.6 / 25.8 ms**, all under the 50 ms budget. The HTTP round trip p50 was about 24 ms in `make verify`.
+- **Latency** (500 end-to-end requests, warm GPU): p50 / p95 / p99 = **17.8 / 23.6 / 25.8 ms**, all under the 50 ms budget. Timings vary with GPU load: the latest `make verify` run measured 9.5 / 13.2 / 16.1 ms for the pipeline and a 12.8 ms p50 HTTP round trip.
 - **Session sensitivity:** with a 4-click then 6-click category shift, the share of the new category in the retrieved top-30 rose from about 4% to about 55% (97.5% of 200 sampled users shifted toward the new intent; `session_drift.json`).
 - **Cold-start alignment:** 100% of cold-start SKUs have a same-category majority among their 10 nearest warm neighbours. This is expected because the item tower is content-based, so it is an alignment check, not a held-out accuracy claim.
 
@@ -135,12 +136,49 @@ Test split: 4,869 clicked impressions, of which 605 target zero-interaction cold
 - `pReturn` is the weakest head (AUC 0.62). Its training set is small (about 1.4k purchases with returns).
 - Only a small subset of the metrics depends on the synthetic data's design; do not compare absolute numbers across datasets.
 
+## End-to-end flows (`src/flows.py`, Streamlit tab 2)
+
+Four flows, each with **two examples** (different users, stores or scripted sessions). Every request is run with `trace=True`, so each stage reports its own metrics. The Streamlit tab shows the overall offline metrics, the flow-level aggregates, a comparison table and a stage-by-stage breakdown (with step-to-step deltas) for each example. Results are saved in `outputs/metrics/flow_results.json`.
+
+| Flow | Example 1 | Example 2 | What it demonstrates |
+|---|---|---|---|
+| 1. Long-term loyalist | user #3174, Grocery fan | user #8407, Pet Supplies fan | Stable taste: high pCTR, concentrated Top Picks, MMR keeps variety |
+| 2. Real-time session shift | user #9645, Apparel → Electronics | user #5195, Appliances → Electronics | 4 clicks in the favourite category, then 6 clicks in a new one |
+| 3. Omnichannel BOPIS | user #65 at store #10 | user #9385 at store #15 | Online + store fulfilment vs. BOPIS-only on the same session |
+| 4. Cold-start visitor | anonymous #1 → 4 Toys clicks | anonymous #4 → 4 Sports clicks | No history: context + content, warming up as clicks arrive |
+
+Metrics reported at each stage:
+
+| Stage | Metrics |
+|---|---|
+| ① Retrieval | unique candidates (ANN + cold-start probe + session items), top-10 mean cosine, ANN category mix |
+| ② Omnichannel rules | pass rate, items dropped by inventory / geo-fence / recent-purchase rules, funnel |
+| ③ MMoE | mean predicted probability per task, business-score mean / max |
+| ④ Re-rank & assembly | page and per-carousel Gini-Simpson diversity, new arrivals, store-pickup share, mean pCTR, expected net margin, duplicates (always 0) |
+| Overall | stage latencies, plus the offline test metrics shown at the top of the tab |
+
+Results from the latest run (synthetic data; one request per step):
+
+| Flow | Mean latency | Rule pass rate | Page diversity | Mean pCTR shown | Notes |
+|---|---|---|---|---|---|
+| 1. Loyalist | 9.3 ms | 91% | 0.33 | 0.51 | candidates 501→467 and 502→445 |
+| 2. Session shift | 10.1 ms | 93% | 0.22 | 0.68 | clicked category: 0% → 35% / 22% of the page, 0% → 100% / 90% of the Continue carousel |
+| 3. BOPIS | 12.4 ms | 63% | 0.14 | 0.64 | BOPIS-only cuts candidates 501→157 and 503→179 |
+| 4. Cold-start | 10.0 ms | 92% | 0.32 | 0.58 | 9–16 new arrivals shown per page; diversity drops once clicks concentrate the page |
+
+![flow metrics](outputs/plots/end_to_end_flow_metrics.png)
+
+Reading the flows honestly:
+- In Flow 2 the shift is strongest in the Continue carousel. In example 2, the ANN top category stays Appliances even after the Electronics clicks, so the page-level share (22%) is lower than in example 1 (35%).
+- In Flow 3 example 1 the page is a single category (Pet Supplies, diversity 0.00) in *both* steps, so the low diversity comes from the user's concentrated taste, not from the BOPIS rule. BOPIS-only mainly shrinks the candidate pool (501 → 157).
+- In Flow 4 the first visit is the most diverse page, and diversity falls after 4 clicks in one category.
+
 ## Artifacts in `outputs/`
 
 | Folder | Contents |
 |---|---|
 | `models/` | `two_tower_best.pt`, `mmoe_best.pt`, `catalog_gpu.index`, `item_embeddings.npy`, `encoders.pkl`, `synthetic_dataset.pkl` |
-| `metrics/` | `offline_eval_summary.json`, `task_metrics.csv`, `two_tower_history.csv`, `mmoe_history.csv`, `latency_benchmarks.json`, `mmr_sweep.csv`, `expert_gate_matrix.csv`, `latency_raw.csv`, `session_drift.json`, `cold_alignment.json`, `e2e_verification.json` |
+| `metrics/` | `offline_eval_summary.json`, `task_metrics.csv`, `two_tower_history.csv`, `mmoe_history.csv`, `latency_benchmarks.json`, `mmr_sweep.csv`, `expert_gate_matrix.csv`, `latency_raw.csv`, `session_drift.json`, `cold_alignment.json`, `flow_results.json`, `e2e_verification.json` |
 | `logs/` | `pipeline.log`, `training_audit.jsonl`, `eval_audit.jsonl`, `flask_api_telemetry.jsonl`, server logs |
 
 ### Plots (`outputs/plots/`, 300 DPI)
@@ -149,6 +187,7 @@ Test split: 4,869 clicked impressions, of which 605 target zero-interaction cold
 ![roc pr](outputs/plots/mmoe_roc_pr_curves.png)
 ![mmr](outputs/plots/mmr_diversity_vs_margin_tradeoff.png)
 ![latency](outputs/plots/inference_latency_breakdown.png)
+![flows](outputs/plots/end_to_end_flow_metrics.png)
 
 ### Feature visualizations (`outputs/feature_visualizations/`)
 ![umap](outputs/feature_visualizations/item_embedding_umap_categories.png)
@@ -158,12 +197,27 @@ Test split: 4,869 clicked impressions, of which 605 target zero-interaction cold
 ![dist](outputs/feature_visualizations/omnichannel_feature_distributions.png)
 
 ### UI / API screenshots (`outputs/screenshots/`)
+Swagger UI and the live API response:
+
 ![swagger](outputs/screenshots/swagger_ui.png)
 ![api](outputs/screenshots/api_recommend_response.png)
+
+Tab 1 - Live Simulator:
+
 ![tab1](outputs/screenshots/streamlit_tab1_simulator.png)
-![tab2](outputs/screenshots/streamlit_tab2_explainability.png)
-![tab3](outputs/screenshots/streamlit_tab3_coldstart_lab.png)
-![tab4](outputs/screenshots/streamlit_tab4_metrics_gallery.png)
+
+Tab 2 - End-to-End Flows (one screenshot per flow):
+
+![flow1](outputs/screenshots/streamlit_tab2_flow1_loyalist.png)
+![flow2](outputs/screenshots/streamlit_tab2_flow2_session_shift.png)
+![flow3](outputs/screenshots/streamlit_tab2_flow3_bopis.png)
+![flow4](outputs/screenshots/streamlit_tab2_flow4_cold_start.png)
+
+Tabs 3-5 - Explainability, Cold-Start Lab, Evaluation Gallery:
+
+![tab3](outputs/screenshots/streamlit_tab3_explainability.png)
+![tab4](outputs/screenshots/streamlit_tab4_coldstart_lab.png)
+![tab5](outputs/screenshots/streamlit_tab5_metrics_gallery.png)
 
 ## Repository layout
 
@@ -174,16 +228,18 @@ src/data/                 synthetic generator, FeatureStore + Datasets/DataLoade
 src/models/               two_tower.py, mmoe.py
 src/retrieval/            faiss_index.py (GPU backends)
 src/ranking/              business_rules.py, reranker.py (score, MMR graph, Thompson, carousels)
-src/engine.py             end-to-end inference engine shared by API, UI and evaluation
+src/engine.py             end-to-end inference engine shared by API, UI and evaluation (optional stage trace)
+src/flows.py              4 end-to-end flows x 2 examples with per-stage metrics
 src/evaluation/           metrics.py, visualizer.py
 src/api/app.py            Flask + Flasgger
-ui/streamlit_app.py       4-tab workbench
+ui/streamlit_app.py       5-tab workbench
 scripts/                  run_pipeline.py, verify_e2e.py
-tests/                    models, pipeline/rules/artifacts, API
+tests/                    models, pipeline/rules/artifacts, flows, API
 ```
 
 ## Streamlit workbench
 1. **Live Simulator:** pick a persona, store and BOPIS filter; click products to extend the live session and watch the 4 carousels adapt; tune CTR / CVR×Margin / return-penalty / MMR λ / exploration.
-2. **Funnel & MMoE Inspector:** candidate funnel, stage latencies, per-item task probabilities and expert-gate heatmap.
-3. **Cold-Start & Filter-Bubble Lab:** pure relevance vs MMR side by side; new-arrival surfacing at 0 / selected / max exploration.
-4. **Evaluation Gallery:** metrics, CSV tables and every saved plot / feature visualization.
+2. **End-to-End Flows:** overall offline metrics, pipeline diagram, 4 flows × 2 examples, stage-by-stage metrics with step deltas, and a flow comparison table.
+3. **Funnel & MMoE Inspector:** candidate funnel, stage latencies, per-item task probabilities and expert-gate heatmap.
+4. **Cold-Start & Filter-Bubble Lab:** pure relevance vs MMR side by side; new-arrival surfacing at 0 / selected / max exploration.
+5. **Evaluation Gallery:** metrics, CSV tables and every saved plot / feature visualization.

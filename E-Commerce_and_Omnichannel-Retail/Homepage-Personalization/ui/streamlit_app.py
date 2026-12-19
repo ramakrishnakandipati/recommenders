@@ -17,6 +17,7 @@ import plotly.graph_objects as go  # noqa: E402
 import streamlit as st  # noqa: E402
 
 from src.engine import Engine  # noqa: E402
+from src.flows import run_flows  # noqa: E402
 from src.evaluation.metrics import gini_simpson  # noqa: E402
 from src.models.mmoe import TASKS  # noqa: E402
 from src.ranking.reranker import Objective  # noqa: E402
@@ -35,7 +36,8 @@ def load_engine() -> Dict[str, Any]:
     """Load the engine once per server process (guarded by a lock for GPU buffers)."""
     cfg = load_config()
     pm = PathManager(cfg)
-    return {"cfg": cfg, "pm": pm, "eng": Engine(cfg, pm), "lock": threading.Lock()}
+    eng_ = Engine(cfg, pm)
+    return {"cfg": cfg, "pm": pm, "eng": eng_, "lock": threading.Lock(), "flows": run_flows(eng_)}
 
 
 R = load_engine()
@@ -90,8 +92,8 @@ st.session_state.last = out
 
 st.title("Omnichannel Homepage Personalization")
 st.caption("Two-Tower GPU retrieval → omnichannel hard filters → MMoE multi-task scoring → MMR carousel assembly")
-tab1, tab2, tab3, tab4 = st.tabs(["🏠 Live Simulator", "🔬 Funnel & MMoE Explainability",
-                                  "🧪 Cold-Start & Filter-Bubble Lab", "📊 Evaluation Gallery"])
+tab1, tabF, tab2, tab3, tab4 = st.tabs(["🏠 Live Simulator", "🧭 End-to-End Flows", "🔬 Funnel & MMoE Explainability",
+                                        "🧪 Cold-Start & Filter-Bubble Lab", "📊 Evaluation Gallery"])
 
 # ----------------------------------------------------------------------------- tab 1
 with tab1:
@@ -120,6 +122,114 @@ with tab1:
                                 unsafe_allow_html=True)
                     st.button(event_type.split(" /")[0], key=f"{car['id']}-{it['item_id']}",
                               on_click=on_click, args=(it["item_id"],), width="stretch")
+
+# ----------------------------------------------------------------------------- end-to-end flows
+PIPELINE_DOT = """digraph G { rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#eff6ff", color="#2563eb", fontsize=11];
+ U [label="User + live session\\n+ context"]; S1 [label="1. Two-Tower\\nGPU retrieval (Top-500)"]; S2 [label="2. Hard omnichannel rules\\ninventory | BOPIS | geo | purchases"];
+ S3 [label="3. MMoE scoring\\npCTR pATC pCVR pReturn pRetention"]; S4 [label="4. Business score + MMR\\n+ Thompson, 4 carousels"]; H [label="Homepage", fillcolor="#dcfce7", color="#16a34a"];
+ U -> S1 -> S2 -> S3 -> S4 -> H; }"""
+
+
+def pct(x: float) -> str:
+    return f"{x:.0%}"
+
+
+def render_step(key: str, step: Dict[str, Any], prev: Dict[str, Any] | None, target: str | None) -> None:
+    """Stage-by-stage metrics for one request of a flow."""
+    t = step["trace"]
+    ret, rl, mm, asm = t["retrieval"], t["rules"], t["mmoe"], t["assembly"]
+    st.markdown(f"**Session ({len(step['session_items'])} items):** " + (" → ".join(f"`{n}`" for n in step["session_items"]) or "_none_")
+                + (" · **BOPIS only**" if step["bopis_only"] else ""))
+    c1, c2, c3, c4 = st.columns(4)
+    with c1.container(border=True):
+        st.markdown("**① Retrieval (Two-Tower + ANN)**")
+        st.metric("Unique candidates", ret["unique_candidates"])
+        st.caption(f"ANN {ret['ann_candidates']} + cold-start probe {ret['cold_start_probe_added']} + session {ret['session_items_injected']}")
+        st.metric("Top-10 mean cosine", f"{ret['top10_mean_cosine']:.3f}")
+        st.caption("ANN top categories: " + ", ".join(f"{c['category']} {pct(c['share'])}" for c in ret["top_categories"]))
+    with c2.container(border=True):
+        st.markdown("**② Omnichannel rules**")
+        st.metric("Pass rate", pct(rl["pass_rate"]), None if prev is None else f"{rl['pass_rate'] - prev['trace']['rules']['pass_rate']:+.0%}")
+        st.caption(f"dropped: inventory {rl['dropped_inventory']} · geo-fence {rl['dropped_geo_fence']} · recent purchase {rl['dropped_purchase_suppression']}")
+        st.plotly_chart(go.Figure(go.Funnel(y=["retrieved", "inventory", "geo", "final"], x=[rl["retrieved"], rl["after_inventory"],
+                        rl["after_geo_fence"], rl["after_purchase_suppression"]], textinfo="value")).update_layout(
+            height=150, margin=dict(l=0, r=0, t=0, b=0)), width="stretch", key=f"{key}-funnel")
+    with c3.container(border=True):
+        st.markdown("**③ MMoE scoring**")
+        st.plotly_chart(px.bar(x=TASKS, y=[mm["mean_probs"][k] for k in TASKS], labels={"x": "", "y": "mean prob"}).update_layout(
+            height=170, margin=dict(l=0, r=0, t=0, b=0)), width="stretch", key=f"{key}-probs")
+        st.caption(f"business score mean {mm['score_mean']:.3f} · max {mm['score_max']:.3f}")
+    with c4.container(border=True):
+        st.markdown("**④ Re-rank & assembly**")
+        d = None if prev is None else asm["page_gini_simpson"] - prev["trace"]["assembly"]["page_gini_simpson"]
+        st.metric("Page diversity (Gini-Simpson)", f"{asm['page_gini_simpson']:.2f}", None if d is None else f"{d:+.2f}")
+        st.metric("New arrivals shown", asm["new_arrivals"], None if prev is None else asm["new_arrivals"] - prev["trace"]["assembly"]["new_arrivals"])
+        st.caption(f"{asm['displayed']} items · {asm['duplicates']} duplicates across carousels")
+    if target:
+        a, b = st.columns(2)
+        a.metric(f"'{target}' share of full page", pct(step["target_category_share_page"]),
+                 None if prev is None else f"{step['target_category_share_page'] - prev['target_category_share_page']:+.0%}")
+        b.metric(f"'{target}' share of Continue carousel", pct(step["target_category_share_continue"]),
+                 None if prev is None else f"{step['target_category_share_continue'] - prev['target_category_share_continue']:+.0%}")
+    pc = pd.DataFrame([{"carousel": c["title"], "items": v["n_items"], "categories": v["n_categories"], "Gini-Simpson": round(v["gini_simpson"], 2),
+                        "new arrivals": v["new_arrivals"], "store pickup": pct(v["store_pickup_share"]), "mean pCTR": round(v["mean_pCTR"], 3),
+                        "exp. margin $": round(v["expected_net_margin"], 1),
+                        "first 3 items": " | ".join(i["name"] for i in next(x for x in step["carousels"] if x["id"] == cid)["items"][:3])}
+                       for (cid, v), c in zip(asm["per_carousel"].items(), step["carousels"])])
+    st.dataframe(pc, width="stretch", hide_index=True)
+    lat = step["latency_ms"]
+    st.caption("Latency (ms): " + " · ".join(f"{k} {v:.1f}" for k, v in lat.items()))
+
+
+with tabF:
+    st.subheader("End-to-end flows: every stage, with metrics")
+    sj = pm.root / "metrics" / "offline_eval_summary.json"
+    S = json.loads(sj.read_text()) if sj.exists() else None
+    if S:
+        st.markdown("**Overall system metrics (offline test split)**")
+        o = st.columns(8)
+        o[0].metric("Recall@50", f"{S['retrieval']['recall@50']:.3f}")
+        o[1].metric("Recall@500", f"{S['retrieval']['recall@500']:.3f}")
+        o[2].metric("Cold Recall@500", f"{S['retrieval']['cold_start_recall@500']:.3f}")
+        o[3].metric("AUC pCTR", f"{S['task_auc']['pCTR']:.3f}")
+        o[4].metric("AUC pCVR", f"{S['task_auc']['pCVR']:.3f}")
+        o[5].metric("NDCG@10", f"{S['ndcg@10']:.3f}")
+        o[6].metric("Catalog coverage", pct(S["homepage"]["catalog_coverage"]))
+        o[7].metric("p99 latency", f"{S['latency_ms']['p99']:.1f} ms")
+    st.graphviz_chart(PIPELINE_DOT)
+    flows = R["flows"]["flows"]
+    fl = flows[[f["title"] for f in flows].index(st.radio("Flow", [f["title"] for f in flows], horizontal=True, key="flow_sel"))]
+    st.info(fl["description"])
+    ag = fl["aggregate"]
+    a = st.columns(6)
+    a[0].metric("Flow mean latency", f"{ag['latency_ms']:.1f} ms")
+    a[1].metric("Rule pass rate", pct(ag["pass_rate"]))
+    a[2].metric("Page diversity", f"{ag['page_gini_simpson']:.2f}", f"{ag['page_gini_simpson'] - S['homepage']['gini_diversity']:+.2f} vs offline Top-Picks" if S else None)
+    a[3].metric("Mean pCTR shown", f"{ag['mean_pCTR']:.2f}")
+    a[4].metric("Exp. page margin", f"${ag['expected_net_margin']:.0f}")
+    a[5].metric("Duplicates", int(ag["duplicates"]))
+    rows = []
+    for ex in fl["examples"]:
+        for k, s_ in enumerate(ex["steps"], 1):
+            t_ = s_["trace"]
+            rows.append({"example": ex["title"].split(":")[0], "step": f"{k}. {s_['label']}", "retrieved": t_["rules"]["retrieved"],
+                         "after rules": t_["rules"]["after_purchase_suppression"], "pass rate": pct(t_["rules"]["pass_rate"]),
+                         "displayed": t_["assembly"]["displayed"], "diversity": round(t_["assembly"]["page_gini_simpson"], 2),
+                         "new arrivals": t_["assembly"]["new_arrivals"], "mean pCTR": round(np.mean([v["mean_pCTR"] for v in t_["assembly"]["per_carousel"].values()]), 3),
+                         "exp. margin $": round(sum(v["expected_net_margin"] for v in t_["assembly"]["per_carousel"].values()), 1),
+                         "latency ms": round(s_["latency_ms"]["total"], 1)})
+    st.markdown("**Flow comparison (all examples and steps)**")
+    st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
+    ex_tabs = st.tabs([ex["title"] for ex in fl["examples"]])
+    for ei, (et, ex) in enumerate(zip(ex_tabs, fl["examples"])):
+        with et:
+            st.caption(f"user #{ex['user_id']} · {ex.get('segment', '')} store #{ex['store_id']}")
+            prev = None
+            for si, step in enumerate(ex["steps"]):
+                with st.expander(f"Step {si + 1}: {step['label']}", expanded=True):
+                    render_step(f"{fl['id']}-{ei}-{si}", step, prev, ex.get("target_category"))
+                prev = step
+
 
 # ----------------------------------------------------------------------------- tab 2
 with tab2:

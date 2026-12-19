@@ -26,7 +26,7 @@ from src.utils.device import get_device, seed_everything, vram_summary  # noqa: 
 from src.utils.logger import JsonlLogger, setup_logging  # noqa: E402
 from src.utils.paths import PathManager, load_config  # noqa: E402
 
-STAGES = ["data", "train", "index", "eval", "viz"]
+STAGES = ["data", "train", "index", "eval", "flows", "viz"]
 log = logging.getLogger("omni.pipeline")
 
 
@@ -103,6 +103,10 @@ def main() -> None:
             from src.engine import Engine
             from src.evaluation.metrics import run_offline_eval
             run_offline_eval(Engine(cfg, pm, device), pm, cfg)
+        elif s == "flows":
+            from src.engine import Engine
+            from src.flows import run_flows
+            run_flows(Engine(cfg, pm, device), pm)
         elif s == "viz":
             from src.engine import Engine
             from src.evaluation.visualizer import render_all

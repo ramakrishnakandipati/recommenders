@@ -93,6 +93,59 @@ def plot_mmr_tradeoff(pm: Any) -> None:
     _save(fig, pm.plot("mmr_diversity_vs_margin_tradeoff.png"))
 
 
+def plot_flows(pm: Any) -> None:
+    """Stage-by-stage metrics for every flow example (needs ``flow_results.json``)."""
+    import json
+    f = pm.metric("flow_results.json")
+    if not f.exists():
+        log.warning("flow_results.json missing; skipping end_to_end_flow_metrics.png")
+        return
+    res = json.loads(f.read_text())
+    rows = []
+    for fi, fl in enumerate(res["flows"], 1):
+        for ex in fl["examples"]:
+            for k, s in enumerate(ex["steps"]):
+                a, r, t = s["trace"]["assembly"], s["trace"]["rules"], s["trace"]["retrieval"]
+                rows.append(dict(flow=fl["title"].split(" - ")[1], example=ex["title"].split(":")[0], step=k + 1,
+                                 label=f"F{fi}-E{ex['title'].split(':')[0][-1]}-S{k + 1}",
+                                 retrieved=r["retrieved"], inventory=r["after_inventory"], geo=r["after_geo_fence"],
+                                 final=r["after_purchase_suppression"], displayed=a["displayed"], pass_rate=r["pass_rate"],
+                                 gini=a["page_gini_simpson"], new=a["new_arrivals"], lat=s["latency_ms"]["total"],
+                                 pctr=np.mean([v["mean_pCTR"] for v in a["per_carousel"].values()]),
+                                 margin=sum(v["expected_net_margin"] for v in a["per_carousel"].values()),
+                                 **{f"lat_{k2}": v for k2, v in s["latency_ms"].items() if k2 != "total"}))
+    d = pd.DataFrame(rows)
+    fig, ax = plt.subplots(2, 2, figsize=(15, 9))
+    x = np.arange(len(d))
+    w = 0.2
+    for j, (c, lab, col) in enumerate((("retrieved", "Retrieved", "#93c5fd"), ("inventory", "After inventory", "#60a5fa"),
+                                       ("final", "After all rules", "#2563eb"), ("displayed", "Displayed", "#16a34a"))):
+        ax[0, 0].bar(x + (j - 1.5) * w, d[c], w, label=lab, color=col)
+    ax[0, 0].set(title="Candidate funnel per flow step", ylabel="items")
+    ax[0, 0].legend(fontsize=8, loc="upper center", ncol=4, bbox_to_anchor=(0.5, -0.18))
+    bottom = np.zeros(len(d))
+    for c, col in zip([c for c in d.columns if c.startswith("lat_")], sns.color_palette("Blues", 6)):
+        ax[0, 1].bar(x, d[c], bottom=bottom, label=c[4:], color=col)
+        bottom += d[c].values
+    ax[0, 1].axhline(50, color="k", ls=":", lw=1)
+    ax[0, 1].set(title="Stage latency per flow step (dotted = 50 ms budget)", ylabel="ms")
+    ax[0, 1].legend(fontsize=7, ncol=2)
+    ax[1, 0].bar(x - 0.2, d.gini, 0.4, color="#7c3aed", label="Page Gini-Simpson diversity")
+    ax[1, 0].bar(x + 0.2, d.pctr, 0.4, color="#d97706", label="Mean pCTR of displayed items")
+    ax[1, 0].set(title="Diversity and relevance per flow step")
+    ax[1, 0].legend(fontsize=8)
+    ax[1, 1].bar(x, d.margin, color="#16a34a")
+    for i, n in enumerate(d.new):
+        ax[1, 1].text(i, d.margin[i], f"{int(n)} new", ha="center", va="bottom", fontsize=7)
+    ax[1, 1].set(title="Expected net margin of page ($) and new arrivals shown", ylabel="$")
+    for a_ in ax.ravel():
+        a_.set_xticks(x)
+        a_.set_xticklabels(d.label, rotation=70, fontsize=8)
+    key = "  |  ".join(f"F{i}: {fl['title'].split(' - ')[1]}" for i, fl in enumerate(res["flows"], 1))
+    fig.suptitle(f"End-to-end flows (E = example, S = step)   {key}", fontsize=10)
+    _save(fig, pm.plot("end_to_end_flow_metrics.png"))
+
+
 def plot_latency(pm: Any) -> None:
     d = pd.read_csv(pm.metric("latency_raw.csv"))
     stages = [c for c in d.columns if c != "total"]
@@ -273,6 +326,7 @@ def render_all(eng: Any, pm: Any, cfg: Dict[str, Any]) -> None:
     plot_roc_pr(pm, rk)
     plot_mmr_tradeoff(pm)
     plot_latency(pm)
+    plot_flows(pm)
     red, xy = _project(eng)
     viz_item_embeddings(eng, pm, red, xy)
     viz_cold_vs_warm(eng, pm, xy)

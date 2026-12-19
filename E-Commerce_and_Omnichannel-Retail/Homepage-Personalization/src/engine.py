@@ -10,6 +10,7 @@ import torch
 
 from src.data.dataset import FeatureStore
 from src.data.synthetic_generator import CATEGORY_NAMES, load_dataset
+from src.evaluation.metrics import gini_simpson
 from src.models.mmoe import CROSS_DIM, MMoE, TASKS, cross_features, rank_inputs
 from src.models.two_tower import TwoTower
 from src.ranking.business_rules import BusinessRules, fulfillment_badge
@@ -117,7 +118,7 @@ class Engine:
     def recommend(self, user: int, store: int, bopis_only: bool, session: Sequence[int],
                   objective: Optional[Objective] = None, mmr: bool = True,
                   context: Optional[Dict[str, int]] = None, purchased: Optional[Sequence[int]] = None,
-                  with_gates: bool = True) -> Dict[str, Any]:
+                  with_gates: bool = True, trace: bool = False) -> Dict[str, Any]:
         """Run all stages and return carousels, funnel counts, probabilities and per-stage latencies (ms)."""
         dev, fs, K = self.device, self.fs, self.dims["K"]
         obj = objective or self.objective
@@ -137,12 +138,23 @@ class Engine:
         t2 = time.perf_counter()
         lat["user_encoding"] = (t2 - t1) * 1e3
 
-        _, ids = self.index.search(u, self.cfg["retrieval"]["top_k"])
+        ann_sc, ids = self.index.search(u, self.cfg["retrieval"]["top_k"])
         cold_s = (u @ self.item_emb[self.new_ids].T).topk(min(60, len(self.new_ids)), dim=1).indices
         parts = [ids[0], self.new_ids[cold_s[0]]]
         if sess:
             parts.append(torch.as_tensor(sess, device=dev))
         cand = torch.unique(torch.cat(parts))
+        tr: Dict[str, Any] = {}
+        if trace:
+            cc = torch.bincount(fs.item_cat[ids[0]], minlength=self.dims["n_cat"]).cpu().numpy()
+            order = np.argsort(-cc)[:3]
+            tr["retrieval"] = {
+                "ann_candidates": int(ids.shape[1]),
+                "cold_start_probe_added": int((~torch.isin(self.new_ids[cold_s[0]], ids[0])).sum().item()),
+                "session_items_injected": len(sess), "unique_candidates": int(len(cand)),
+                "top10_mean_cosine": float(ann_sc[0, :10].mean().item()),
+                "ann_cold_start_items": int(fs.item_is_new[ids[0]].sum().item()),
+                "top_categories": [{"category": CATEGORY_NAMES[int(c)], "share": float(cc[c] / cc.sum())} for c in order]}
         _sync(dev)
         t3 = time.perf_counter()
         lat["retrieval"] = (t3 - t2) * 1e3
@@ -155,7 +167,8 @@ class Engine:
         lat["business_rules"] = (t4 - t3) * 1e3
         n = len(cand)
         if n == 0:
-            return {"carousels": [], "funnel": {**r["funnel"], "scored": 0, "displayed": 0}, "latency_ms": lat}
+            return {"carousels": [], "funnel": {**r["funnel"], "scored": 0, "displayed": 0}, "latency_ms": lat,
+                    "trace": tr}
 
         v = self.item_emb[cand]
         ur, hr, usr = u.expand(n, -1), hist.expand(n, -1), uid.expand(n)
@@ -166,6 +179,9 @@ class Engine:
         t5 = time.perf_counter()
         lat["mmoe_scoring"] = (t5 - t4) * 1e3
 
+        if trace:
+            ps = probs.mean(0).cpu().numpy()
+            tr["mmoe"] = {"mean_probs": {t: float(ps[k]) for k, t in enumerate(TASKS)}}
         score = business_score(probs, fs.item_margin[cand], fs.item_price[cand], obj, self.ref_price)
         cpos = {int(c): p for p, c in enumerate(cand.tolist())}
         session_pos = [cpos[i] for i in reversed(sess) if i in cpos]
@@ -197,8 +213,35 @@ class Engine:
         lat["response_build"] = (time.perf_counter() - t6) * 1e3
         lat["total"] = (time.perf_counter() - t0) * 1e3
         funnel = {**r["funnel"], "scored": n, "displayed": shown}
+        if trace:
+            tr["rules"] = {**{f"{a}": b for a, b in r["funnel"].items()},
+                           "dropped_inventory": r["funnel"]["retrieved"] - r["funnel"]["after_inventory"],
+                           "dropped_geo_fence": r["funnel"]["after_inventory"] - r["funnel"]["after_geo_fence"],
+                           "dropped_purchase_suppression": r["funnel"]["after_geo_fence"] - r["funnel"]["after_purchase_suppression"],
+                           "pass_rate": r["funnel"]["after_purchase_suppression"] / max(r["funnel"]["retrieved"], 1)}
+            tr["mmoe"]["score_mean"] = float(sc.mean())
+            tr["mmoe"]["score_max"] = float(sc.max())
+            per_car, all_items = {}, []
+            for c in carousels:
+                its = c["items"]
+                all_items += its
+                per_car[c["id"]] = {
+                    "n_items": len(its), "n_categories": len({i["category"] for i in its}),
+                    "gini_simpson": gini_simpson([i["category_id"] for i in its]),
+                    "new_arrivals": sum(i["is_new_arrival"] for i in its),
+                    "store_pickup_share": float(np.mean([i["store_pickup"] for i in its])) if its else 0.0,
+                    "mean_pCTR": float(np.mean([i["probs"]["pCTR"] for i in its])) if its else 0.0,
+                    "expected_net_margin": float(sum(i["probs"]["pCVR"] * i["margin"] * i["price"]
+                                                     * (1 - i["probs"]["pReturn"]) for i in its))}
+            ids_all = [i["item_id"] for i in all_items]
+            tr["assembly"] = {"per_carousel": per_car, "displayed": len(ids_all), "unique": len(set(ids_all)),
+                              "duplicates": len(ids_all) - len(set(ids_all)),
+                              "page_gini_simpson": gini_simpson([i["category_id"] for i in all_items]),
+                              "new_arrivals": sum(i["is_new_arrival"] for i in all_items)}
         out = {"user_id": user, "store_id": store, "bopis_only": bopis_only, "carousels": carousels,
                "funnel": funnel, "latency_ms": lat, "retrieval_backend": self.index.backend}
+        if trace:
+            out["trace"] = tr
         if with_gates:
             out["expert_gates"] = {t: gt[k].tolist() for k, t in enumerate(TASKS)}
         return out

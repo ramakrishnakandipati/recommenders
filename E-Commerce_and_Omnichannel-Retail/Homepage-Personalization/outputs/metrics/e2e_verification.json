@@ -43,7 +43,7 @@
     {
       "name": "inference latency < 50 ms (p50/p95/p99)",
       "passed": true,
-      "detail": "pipeline 18.5/22.8/28.7 ms; HTTP round-trip p50 23.7 ms"
+      "detail": "pipeline 9.5/13.2/16.1 ms; HTTP round-trip p50 12.8 ms"
     },
     {
       "name": "POST /session/event accepts clicks",
@@ -58,7 +58,7 @@
     {
       "name": "session recommend latency after clicks < budget",
       "passed": true,
-      "detail": "19.6 ms"
+      "detail": "9.5 ms"
     },
     {
       "name": "GET /metrics serves saved evaluation",
@@ -81,28 +81,32 @@
       "detail": "0 exception blocks"
     },
     {
-      "name": "6 screenshots captured",
+      "name": "10 Streamlit/API screenshots captured",
       "passed": true,
-      "detail": "{'swagger_ui.png': 112151, 'api_recommend_response.png': 296091, 'streamlit_tab1_simulator.png': 194440, 'streamlit_tab2_explainability.png': 186798, 'streamlit_tab3_coldstart_lab.png': 148305, 'streamlit_tab4_metrics_gallery.png': 143224}"
+      "detail": "{'swagger_ui.png': 117762, 'api_recommend_response.png': 300507, 'streamlit_tab1_simulator.png': 365471, 'streamlit_tab2_flow1_loyalist.png': 322331, 'streamlit_tab2_flow2_session_shift.png': 397880, 'streamlit_tab2_flow3_bopis.png': 407218, 'streamlit_tab2_flow4_cold_start.png': 385497, 'streamlit_tab3_explainability.png': 246822, 'streamlit_tab4_coldstart_lab.png': 231371, 'streamlit_tab5_metrics_gallery.png': 392333}"
     }
   ],
   "screenshots": [
     "swagger_ui.png",
     "api_recommend_response.png",
     "streamlit_tab1_simulator.png",
-    "streamlit_tab2_explainability.png",
-    "streamlit_tab3_coldstart_lab.png",
-    "streamlit_tab4_metrics_gallery.png"
+    "streamlit_tab2_flow1_loyalist.png",
+    "streamlit_tab2_flow2_session_shift.png",
+    "streamlit_tab2_flow3_bopis.png",
+    "streamlit_tab2_flow4_cold_start.png",
+    "streamlit_tab3_explainability.png",
+    "streamlit_tab4_coldstart_lab.png",
+    "streamlit_tab5_metrics_gallery.png"
   ],
   "latency": {
     "pipeline_ms": {
-      "p50": 18.47729997825809,
-      "p95": 22.79514997790102,
-      "p99": 28.71768999379129
+      "p50": 9.475700033362955,
+      "p95": 13.164229984977283,
+      "p99": 16.05155799596105
     },
     "http_roundtrip_ms": {
-      "p50": 23.722150013782084,
-      "p95": 27.94646001420915
+      "p50": 12.847549980506301,
+      "p95": 18.24756500136573
     },
     "n": 120
   },

@@ -60,3 +60,31 @@
 2026-12-19 11:00:20,404 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
 2026-12-19 11:01:33,163 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
 2026-12-19 11:01:33,577 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:18:44,110 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 11:18:44,114 INFO omni.pipeline: === stage: flows ===
+2026-12-19 11:18:44,356 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:18:45,087 INFO omni.pipeline: stage flows done in 1.0s
+2026-12-19 11:18:45,089 INFO omni.pipeline: === stage: viz ===
+2026-12-19 11:18:45,586 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:18:56,536 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\two_tower_training_curves.png
+2026-12-19 11:18:56,808 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\mmoe_multitask_loss_and_auc.png
+2026-12-19 11:18:57,169 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\mmoe_roc_pr_curves.png
+2026-12-19 11:18:57,405 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\mmr_diversity_vs_margin_tradeoff.png
+2026-12-19 11:18:57,833 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\inference_latency_breakdown.png
+2026-12-19 11:18:58,833 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\plots\end_to_end_flow_metrics.png
+2026-12-19 11:19:28,228 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\item_embedding_umap_categories.png
+2026-12-19 11:19:28,478 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\cold_vs_warm_item_alignment.png
+2026-12-19 11:19:28,832 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\user_session_intent_drift.png
+2026-12-19 11:19:29,076 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\mmoe_expert_gate_heatmap.png
+2026-12-19 11:19:29,845 INFO omni.viz: saved D:\Ramakrishna_D\Python\GitProjects\recommenders\E-Commerce_and_Omnichannel-Retail\Homepage-Personalization\outputs\feature_visualizations\omnichannel_feature_distributions.png
+2026-12-19 11:19:29,848 INFO omni.pipeline: stage viz done in 44.8s
+2026-12-19 11:19:29,849 INFO omni.pipeline: Pipeline finished in 45.7s
+2026-12-19 11:21:10,148 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 11:21:10,153 INFO omni.pipeline: === stage: flows ===
+2026-12-19 11:21:10,430 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:21:11,147 INFO omni.pipeline: stage flows done in 1.0s
+2026-12-19 11:21:11,148 INFO omni.pipeline: Pipeline finished in 1.0s
+2026-12-19 11:21:14,551 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 11:21:14,863 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda
+2026-12-19 11:22:15,283 INFO omni.device: Using GPU: NVIDIA GeForce RTX 3090 | VRAM 25.8 GB | CUDA 13.2
+2026-12-19 11:22:15,570 INFO omni.retrieval: ItemIndex ready: 5000 vectors, backend=torch-cuda

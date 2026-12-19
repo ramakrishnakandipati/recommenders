@@ -126,7 +126,7 @@ def screenshots(rec: Dict[str, Any]) -> None:
 
     with sync_playwright() as pw:
         br = pw.chromium.launch(headless=True)
-        ctx = br.new_context(viewport={"width": 1500, "height": 1000})
+        ctx = br.new_context(viewport={"width": 1600, "height": 2300})
         page = ctx.new_page()
         shots = {}
 
@@ -164,9 +164,20 @@ def screenshots(rec: Dict[str, Any]) -> None:
         page.wait_for_timeout(3000)
         page.wait_for_selector("text=Live session")
         snap("streamlit_tab1_simulator.png")
-        tabs = [("Funnel", "streamlit_tab2_explainability.png", "text=Candidate funnel"),
-                ("Cold-Start", "streamlit_tab3_coldstart_lab.png", "text=Cold-start new-arrival surfacing"),
-                ("Evaluation", "streamlit_tab4_metrics_gallery.png", "text=Training & evaluation plots")]
+        page.get_by_role("tab", name=re.compile("End-to-End")).click()
+        page.wait_for_selector("text=Overall system metrics", timeout=120000)
+        flow_shots = [("Flow 1 - Long-term loyalist", "streamlit_tab2_flow1_loyalist.png", "text=Homepage load"),
+                      ("Flow 2 - Real-time session shift", "streamlit_tab2_flow2_session_shift.png", "text=Shifts intent"),
+                      ("Flow 3 - Omnichannel BOPIS shopper", "streamlit_tab2_flow3_bopis.png", "text=BOPIS only (pick up today)"),
+                      ("Flow 4 - Cold-start visitor", "streamlit_tab2_flow4_cold_start.png", "text=First visit")]
+        for label, fname, marker in flow_shots:
+            page.get_by_text(label, exact=True).first.click()
+            page.wait_for_selector(marker, timeout=60000)
+            page.wait_for_timeout(3500)
+            snap(fname)
+        tabs = [("Funnel", "streamlit_tab3_explainability.png", "text=Candidate funnel"),
+                ("Cold-Start", "streamlit_tab4_coldstart_lab.png", "text=Cold-start new-arrival surfacing"),
+                ("Evaluation", "streamlit_tab5_metrics_gallery.png", "text=Training & evaluation plots")]
         for label, fname, marker in tabs:
             page.get_by_role("tab", name=re.compile(label)).click()
             page.wait_for_selector(marker, timeout=120000)
@@ -175,7 +186,7 @@ def screenshots(rec: Dict[str, Any]) -> None:
         err = page.locator("[data-testid='stException']").count()
         check("Streamlit renders without exceptions", err == 0, f"{err} exception blocks")
         br.close()
-    check("6 screenshots captured", len(shots) == 6 and all(v > 10000 for v in shots.values()), str(shots))
+    check("10 Streamlit/API screenshots captured", len(shots) == 10 and all(v > 10000 for v in shots.values()), str(shots))
 
 
 def main() -> int:

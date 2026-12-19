@@ -1,5 +1,5 @@
 PY ?= python
-.PHONY: setup data train index visualize api ui test verify pipeline
+.PHONY: setup data train index flows visualize api ui test verify pipeline
 setup:
 	$(PY) -m pip install -r requirements.txt && $(PY) -m playwright install chromium
 data:
@@ -8,8 +8,10 @@ train:
 	$(PY) scripts/run_pipeline.py --stage train
 index:
 	$(PY) scripts/run_pipeline.py --stage index
+flows:
+	$(PY) scripts/run_pipeline.py --stage flows
 visualize:
-	$(PY) scripts/run_pipeline.py --stage eval --stage viz
+	$(PY) scripts/run_pipeline.py --stage eval --stage flows --stage viz
 api:
 	$(PY) -m src.api.app
 ui:
