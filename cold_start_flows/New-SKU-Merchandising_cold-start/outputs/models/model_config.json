@@ -1,0 +1,47 @@
+{
+  "embed_dim": 128,
+  "history_len": 10,
+  "seed": 42,
+  "clip": "ViT-B-32/laion2b_s34b_b79k",
+  "text_model": "BAAI/bge-small-en-v1.5",
+  "torch": "2.8.0+cu128",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "amp_dtype": "bfloat16",
+  "created": "2026-12-19T18:39:11",
+  "two_tower": {
+    "user_dim": 17,
+    "tab_dim": 12,
+    "hidden": 256,
+    "dropout": 0.2,
+    "modality_dropout": 0.15,
+    "modalities": [
+      "visual",
+      "text",
+      "tabular"
+    ]
+  },
+  "ranker": {
+    "in_dim": 397,
+    "n_experts": 4,
+    "expert_dim": 128,
+    "tower_dim": 64
+  },
+  "best_epoch": 6,
+  "epochs": 20,
+  "metrics": {
+    "val": {
+      "recall@10": 0.5724000334739685,
+      "ndcg@10": 0.5868669748306274,
+      "recall@20": 0.8149000406265259,
+      "ndcg@20": 0.7225223183631897
+    },
+    "test": {
+      "recall@10": 0.5626999735832214,
+      "ndcg@10": 0.5820579528808594,
+      "recall@20": 0.8078000545501709,
+      "ndcg@20": 0.719331681728363
+    }
+  },
+  "index_backend": "faiss-cpu+torch-cuda"
+}

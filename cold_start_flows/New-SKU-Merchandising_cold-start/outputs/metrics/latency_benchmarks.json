@@ -1,0 +1,215 @@
+{
+  "generated": "2026-12-19T18:43:09",
+  "api": "http://127.0.0.1:5000",
+  "ui": "http://127.0.0.1:8501",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "benchmarks": {
+    "hot_ingest": {
+      "embed_to_index_ms": {
+        "n": 7,
+        "mean_ms": 27.65,
+        "p50_ms": 27.36,
+        "p95_ms": 29.15,
+        "max_ms": 29.55
+      },
+      "embed_gpu_ms": {
+        "n": 7,
+        "mean_ms": 26.26,
+        "p50_ms": 26.12,
+        "p95_ms": 27.66,
+        "max_ms": 28.02
+      },
+      "index_insert_ms": {
+        "n": 7,
+        "mean_ms": 1.4,
+        "p50_ms": 1.39,
+        "p95_ms": 1.53,
+        "max_ms": 1.54
+      },
+      "first_call_embed_to_index_ms": 29.02,
+      "target_ms": 100,
+      "meets_target_p95": true
+    },
+    "vlm_enrichment_ms": 1286.1,
+    "vlm_source": "vlm",
+    "health": {
+      "n": 20,
+      "mean_ms": 17.67,
+      "p50_ms": 10.82,
+      "p95_ms": 33.78,
+      "max_ms": 35.06
+    },
+    "recommend": {
+      "n": 50,
+      "mean_ms": 15.83,
+      "p50_ms": 15.16,
+      "p95_ms": 21.83,
+      "max_ms": 31.5
+    },
+    "recommend_anonymous": {
+      "n": 30,
+      "mean_ms": 16.07,
+      "p50_ms": 13.69,
+      "p95_ms": 31.34,
+      "max_ms": 35.58
+    },
+    "simulate_traffic_2000_sessions": {
+      "n": 5,
+      "mean_ms": 103.18,
+      "p50_ms": 101.65,
+      "p95_ms": 113.73,
+      "max_ms": 114.21
+    },
+    "recommend_throughput": {
+      "requests": 200,
+      "concurrency": 8,
+      "ok": 200,
+      "req_per_s": 79.8,
+      "wall_s": 2.51
+    }
+  },
+  "checks": [
+    {
+      "check": "Streamlit loads with 5 tabs",
+      "ok": true,
+      "ms": 6425.9
+    },
+    {
+      "check": "tab 1 feed + rationale screenshot",
+      "ok": true,
+      "ms": 10548.0
+    },
+    {
+      "check": "tab 2 onboarding screenshot",
+      "ok": true,
+      "ms": 13027.8
+    },
+    {
+      "check": "tab 3 simulator screenshot",
+      "ok": true,
+      "ms": 11038.7
+    },
+    {
+      "check": "tab 4 visualizations screenshot",
+      "ok": true,
+      "ms": 9411.5
+    },
+    {
+      "check": "tab 5 architecture/API screenshot",
+      "ok": true,
+      "ms": 8367.9
+    },
+    {
+      "check": "Swagger UI screenshot",
+      "ok": true,
+      "ms": 3652.7
+    },
+    {
+      "check": "GET /health",
+      "ok": true,
+      "ms": 9.1
+    },
+    {
+      "check": "health reports GPU, checkpoints, indices, VLM",
+      "ok": true,
+      "ms": 0.0
+    },
+    {
+      "check": "GET /apidocs",
+      "ok": true,
+      "ms": 4.2
+    },
+    {
+      "check": "POST /recommend (user)",
+      "ok": true,
+      "ms": 26.4
+    },
+    {
+      "check": "POST /recommend (anonymous)",
+      "ok": true,
+      "ms": 32.1
+    },
+    {
+      "check": "POST /recommend + VLM rationale",
+      "ok": true,
+      "ms": 1427.1
+    },
+    {
+      "check": "POST /recommend validation -> 422",
+      "ok": true,
+      "ms": 4.9
+    },
+    {
+      "check": "POST /ingest-sku (VLM enrichment on)",
+      "ok": true,
+      "ms": 1716.4
+    },
+    {
+      "check": "POST /ingest-sku (multipart upload)",
+      "ok": true,
+      "ms": 77.9
+    },
+    {
+      "check": "ingest hot-path #1",
+      "ok": true,
+      "ms": 59.4
+    },
+    {
+      "check": "ingest hot-path #2",
+      "ok": true,
+      "ms": 55.9
+    },
+    {
+      "check": "ingest hot-path #3",
+      "ok": true,
+      "ms": 67.6
+    },
+    {
+      "check": "ingest hot-path #4",
+      "ok": true,
+      "ms": 54.9
+    },
+    {
+      "check": "ingest hot-path #5",
+      "ok": true,
+      "ms": 58.3
+    },
+    {
+      "check": "ingest hot-path #6",
+      "ok": true,
+      "ms": 56.0
+    },
+    {
+      "check": "ingest hot-path #7",
+      "ok": true,
+      "ms": 54.8
+    },
+    {
+      "check": "ingest hot-path #8",
+      "ok": true,
+      "ms": 53.3
+    },
+    {
+      "check": "hot ingest embed->index p95 < 100 ms",
+      "ok": true,
+      "ms": 0.0
+    },
+    {
+      "check": "POST /simulate-traffic",
+      "ok": true,
+      "ms": 99.9
+    },
+    {
+      "check": "GET /metrics",
+      "ok": true,
+      "ms": 24.1
+    },
+    {
+      "check": "metrics lists artifacts",
+      "ok": true,
+      "ms": 0.0
+    }
+  ],
+  "passed": 28,
+  "total": 28
+}

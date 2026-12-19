@@ -1,0 +1,144 @@
+{
+  "protocol": "Relevant = top-10 cold SKUs by hidden latent affinity per user; candidates = all 300 zero-click SKUs; model selected on validation users, reported on disjoint test users.",
+  "n_test_users": 1000,
+  "n_cold_skus": 300,
+  "two_tower": {
+    "best_epoch": 6,
+    "validation": {
+      "recall@10": 0.5724000334739685,
+      "ndcg@10": 0.5868669748306274,
+      "recall@20": 0.8149000406265259,
+      "ndcg@20": 0.7225223183631897
+    },
+    "test": {
+      "recall@10": 0.5626999735832214,
+      "ndcg@10": 0.5820579528808594,
+      "recall@20": 0.8078000545501709,
+      "ndcg@20": 0.719331681728363
+    }
+  },
+  "baselines": {
+    "random": {
+      "recall@10": 0.03060000389814377,
+      "ndcg@10": 0.03065626695752144,
+      "recall@20": 0.06440000236034393,
+      "ndcg@20": 0.049203213304281235
+    },
+    "category_popularity": {
+      "recall@10": 0.12570001184940338,
+      "ndcg@10": 0.12210257351398468,
+      "recall@20": 0.2533000111579895,
+      "ndcg@20": 0.19244912266731262
+    }
+  },
+  "lift_over_random": {
+    "recall@10": 18.388885683029454,
+    "recall@20": 12.543478648187067,
+    "ndcg@10": 18.986589387657094
+  },
+  "lift_over_category_popularity": {
+    "recall@10": 4.476530791877504,
+    "recall@20": 3.1891039043276077,
+    "ndcg@10": 4.766958927480713
+  },
+  "cka": {
+    "visual_text": 0.4092324674129486,
+    "visual_fused": 0.45706331729888916,
+    "text_fused": 0.41410091519355774,
+    "fused_vs_latent_style(all)": 0.637566440287998,
+    "fused_vs_latent_style(cold)": 0.6876850989977904
+  },
+  "cka_alignment_score": 0.6876850989977904,
+  "modality_ablation": {
+    "visual_only": {
+      "recall@10": 0.4580000340938568,
+      "ndcg@10": 0.4726434051990509,
+      "recall@20": 0.6767001152038574,
+      "ndcg@20": 0.5948832035064697
+    },
+    "text_only": {
+      "recall@10": 0.5230000019073486,
+      "ndcg@10": 0.5409775972366333,
+      "recall@20": 0.7575000524520874,
+      "ndcg@20": 0.6722782254219055
+    },
+    "tabular_only": {
+      "recall@10": 0.19510000944137573,
+      "ndcg@10": 0.21056810021400452,
+      "recall@20": 0.3377000391483307,
+      "ndcg@20": 0.2893628478050232
+    },
+    "visual+text": {
+      "recall@10": 0.5636000037193298,
+      "ndcg@10": 0.5770283341407776,
+      "recall@20": 0.8050000667572021,
+      "ndcg@20": 0.7122032046318054
+    },
+    "full": {
+      "recall@10": 0.5626999735832214,
+      "ndcg@10": 0.5820579528808594,
+      "recall@20": 0.8078000545501709,
+      "ndcg@20": 0.719331681728363
+    }
+  },
+  "per_user_style_recall@10": {
+    "Minimalist": 0.5661835670471191,
+    "Streetwear": 0.5600000023841858,
+    "Outdoor/Techwear": 0.5823255777359009,
+    "Classic Formal": 0.5346820950508118,
+    "Athleisure": 0.5648780465126038
+  },
+  "ranker": {
+    "val_auc_ctr": 0.7500386024881669,
+    "val_auc_cvr": 0.7018746585245428
+  },
+  "index_sizes": {
+    "warm": 1200,
+    "cold_start": 300
+  },
+  "index_backend": "faiss-cpu+torch-cuda",
+  "online_simulation_day14": {
+    "exploit_popularity": {
+      "impression_coverage": 0.0,
+      "discovery_rate": 0.0,
+      "graduation_rate": 0.0,
+      "sold_rate": 0.0,
+      "median_ttfs_days": NaN,
+      "cold_impression_share": 0.0,
+      "ctr": 0.20727857142857142,
+      "conversions": 35252.0,
+      "margin_revenue": 1707210.9423828125,
+      "mean_true_affinity_shown": 0.8102852316720145,
+      "n_cold": 300,
+      "total_impressions": 580000.0
+    },
+    "content_exploit": {
+      "impression_coverage": 0.753333330154419,
+      "discovery_rate": 0.7333333492279053,
+      "graduation_rate": 0.54666668176651,
+      "sold_rate": 0.7233333587646484,
+      "median_ttfs_days": 3.625,
+      "cold_impression_share": 0.23139642857142856,
+      "ctr": 0.42609285714285716,
+      "conversions": 94785.0,
+      "margin_revenue": 4752316.0234375,
+      "mean_true_affinity_shown": 2.1064732195172993,
+      "n_cold": 300,
+      "total_impressions": 580000.0
+    },
+    "content_ucb": {
+      "impression_coverage": 0.8700000047683716,
+      "discovery_rate": 0.8700000047683716,
+      "graduation_rate": 0.7133333683013916,
+      "sold_rate": 0.8666666746139526,
+      "median_ttfs_days": 0.125,
+      "cold_impression_share": 0.3403535714285714,
+      "ctr": 0.420325,
+      "conversions": 93011.0,
+      "margin_revenue": 4684547.125,
+      "mean_true_affinity_shown": 2.051600720214844,
+      "n_cold": 300,
+      "total_impressions": 580000.0
+    }
+  }
+}
