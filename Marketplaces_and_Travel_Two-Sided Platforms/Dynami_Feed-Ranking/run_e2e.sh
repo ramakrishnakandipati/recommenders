@@ -108,7 +108,7 @@ wait_http "http://127.0.0.1:$API_PORT/health" 120
 wait_http "http://127.0.0.1:$UI_PORT/_stcore/health" 120
 echo "API + UI healthy"
 
-step "Playwright: verifying all 5 Streamlit tabs"
+step "Playwright: verifying all Streamlit tabs (6 tabs, 10 views)"
 UI_URL="http://127.0.0.1:$UI_PORT" API_URL="http://127.0.0.1:$API_PORT" $PY tests/verify_ui_playwright.py 2>&1 | tee "$OUT/logs/playwright.log"
 
 # ---- 6. summary --------------------------------------------------------------

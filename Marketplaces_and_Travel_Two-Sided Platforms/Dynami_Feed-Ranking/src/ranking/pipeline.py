@@ -41,6 +41,7 @@ class RankRequest:
     top_k: int = 200
     k_ring: Optional[int] = None
     update_duals: bool = False
+    detail: bool = False  # attach per-stage metrics (used by the flow views; off in simulation for speed)
 
 
 class FeedPipeline:
@@ -99,8 +100,9 @@ class FeedPipeline:
             uq = embed_users(self.tt, self.fs, dev, [u], req.hour, req.lead_days, float(req.weekend))
             inv_live = np.ceil(supply.inventory - 1e-9)
             mask, waterfall = self.geo.mask(metro_idx, cell, req.k_ring or cfg.retrieval.geo_k_ring, inv_live)
-            _, ids_np = self.index.search(uq, req.top_k, mask)
-            ids_np = ids_np[0][ids_np[0] >= 0]
+            ann_sc, ids_np = self.index.search(uq, req.top_k, mask)
+            valid = ids_np[0] >= 0
+            ann_sc, ids_np = ann_sc[0][valid], ids_np[0][valid]
         waterfall["after_retrieval"] = int(len(ids_np))
         if len(ids_np) == 0:
             return {"items": [], "waterfall": waterfall, "latency_ms": T.ms, "weights": w}
@@ -182,8 +184,42 @@ class FeedPipeline:
             dual.update(lids, cr.exposure_weights(len(items), cfg.data.exam_alpha).to(dev))
         waterfall["after_ranking"] = len(items)
         T.ms["total"] = sum(v for k, v in T.ms.items())
-        return {"user_id": u, "metro": METRO_NAMES[metro_idx], "policy": pol, "weights": w, "items": items, "waterfall": waterfall,
-                "latency_ms": {k: round(v, 3) for k, v in T.ms.items()}, "ads": ad_info}
+        res = {"user_id": u, "metro": METRO_NAMES[metro_idx], "policy": pol, "weights": w, "items": items, "waterfall": waterfall,
+               "latency_ms": {k: round(v, 3) for k, v in T.ms.items()}, "ads": ad_info}
+        if req.detail:
+            q = lambda a, p: float(np.percentile(a, p))
+            topk_ref = torch.argsort(score, descending=True)[:n_slots].tolist()
+            feed_idx = [i for i, _ in feed]
+            org = [it for it in items if not it["is_ad"]]
+            res["stage_metrics"] = {
+                "stage1_geo_ann": {"catalog": waterfall["all"], "after_geo_filter": waterfall["after_geo"], "after_availability": waterfall["after_availability"], "retrieved_top_k": waterfall["after_retrieval"],
+                                   "ann_backend": self.index.backend, "ann_score_mean": float(ann_sc.mean()), "ann_score_min": float(ann_sc.min()), "latency_ms": T.ms["stage1_geo_faiss"]},
+                "stage2_ple": {"candidates_scored": n, "pCTR_mean": float(C["p_ctr"].mean()), "pCTR_p90": q(C["p_ctr"], 90), "pCVR_mean": float(C["p_cvr"].mean()), "pCancel_mean": float(C["p_cancel"].mean()),
+                               "pCancel_p90": q(C["p_cancel"], 90), "pRepeat_mean": float(C["p_rep"].mean()), "e_gmv_mean": float(C["gmv"].mean()), "e_gmv_p90": q(C["gmv"], 90), "latency_ms": T.ms["stage2_ple_gpu"]},
+                "stage3_utility": {"utility_mean": float(C["util"].mean()), "utility_max": float(C["util"].max()), "utility_min": float(C["util"].min()), "net_margin_mean": float(C["nm"].mean()),
+                                   "negative_margin_share": float((C["nm"] < 0).mean()), "friction_mean": float(C["fr"].mean()), "latency_ms": T.ms["stage3_utility"]},
+                "stage4_rerank": {"mean_fairness_bonus_in_feed": float(np.mean([i["fairness_bonus"] for i in items])), "mean_liquidity_bonus_in_feed": float(np.mean([i["liquidity_bonus"] for i in items])),
+                                  "max_dual_mu": float(dual.mu.max()), "cold_start_in_feed": sum(i["is_cold"] for i in items), "distressed_in_feed": sum("Distressed <48h" in i["badges"] for i in items),
+                                  "ads_eligible": ad_info["eligible"], "ads_rejected_by_guardrail": ad_info["rejected"], "ads_shown": len(ad_idx), "mean_ad_cpc": float(np.mean(ad_prices)) if ad_prices else 0.0,
+                                  "top10_overlap_with_relevance": sum(1 for i in items[:10] if i["unconstrained_rank"] <= 10),
+                                  "mean_abs_rank_shift": float(np.mean([abs(i["unconstrained_rank"] - i["rank"]) for i in org])) if org else 0.0,
+                                  "diversity_feed": cr.intra_list_diversity(S, feed_idx), "diversity_topk_by_score": cr.intra_list_diversity(S, topk_ref), "latency_ms": T.ms["stage4_constrained_rerank"]},
+            }
+        return res
+
+    def expected_outcomes(self, items: List[Dict[str, Any]], user_id: int, hour: float, lead_days: float, weekend: bool, scale: float = 1000.0) -> Dict[str, float]:
+        """Oracle expected funnel outcomes of showing `items` to this user, scaled to `scale` identical sessions."""
+        L, U = self.fs.L, self.fs.U
+        lids = np.array([it["listing_id"] for it in items]); slots = np.arange(1, len(items) + 1)
+        raw = compute_pair_raw(U, L, np.full(len(lids), user_id), lids, hour, lead_days, float(weekend))
+        T = true_funnel(raw, L, lids, np.full(len(lids), U["repeat_prop"].iat[user_id]))
+        clicks = exam_prob(slots, self.cfg.data.exam_alpha) * T["p_click"] * scale
+        books = clicks * T["p_book"]; canc = books * T["p_cancel"]; comp = books - canc
+        take, sub, ful = (L[c].to_numpy()[lids] for c in ("take_rate", "subsidy", "fulfillment_cost"))
+        dist = L["hours_to_expiry"].to_numpy()[lids] < self.cfg.liquidity.distress_hours
+        return {"clicks": float(clicks.sum()), "bookings": float(books.sum()), "cancel_rate": float(canc.sum() / max(1e-9, books.sum())), "gmv": float((comp * T["gmv_mean"]).sum()),
+                "net_margin": float((comp * (T["gmv_mean"] * take - sub - ful) - 0.2 * ful * canc).sum()), "ad_revenue": float(sum(it["ad_cpc"] * c for it, c in zip(items, clicks) if it["is_ad"])),
+                "distressed_bookings": float(books[dist].sum()), "cold_start_bookings": float(books[L["is_cold"].to_numpy()[lids]].sum())}
 
     # ---- counterfactual simulation --------------------------------------------
     def simulate(self, policy: str, n_sessions: Optional[int] = None, weights: Optional[Dict[str, float]] = None, seed: int = 7, record_history: bool = True) -> Dict[str, Any]:

@@ -270,3 +270,48 @@ def test_llm_audit_endpoint_mock(client):
     v = client.post("/api/v1/llm/audit_feed", json={"mode": "listing_vlm", "listing_id": 3}).get_json()
     assert 0 <= v["analysis"]["quality_score"] <= 1
     assert client.post("/api/v1/llm/audit_feed", json={"mode": "policy_from_text"}).status_code == 400
+
+
+# ------------------------------------------------------------------ end-to-end flows
+def test_every_flow_has_at_least_two_examples_and_resolvable_users(pipe):
+    from src.ranking.flows import FLOWS, resolve_user
+    assert len(FLOWS) >= 4
+    for f in FLOWS:
+        assert len(f["examples"]) >= 2, f["id"]
+        for ex in f["examples"]:
+            uid = resolve_user(pipe, ex)
+            assert pipe.fs.U["metro"].iat[uid] == ex["metro"] and pipe.fs.U["tier"].iat[uid] == ex["tier"]
+
+
+def test_run_example_reports_metrics_at_every_stage(pipe):
+    from src.ranking.flows import FLOWS, run_example
+    r = run_example(pipe, FLOWS[0]["examples"][0])
+    assert set(r["policies"]) == {"pure_relevance", "margin_only", "balanced"}
+    sm = r["policies"]["balanced"]["stage_metrics"]
+    assert set(sm) == {"stage1_geo_ann", "stage2_ple", "stage3_utility", "stage4_rerank"}
+    s1 = sm["stage1_geo_ann"]
+    assert s1["catalog"] >= s1["after_geo_filter"] >= s1["after_availability"] >= s1["retrieved_top_k"] > 0
+    assert 0 <= sm["stage2_ple"]["pCancel_mean"] <= 1 and sm["stage2_ple"]["pCTR_p90"] >= sm["stage2_ple"]["pCTR_mean"] * 0.5
+    assert sm["stage3_utility"]["utility_max"] >= sm["stage3_utility"]["utility_mean"] >= sm["stage3_utility"]["utility_min"]
+    assert 0 <= sm["stage4_rerank"]["top10_overlap_with_relevance"] <= 10
+    o = r["policies"]["balanced"]["outcomes"]
+    assert o["gmv"] > 0 and 0 <= o["cancel_rate"] <= 1 and o["bookings"] >= o["distressed_bookings"] >= 0
+    assert r["policies"]["pure_relevance"]["outcomes"]["ad_revenue"] == 0  # relevance feed carries no ads
+
+
+def test_fairness_flow_gives_cold_start_sellers_more_bookings(pipe):
+    from src.ranking.flows import FLOWS, run_example
+    f = next(f for f in FLOWS if f["id"] == "cold_start")
+    for ex in f["examples"]:
+        r = run_example(pipe, ex)
+        assert r["policies"]["balanced"]["outcomes"]["cold_start_bookings"] > r["policies"]["pure_relevance"]["outcomes"]["cold_start_bookings"]
+
+
+def test_flow_endpoint_contract(client):
+    fl = client.get("/api/v1/flows").get_json()["flows"]
+    assert all(len(f["examples"]) >= 2 for f in fl)
+    r = client.post("/api/v1/flow", json={"flow_id": fl[0]["id"], "example_index": 1})
+    j = r.get_json()
+    assert r.status_code == 200 and len(j["policies"]["balanced"]["top5"]) == 5 and "balanced_vs_relevance_pct" in j
+    assert client.post("/api/v1/flow", json={"flow_id": "nope"}).status_code == 400
+    assert client.post("/api/v1/flow", json={"user_id": 5, "hour": 12}).status_code == 200

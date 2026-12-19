@@ -246,6 +246,8 @@ def main(force_data: bool = False) -> dict:
     try:
         from src.ranking.reports import generate_all
         rep = generate_all()
+        from src.ranking.flows import generate_flows
+        generate_flows()
         metrics["policy_comparison"] = rep["policy"]["policies"]; metrics["latency_pipeline"] = rep["latency"]
         (mdir / "metrics.json").write_text(json.dumps(metrics, indent=2, default=float))
     except Exception:

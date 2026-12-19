@@ -16,6 +16,7 @@ from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from src.config import load_settings, out_dir
 from src.data.feature_store import METRO_NAMES
+from src.ranking.flows import FLOWS, resolve_user, run_example
 from src.ranking.pipeline import POLICIES, FeedPipeline, RankRequest
 from src.ranking.utility import DEFAULT_WEIGHTS
 from src.utils.device import setup_logging
@@ -63,6 +64,17 @@ class SimBody(BaseModel):
     n_sessions: int = Field(500, ge=10, le=2000)
     weights: Weights = Weights()
     refresh: bool = False
+
+
+class FlowBody(BaseModel):
+    flow_id: Optional[str] = None
+    example_index: int = Field(0, ge=0, le=9)
+    user_id: Optional[int] = Field(None, ge=0)          # custom example
+    metro: Optional[str] = None
+    hour: float = Field(19.0, ge=0, lt=24)
+    lead_days: float = Field(2.0, ge=0, le=60)
+    weekend: bool = False
+    weights: Weights = Weights()
 
 
 class AuditBody(BaseModel):
@@ -223,6 +235,59 @@ def create_app(pipeline: Optional[FeedPipeline] = None, llm: Optional[LLMClient]
             (out_dir("reports") / "policy_sim.json").write_text(json.dumps({"n_sessions": 500, "policies": out}, indent=2))
         return jsonify(res)
 
+    # -------------------------------------------------------------------- flows
+    @app.get("/api/v1/flows")
+    def flows():
+        """Catalogue of worked end-to-end flows (each has >= 2 concrete examples).
+        ---
+        tags: [flows]
+        responses:
+          200: {description: Flow definitions with resolved user ids}
+        """
+        p = pipe()
+        out = []
+        for f in FLOWS:
+            out.append({k: f[k] for k in ("id", "title", "lever", "story")} | {"examples": [{"name": e["name"], "user_id": resolve_user(p, e), "metro": e["metro"], "hour": e["hour"], "lead_days": e["lead_days"], "weights": e["weights"]} for e in f["examples"]]})
+        return jsonify({"flows": out})
+
+    @app.post("/api/v1/flow")
+    def flow():
+        """Run one example through all 4 stages under three policies, returning per-stage metrics and oracle expected outcomes (per 1,000 sessions).
+        ---
+        tags: [flows]
+        parameters:
+          - in: body
+            name: body
+            schema:
+              type: object
+              properties:
+                flow_id: {type: string, example: distressed_stay}
+                example_index: {type: integer, example: 0}
+                user_id: {type: integer, description: "custom example (omit flow_id)"}
+                metro: {type: string}
+                hour: {type: number}
+                lead_days: {type: number}
+                weekend: {type: boolean}
+                weights: {type: object}
+        responses:
+          200: {description: Stage metrics + outcomes per policy}
+          400: {description: Invalid request}
+        """
+        b, err = body(FlowBody)
+        if err: return err
+        p = pipe()
+        if b.flow_id:
+            f = next((f for f in FLOWS if f["id"] == b.flow_id), None)
+            if not f or b.example_index >= len(f["examples"]): return bad("unknown flow_id / example_index")
+            ex, uid = f["examples"][b.example_index], None
+        else:
+            if b.user_id is None or b.user_id >= len(p.fs.U): return bad("user_id required (or give flow_id)")
+            ex, uid = {"name": "custom", "metro": b.metro or p.fs.U["metro"].iat[b.user_id], "hour": b.hour, "lead_days": b.lead_days, "weekend": b.weekend, "weights": b.weights.as_dict()}, b.user_id
+        with state["lock"]:
+            res = run_example(p, ex, uid)
+        for pol in res["policies"].values(): pol.pop("items", None)
+        return jsonify(res)
+
     # --------------------------------------------------------------------- LLM
     @app.post("/api/v1/llm/audit_feed")
     def audit_feed():
@@ -309,7 +374,7 @@ def create_app(pipeline: Optional[FeedPipeline] = None, llm: Optional[LLMClient]
           404: {description: Unknown report}
         """
         files = {"metrics": out_dir("models") / "metrics.json", "data_meta": out_dir("data") / "data_meta.json"}
-        for n in ("pareto", "fairness", "latency", "policy_sim", "ple_history", "two_tower_history"):
+        for n in ("pareto", "fairness", "latency", "policy_sim", "ple_history", "two_tower_history", "flows"):
             files[n] = out_dir("reports") / f"{n}.json"
         f = files.get(name)
         if not f or not f.exists(): return bad("unknown or missing report", 404)

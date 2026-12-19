@@ -5,3 +5,4 @@ outputs/*
 !outputs/.gitkeep
 .idea/
 .pytest_cache/
+!outputs/screenshots/

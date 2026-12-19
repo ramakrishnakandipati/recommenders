@@ -96,7 +96,7 @@ meta = get_meta()
 for k, v in DEFAULTS.items():
     st.session_state.setdefault(k, v)
 
-t1, t2, t3, t4, t5 = st.tabs(["1 · Live Feed Simulator", "2 · Trade-off & Pareto", "3 · Model Diagnostics & GPU", "4 · Liquidity & Fairness", "5 · VLM Co-Pilot"])
+t1, t2, t3, t4, t5, t6 = st.tabs(["1 · Live Feed Simulator", "2 · Trade-off & Pareto", "3 · Model Diagnostics & GPU", "4 · Liquidity & Fairness", "5 · VLM Co-Pilot", "6 · End-to-End Flows"])
 
 # ----------------------------------------------------------------------------- tab 1
 with t1:
@@ -272,3 +272,115 @@ with t5:
                 for k in WKEYS:
                     if k in w: st.session_state[k] = float(w[k])
             st.button("Apply weights to Tab-1 sliders", on_click=apply)
+
+
+# ----------------------------------------------------------------------------- tab 6
+POL_ORDER = [("pure_relevance", "Pure relevance"), ("margin_only", "Margin-only"), ("balanced", "Balanced (constrained)")]
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def get_flow(flow_id: str, idx: int) -> Optional[dict]:
+    try:
+        r = requests.post(f"{API}/api/v1/flow", json={"flow_id": flow_id, "example_index": idx}, timeout=120)
+        return r.json() if r.status_code == 200 else None
+    except Exception:
+        return None
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def get_flows() -> Optional[list]:
+    try:
+        return requests.get(f"{API}/api/v1/flows", timeout=30).json()["flows"]
+    except Exception:
+        return None
+
+
+def stage_table(sm: dict) -> pd.DataFrame:
+    s1, s2, s3, s4 = sm["stage1_geo_ann"], sm["stage2_ple"], sm["stage3_utility"], sm["stage4_rerank"]
+    rows = [
+        ("1 Geo + ANN", "catalog → geo → in stock → retrieved", f'{s1["catalog"]} → {s1["after_geo_filter"]} → {s1["after_availability"]} → {s1["retrieved_top_k"]}'),
+        ("1 Geo + ANN", "index backend · mean ANN cosine", f'{s1["ann_backend"]} · {s1["ann_score_mean"]:.3f}'),
+        ("1 Geo + ANN", "latency", f'{s1["latency_ms"]:.1f} ms'),
+        ("2 PLE", "mean pCTR · pCVR", f'{s2["pCTR_mean"]:.3f} · {s2["pCVR_mean"]:.3f}'),
+        ("2 PLE", "mean pCancel (p90)", f'{s2["pCancel_mean"]:.3f} ({s2["pCancel_p90"]:.3f})'),
+        ("2 PLE", "mean pRepeat · E[GMV] (p90)", f'{s2["pRepeat_mean"]:.3f} · ${s2["e_gmv_mean"]:.0f} (${s2["e_gmv_p90"]:.0f})'),
+        ("2 PLE", "latency", f'{s2["latency_ms"]:.1f} ms'),
+        ("3 Utility", "utility mean / max / min", f'{s3["utility_mean"]:.3f} / {s3["utility_max"]:.3f} / {s3["utility_min"]:.3f}'),
+        ("3 Utility", "mean net margin · negative-margin share", f'${s3["net_margin_mean"]:.1f} · {s3["negative_margin_share"]:.0%}'),
+        ("3 Utility", "mean friction · latency", f'{s3["friction_mean"]:.3f} · {s3["latency_ms"]:.1f} ms'),
+        ("4 Re-rank", "mean fairness / liquidity bonus in feed", f'{s4["mean_fairness_bonus_in_feed"]:.3f} / {s4["mean_liquidity_bonus_in_feed"]:.3f}'),
+        ("4 Re-rank", "cold-start · distressed in feed", f'{s4["cold_start_in_feed"]} · {s4["distressed_in_feed"]}'),
+        ("4 Re-rank", "ads shown · eligible · rejected by guardrail", f'{s4["ads_shown"]} · {s4["ads_eligible"]} · {s4["ads_rejected_by_guardrail"]}'),
+        ("4 Re-rank", "top-10 overlap with relevance · mean |rank shift|", f'{s4["top10_overlap_with_relevance"]}/10 · {s4["mean_abs_rank_shift"]:.1f}'),
+        ("4 Re-rank", "diversity (feed vs top-k by score)", f'{s4["diversity_feed"]:.3f} vs {s4["diversity_topk_by_score"]:.3f}'),
+        ("4 Re-rank", "latency", f'{s4["latency_ms"]:.1f} ms'),
+    ]
+    return pd.DataFrame(rows, columns=["Stage", "Metric", "Value"])
+
+
+def render_example(res: Optional[dict]) -> None:
+    if not res:
+        st.error("flow unavailable (API down?)"); return
+    bal = res["policies"]["balanced"]; c = res["context"]
+    st.markdown(f"##### {res['name']}")
+    st.caption(f"user {res['user_id']} ({res['persona']['tier']}) · {c['metro']} · hour {c['hour']:g} · lead {c['lead_days']:g} d · levers {c['weights']}")
+    wf = bal["waterfall"]
+    fig = go.Figure(go.Funnel(y=["Catalog", "After geo filter", "In stock", "Retrieved (ANN)", "Ranked feed"], x=[wf["all"], wf["after_geo"], wf["after_availability"], wf["after_retrieval"], wf["after_ranking"]], textinfo="value", marker={"color": ["#6c7a89", "#4c8bb5", "#1b9e77", "#e08a1e", "#d1495b"]}))
+    fig.update_layout(height=250, margin=dict(t=10, b=10, l=10, r=10)); st.plotly_chart(fig, use_container_width=True)
+    st.markdown("**Metrics at each stage (balanced policy)**")
+    st.dataframe(stage_table(bal["stage_metrics"]), use_container_width=True, hide_index=True, height=600)
+    st.markdown("**Overall expected outcomes per 1,000 identical sessions** (oracle funnel, position-aware)")
+    rows = []
+    for k, lab in POL_ORDER:
+        o = res["policies"][k]["outcomes"]
+        rows.append({"Policy": lab, "GMV ($)": round(o["gmv"]), "Net margin ($)": round(o["net_margin"]), "Cancel rate": round(o["cancel_rate"], 3),
+                     "Distressed bookings": round(o["distressed_bookings"], 1), "Cold-start bookings": round(o["cold_start_bookings"], 1), "Ad revenue ($)": round(o["ad_revenue"])})
+    st.table(pd.DataFrame(rows).set_index("Policy"))
+    d = res["balanced_vs_relevance_pct"]; f = lambda v: "n/a" if v is None else f"{v:+.0f}%"
+    st.info(f"Balanced vs pure relevance → GMV {f(d['gmv'])} · net margin {f(d['net_margin'])} · distressed bookings {f(d['distressed_bookings'])} · cold-start bookings {f(d['cold_start_bookings'])} · cancel rate {res['balanced_vs_relevance_abs']['cancel_rate']:+.3f}")
+    st.markdown("**Top-5 of the constrained feed**")
+    for it in bal["top5"]:
+        st.markdown(card(it, show_delta=True), unsafe_allow_html=True)
+
+
+with t6:
+    st.header("End-to-End Flows")
+    flows = get_flows()
+    mt, lat, pol = get_report("metrics"), get_report("latency"), get_report("policy_sim")
+    if not flows or not mt:
+        st.warning("Start the API and run training first (`bash run_e2e.sh`).")
+    else:
+        SHORT = {"distressed_stay": "Flow 1 · Distressed stay", "cold_start": "Flow 2 · Cold-start", "margin_cancel": "Flow 3 · Margin vs cancel", "dinner_ads": "Flow 4 · Dinner & ads"}
+        sub = st.tabs(["Overview"] + [SHORT.get(f["id"], f["title"][:28]) for f in flows])
+        with sub[0]:
+            st.subheader("System flow with measured metrics at every stage")
+            r1 = mt["retrieval"]; lt = (lat or {})
+            L = lambda k: f'{lt[k]["p50"]:.1f} ms' if lt and k in lt else "n/a"
+            pb = (pol or {}).get("policies", {}).get("balanced", {})
+            dot = f'''digraph G {{ rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#eef3f7", fontname="Helvetica", fontsize=11];
+              req [label="Request\\nuser · metro · context · weights", fillcolor="#fff4e0"];
+              s1 [label="Stage 1 · Geo + ANN\\nRecall@20 {r1['recall_at_20']:.3f} (pop {r1['popularity_recall_at_20']:.3f})\\nRecall@200 {r1['recall_at_200']:.3f}\\nindex {r1['latency']['p50_ms']:.2f} ms · stage p50 {L('stage1_geo_faiss')}"];
+              s2 [label="Stage 2 · PLE (CUDA)\\nAUC pCTR {mt['ctr']['auc_observed']:.3f} · pCVR {mt['cvr']['auc']:.3f}\\npCancel {mt['cancel']['auc']:.3f} · pRepeat {mt['repeat']['auc']:.3f}\\nlog-GMV R² {mt['gmv']['r2_log']:.3f} · p50 {L('stage2_ple_gpu')}"];
+              s3 [label="Stage 3 · Utility\\nmargin · GMV · cancel · friction\\np50 {L('stage3_utility')}"];
+              s4 [label="Stage 4 · Constrained re-rank\\nGini {pb.get('exposure_gini', 0):.3f} · cold share {pb.get('cold_start_exposure_share', 0):.0%}\\nfill {pb.get('fill_rate', 0):.3f} · p50 {L('stage4_constrained_rerank')}"];
+              out [label="Feed (20 slots)\\nend-to-end p50 {L('total')}", fillcolor="#e3f6ee"];
+              req -> s1 -> s2 -> s3 -> s4 -> out; }}'''
+            st.graphviz_chart(dot, use_container_width=True)
+            st.subheader("Overall scorecard")
+            sc = [("1 Geo + ANN", "Recall@20 / @50 / @200", f"{r1['recall_at_20']:.3f} / {r1['recall_at_50']:.3f} / {r1['recall_at_200']:.3f}"), ("1 Geo + ANN", "Popularity baseline Recall@20 / @50 / @200", f"{r1['popularity_recall_at_20']:.3f} / {r1['popularity_recall_at_50']:.3f} / {r1['popularity_recall_at_200']:.3f}"),
+                  ("2 PLE", "AUC pCTR / pCVR / pCancel / pRepeat", f"{mt['ctr']['auc_observed']:.3f} / {mt['cvr']['auc']:.3f} / {mt['cancel']['auc']:.3f} / {mt['repeat']['auc']:.3f}"),
+                  ("2 PLE", "ECE pCTR / pCVR / pCancel / pRepeat (calibrated)", f"{mt['ctr']['ece_observed']:.3f} / {mt['cvr']['ece_calibrated']:.3f} / {mt['cancel']['ece_calibrated']:.3f} / {mt['repeat']['ece_calibrated']:.3f}"),
+                  ("2 PLE", "Position debiasing, Spearman vs true P(click): PAL / naive", f"{mt['debiasing']['spearman_true_pclick_PAL']:.3f} / {mt['debiasing']['spearman_true_pclick_naive']:.3f}")]
+            for k, v in (pol or {}).get("policies", {}).items():
+                sc.append(("3-4 Policy (500 sessions)", f"{k}: GMV · net margin · cancel · fill · Gini · cold share", f"${v['gmv']:,.0f} · ${v['net_margin']:,.0f} · {v['cancel_rate']:.3f} · {v['fill_rate']:.3f} · {v['exposure_gini']:.3f} · {v['cold_start_exposure_share']:.1%}"))
+            if lt: sc.append(("Latency", "p50 / p95 total (ms)", f"{lt['total']['p50']:.1f} / {lt['total']['p95']:.1f}"))
+            st.dataframe(pd.DataFrame(sc, columns=["Stage", "Metric", "Value"]), use_container_width=True, hide_index=True)
+            st.subheader("Worked flows (2 examples each)")
+            st.dataframe(pd.DataFrame([{"Flow": f["title"], "Lever": f["lever"], "Example": e["name"], "User": e["user_id"], "Metro": e["metro"]} for f in flows for e in f["examples"]]), use_container_width=True, hide_index=True)
+        for tab, f in zip(sub[1:], flows):
+            with tab:
+                st.subheader(f["title"]); st.caption(f["story"])
+                cols = st.columns(len(f["examples"]))
+                for i, col in enumerate(cols):
+                    with col:
+                        render_example(get_flow(f["id"], i))
