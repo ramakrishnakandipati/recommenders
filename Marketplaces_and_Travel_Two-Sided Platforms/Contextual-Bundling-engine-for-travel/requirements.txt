@@ -1,0 +1,21 @@
+# Tested on Python 3.9 - 3.12. For CUDA: pip install torch --index-url https://download.pytorch.org/whl/cu128
+torch>=2.2
+numpy
+pandas
+pyarrow
+scikit-learn
+xgboost>=2.0
+econml>=0.15
+matplotlib
+Flask>=2.1
+flask-cors
+flasgger
+streamlit>=1.12
+pydantic>=2
+pydantic-settings
+python-dotenv
+requests
+joblib
+pytest
+playwright
+# Optional: faiss-gpu (Linux only; torch batched cosine is used otherwise)
