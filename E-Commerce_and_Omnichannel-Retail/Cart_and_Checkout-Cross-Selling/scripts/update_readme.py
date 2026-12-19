@@ -25,7 +25,7 @@ def pct(x: float) -> str:
 def build() -> str:
     fr = json.loads((ROOT / "outputs/metrics/flow_results.json").read_text(encoding="utf-8"))
     pop = fr["overall"]["population"]
-    o = ["## End-to-end flows (Streamlit tab 2, `src/flows.py`)", "",
+    o = ["## 9. End-to-end flows (Streamlit tab 2, `src/flows.py`)", "",
          "Four flows, two real held-out test baskets each (cart = basket prefix, **target** = the item the shopper actually added next). "
          "Every request is traced through four stages and judged against the target. Numbers below are generated from "
          "`outputs/metrics/flow_results.json` (`python run_pipeline.py --flows-only`, then `python scripts/update_readme.py`).", "",
@@ -51,9 +51,31 @@ def build() -> str:
          f"target shown in the carousel {pct(fr['overall']['examples']['target_in_carousel'])} "
          "(the two guardrail examples deliberately show a target being blocked).", "",
          "![flow metrics](outputs/plots/flow_metrics.png)", ""]
+    mp = ROOT / "outputs/metrics/model_flow_matrix.json"
+    if mp.exists():
+        mm = json.loads(mp.read_text(encoding="utf-8"))["by_segment"]
+        segs = list(mm)
+        names = list(mm[segs[0]]["models"])
+        o += ["### Every model across flows and segments (HitRate@10)", "",
+              "Same 8 models scored on the populations behind each flow and on three verticals "
+              "(`python -m src.engine.evaluation` writes `outputs/metrics/model_flow_matrix.json`). Flows 3 and 4 use all carts.", "",
+              "| Model | " + " | ".join(f"{g} (n={mm[g]['n_carts']})" for g in segs) + " |", "|---|" + "---|" * len(segs)]
+        for m in names:
+            o.append(f"| {m} | " + " | ".join(f"{mm[g]['models'][m]['HitRate@10']:.3f}" for g in segs) + " |")
+        o += ["", "Simulated AOV lift % for the same grid:", "",
+              "| Model | " + " | ".join(segs) + " |", "|---|" + "---|" * len(segs)]
+        for m in names:
+            o.append(f"| {m} | " + " | ".join(f"{mm[g]['models'][m]['Simulated_AOV_Lift_%']:.2f}" for g in segs) + " |")
+        o.append("")
     for n, f in enumerate(fr["flows"], 1):
         p = f["population"]
+        fu = p["rules"]["mean_funnel"]
         o += [f"### Flow {n}: {f['title']}", "", f["description"], "",
+              "```mermaid", "flowchart LR",
+              f"  A[\"1 Retrieval<br/>{fu['retrieved']:.0f} candidates<br/>target found {pct(p['retrieval']['target_recall@150'])}\"] --> "
+              f"B[\"2 Ranking<br/>top 50<br/>target in top-10 {pct(p['ranking']['target_hit@10'])}\"] --> "
+              f"C[\"3 Guardrails<br/>50 -> {fu['after_bopis']:.1f} -> {fu['after_substitute']:.1f} -> {fu['after_price_cap']:.1f} -> {fu['final']:.1f}<br/>target blocked {pct(p['rules']['target_blocked_rate'])}\"] --> "
+              f"D[\"4 Carousel<br/>target shown {pct(p['carousel']['target_hit@6'])}<br/>attach {pct(p['carousel']['mean_expected_attach_rate'])}\"]", "```", "",
               f"Population ({p['n_carts']:,} carts): retrieved **{pct(p['retrieval']['target_recall@150'])}**, ranker top-10 **{pct(p['ranking']['target_hit@10'])}**, "
               f"blocked by rules {pct(p['rules']['target_blocked_rate'])}, carousel **{pct(p['carousel']['target_hit@6'])}**, "
               f"{p['carousel']['mean_bridging_in_carousel']:.2f} free-shipping bridges per carousel, p50 {p['carousel']['p50_total_ms']:.1f} ms.", "",
