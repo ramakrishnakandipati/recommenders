@@ -146,6 +146,17 @@ def api_checks(api: str) -> Dict[str, Any]:
     check("metrics lists artifacts", lambda: (len(m["plots"]) >= 4 and len(m["feature_visualizations"]) >= 3
                                               and "offline_metrics.json" in m["metrics"]) or (_ for _ in ()).throw(AssertionError("short")))
 
+    def flows_check():
+        cat = S.get(f"{api}/api/v1/flows", timeout=30).json()
+        assert len(cat) == 6 and all(len(f["examples"]) >= 2 for f in cat), cat
+        rep = S.post(f"{api}/api/v1/flows/run-all", timeout=600).json()
+        assert rep["n_examples"] >= 12
+        for f in rep["flows"]:
+            for e in f["examples"]:
+                assert len(e["stages"]) >= 4 and e["overall"] and e["checks"], (f["flow"], e["name"])
+        bench["e2e_flows"] = {"examples": rep["n_examples"], "checks_passed": rep["checks_passed"], "checks_total": rep["checks_total"]}
+    check("POST /flows/run-all (6 flows x 2 examples, stage + overall metrics)", flows_check)
+
     # ---- latency & throughput ----
     bench["health"] = summarize(timed(lambda: S.get(f"{api}/health", timeout=30), 20))
     bench["recommend"] = summarize(timed(lambda: S.post(f"{api}/api/v1/recommend", json={"user_id": 21}, timeout=60), 50))
@@ -197,8 +208,8 @@ def ui_screenshots(ui: str, api: str) -> None:
             page.wait_for_selector('button[role="tab"]', timeout=120000)
             settle(4000)
 
-        check("Streamlit loads with 5 tabs", lambda: (go(), (page.locator('button[role="tab"]').count() == 5)
-                                                      or (_ for _ in ()).throw(AssertionError("expected 5 tabs"))))
+        check("Streamlit loads with 6 tabs", lambda: (go(), (page.locator('button[role="tab"]').count() == 6)
+                                                      or (_ for _ in ()).throw(AssertionError("expected 6 tabs"))))
         # tab 1: feed + one VLM rationale
         def t1():
             tab(0)
@@ -240,6 +251,23 @@ def ui_screenshots(ui: str, api: str) -> None:
             settle(3000)
             shot(names[4])
         check("tab 5 architecture/API screenshot", t5)
+
+        def t6():
+            tab(5)
+            titles = {"onboarding": "1 · Zero-click SKU onboarding", "feed_known": "2 · Personalised feed (known shopper)",
+                      "feed_anonymous": "3 · Anonymous / cold shopper", "bandit_graduation": "4 · Explore-exploit: discovery to graduation",
+                      "guardrails_diversity": "5 · Guardrails & diversity", "vlm_rationale": "6 · VLM shopper rationale"}
+            for fid, title in titles.items():
+                page.get_by_text(title, exact=True).first.click()
+                page.wait_for_selector("text=Overall metrics", timeout=180000)
+                settle(3500)
+                page.wait_for_selector(f"text=Stage 1", timeout=30000)
+                shot(f"tab6_flow_{fid}", 3600)
+            page.get_by_role("button", name="Run all flows (save scorecard)").click()
+            page.wait_for_selector("text=Scorecard:", timeout=300000)
+            settle(3000)
+            shot("tab6_flows_scorecard", 3000)
+        check("tab 6 end-to-end flows screenshots (6 flows + scorecard)", t6)
 
         def swagger():
             page.goto(f"{api}/apidocs/", wait_until="networkidle", timeout=60000)

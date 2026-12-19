@@ -93,7 +93,8 @@ with st.sidebar:
     st.caption("Models: OpenCLIP ViT-B-32 + BGE-small -> Two-Tower -> MMoE -> UCB")
 
 tabs = st.tabs(["1 · Live Feed & Explore-Exploit", "2 · SKU Onboarding Studio", "3 · Discovery Simulator",
-                "4 · Visualizations & Metrics", "5 · Architecture, Logs & API"])
+                "4 · Visualizations & Metrics", "5 · Architecture, Logs & API",
+                "6 · End-to-End Flows"])
 
 # =========================================================================== TAB 1
 with tabs[0]:
@@ -387,3 +388,86 @@ with tabs[4]:
             st.json(resp.json())
         except Exception as e:
             st.error(str(e))
+
+
+# =========================================================================== TAB 6
+FLOW_TITLES = {"onboarding": "1 · Zero-click SKU onboarding", "feed_known": "2 · Personalised feed (known shopper)",
+               "feed_anonymous": "3 · Anonymous / cold shopper", "bandit_graduation": "4 · Explore-exploit: discovery to graduation",
+               "guardrails_diversity": "5 · Guardrails & diversity", "vlm_rationale": "6 · VLM shopper rationale"}
+
+
+def fmt(v: Any) -> str:
+    if isinstance(v, float):
+        return f"{v:,.4f}" if abs(v) < 100 else f"{v:,.1f}"
+    return str(v)
+
+
+def render_example(ex: Dict[str, Any], flow_id: str) -> None:
+    ok = ex["passed"] == ex["n_checks"]
+    st.markdown(f"### {ex['name']}  &nbsp; {'✅' if ok else '⚠️'} {ex['passed']}/{ex['n_checks']} checks")
+    cols = st.columns(len(ex["stages"]))
+    for i, (col, stg) in enumerate(zip(cols, ex["stages"])):
+        with col:
+            ms = "" if stg["ms"] is None else f" · {stg['ms']:.1f} ms"
+            st.markdown(f"**Stage {i + 1}: {stg['name']}**{ms}")
+            st.caption(stg["what"])
+            st.markdown("".join(f"<div class='small'>{k.replace('_', ' ')}: <b>{fmt(v)}</b></div>"
+                                for k, v in stg["metrics"].items()), unsafe_allow_html=True)
+    st.markdown("**Overall metrics**")
+    ov = {k: v for k, v in ex["overall"].items() if k != "rationale"}
+    ocols = st.columns(min(len(ov), 6))
+    for col, (k, v) in zip(ocols, list(ov.items())[:6]):
+        col.metric(k.replace("_", " "), fmt(v))
+    pv = ex.get("preview")
+    if pv and "image_b64" in pv:
+        st.image(Image.open(io.BytesIO(base64.b64decode(pv["image_b64"]))).resize((200, 200)),
+                 caption="Onboarded product (tags: " + ", ".join(pv["tags"]) + ")")
+    if pv and "rationale" in pv:
+        st.image(img_path(pv["image_path"]), width=200, caption=pv["title"])
+        st.info(pv["rationale"])
+    if ex.get("curve"):
+        st.line_chart(pd.DataFrame(ex["curve"]).set_index("day"))
+    st.dataframe(pd.DataFrame([{"check": c["name"], "value": c["value"], "target": c["target"],
+                                "result": "PASS" if c["pass"] else "FAIL"} for c in ex["checks"]]))
+
+
+with tabs[5]:
+    st.subheader("End-to-end flows · 6 flows x 2 examples · per-stage and overall metrics")
+    st.caption("Outcome metrics use the hidden latent affinity the models never saw. Onboarding runs as a dry run, "
+               "so the live index is not modified.")
+    flows = api("GET", "/api/v1/flows") or []
+    titles = [f["title"] for f in flows] or list(FLOW_TITLES.values())
+    pick = st.radio("Flow", titles, key="flow_pick")
+    fid = next((f["id"] for f in flows if f["title"] == pick), None)
+    c1, c2 = st.columns(2)
+    rerun_flow = c1.button("Re-run this flow", key="flow_rerun")
+    run_all = c2.button("Run all flows (save scorecard)", key="flow_all")
+    st.session_state.setdefault("flow_results", {})
+    if run_all:
+        with st.spinner("Running all 12 examples (VLM calls included)..."):
+            rep = api("POST", "/api/v1/flows/run-all", timeout=600)
+        if rep:
+            st.session_state["flow_report"] = rep
+            for f in rep["flows"]:
+                st.session_state["flow_results"][f["flow"]] = f
+    rep = st.session_state.get("flow_report")
+    if rep:
+        st.success(f"Scorecard: {rep['checks_passed']}/{rep['checks_total']} checks passed across "
+                   f"{rep['n_examples']} examples in {rep['n_flows']} flows  ·  saved to outputs/metrics/e2e_flows_metrics.json")
+        st.dataframe(pd.DataFrame(rep["summary"]).fillna("").astype(str))
+    if fid:
+        if fid not in st.session_state["flow_results"] or rerun_flow:
+            with st.spinner(f"Running {pick}..."):
+                res = api("POST", f"/api/v1/flows/{fid}/run", json={}, timeout=300)
+            if res:
+                st.session_state["flow_results"][fid] = res
+        res = st.session_state["flow_results"].get(fid)
+        if res:
+            st.markdown(f"**{res['title']}** — {res['description']}")
+            for ex in res["examples"]:
+                st.markdown("---")
+                render_example(ex, fid)
+            st.markdown("---")
+            st.markdown("**Example comparison (overall metrics)**")
+            st.dataframe(pd.DataFrame([{"example": e["name"], **{k: v for k, v in e["overall"].items() if k != "rationale"}}
+                                       for e in res["examples"]]).astype(str))

@@ -154,3 +154,48 @@ def test_swagger_and_request_logging(client):
     client.get("/health")
     lines = open(settings.F_API_LOG, encoding="utf-8").read().strip().splitlines()
     assert len(lines) == n0 + 1 and '"path": "/health"' in lines[-1] and "latency_ms" in lines[-1]
+
+
+# ------------------------------------------------------------------ end-to-end flows
+FLOW_IDS = {"onboarding", "feed_known", "feed_anonymous", "bandit_graduation", "guardrails_diversity", "vlm_rationale"}
+
+
+def test_flows_catalog_has_six_flows_with_two_examples(client):
+    cat = client.get("/api/v1/flows").get_json()
+    assert {f["id"] for f in cat} == FLOW_IDS
+    assert all(len(f["examples"]) >= 2 for f in cat)
+
+
+def test_flow_onboarding_is_dry_run_and_reports_every_stage(client):
+    before = client.get("/health").get_json()["indices"]["cold_start"]
+    r = client.post("/api/v1/flows/onboarding/run", json={})
+    assert r.status_code == 200
+    j = r.get_json()
+    assert len(j["examples"]) == 2
+    for e in j["examples"]:
+        names = [s["name"] for s in e["stages"]]
+        assert names == ["VLM enrichment", "GPU encoding", "Item Tower", "Cold index insert", "Target-user discovery"]
+        assert e["stages"][3]["metrics"]["size_after"] == e["stages"][3]["metrics"]["size_before"] + 1
+        assert e["overall"]["target_style_precision_at_10"] >= 0.6
+    assert client.get("/health").get_json()["indices"]["cold_start"] == before, "flows must not touch the live index"
+
+
+def test_flow_unknown_returns_400(client):
+    assert client.post("/api/v1/flows/nope/run", json={}).status_code == 400
+
+
+def test_flows_run_all_stage_overall_metrics_and_saved_scorecard(client):
+    rep = client.post("/api/v1/flows/run-all").get_json()
+    assert rep["n_flows"] == 6 and rep["n_examples"] == 12
+    for f in rep["flows"]:
+        assert len(f["examples"]) >= 2
+        for e in f["examples"]:
+            assert len(e["stages"]) >= 4, (f["flow"], e["name"])
+            assert all(s["metrics"] for s in e["stages"])
+            assert e["overall"] and e["checks"] and e["n_checks"] == len(e["checks"])
+    assert rep["checks_passed"] / rep["checks_total"] >= 0.9
+    assert (settings.METRICS_DIR / "e2e_flows_metrics.json").exists()
+    feeds = [e for f in rep["flows"] if f["flow"] in ("feed_known", "feed_anonymous") for e in f["examples"]]
+    assert all(e["overall"]["purchase_lift_vs_popularity"] > 1 for e in feeds)
+    guards = [e for f in rep["flows"] if f["flow"] == "guardrails_diversity" for e in f["examples"]]
+    assert all(e["overall"]["stock_violations"] == 0 and e["overall"]["margin_violations"] == 0 for e in guards)

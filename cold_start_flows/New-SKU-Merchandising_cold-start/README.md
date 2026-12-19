@@ -7,7 +7,7 @@ it through dual exact-search indices, an MMoE ranker and a UCB bandit re-ranker.
 
 ## Quick start
 ```bash
-bash run_e2e.sh                       # install -> pipeline -> pytest -> live API+UI -> verify -> manifest
+bash run_e2e.sh                       # install -> pipeline -> pytest (33) -> live API+UI -> verify (30 checks) -> manifest
 SKIP_INSTALL=1 SKIP_PIPELINE=1 bash run_e2e.sh   # reuse existing outputs/ (PowerShell: ./run_e2e.ps1)
 python scripts/run_pipeline.py [--skip-train] [--force-data]
 python src/api/app.py                 # Flask :5000, Swagger at /apidocs/
@@ -58,6 +58,35 @@ Serving (from `outputs/metrics/latency_benchmarks.json`): `/recommend` p50 15 ms
 hot ingestion embed->index p50 27 ms, p95 29 ms (VLM enrichment adds ~1.3 s and is reported separately).
 The first ingest after server start can exceed 100 ms (CUDA warm-up; 115 ms observed once).
 
+## End-to-end flows (Streamlit tab 6 · `GET /api/v1/flows`, `POST /api/v1/flows/{id}/run`, `POST /api/v1/flows/run-all`)
+Six flows x two examples, each reported as ordered **stages** (metrics + latency), **overall metrics** and pass/fail **checks**.
+Outcome metrics use the hidden latent affinity the models never saw. Onboarding runs as a dry run (live index untouched).
+`run-all` writes `outputs/metrics/e2e_flows_metrics.json` (this run: **57 / 58 checks**).
+
+| Flow | Stages measured | Example | Overall result |
+|---|---|---|---|
+| 1 Zero-click onboarding | VLM enrichment -> GPU encoding -> Item Tower -> cold index insert -> target users | Techwear jacket | embed->index 30.7 ms, target-style precision@10 1.00 (4.9x random) |
+| | | Athleisure runners | embed->index 27.2 ms, precision@10 1.00 (4.7x random) |
+| 2 Personalised feed | User Tower -> retrieval -> MMoE -> UCB re-rank -> expected outcome | Streetwear shopper | 7.8 ms, purchase lift vs popularity 1.02x, 9/10 cold, candidate recall@100 0.80 |
+| | | Classic Formal shopper | 10.9 ms, lift 3.85x, candidate recall@100 0.50 |
+| 3 Anonymous shopper | session vector -> retrieval -> MMoE -> re-rank -> expected outcome | Style hint: Athleisure | 7.0 ms, lift 4.00x |
+| | | Session: 3 techwear SKUs | 7.2 ms, lift 2.98x |
+| 4 Explore-exploit (7 days) | exposure -> first clicks -> first sales -> graduation -> business impact | Balanced UCB (alpha 0.05, 3 slots) | discovery 86.7%, graduation 45.7%, revenue -0.9% vs no exploration |
+| | | Aggressive UCB (alpha 0.30, 6 slots) | discovery 87.0%, graduation 85.7%, revenue **-6.6%** (fails the <5% budget check, by design) |
+| 5 Guardrails & diversity | pool -> guardrails -> cold quota -> MMR -> relevance cost | Stock>=60, margin>=0.50 | 0 violations, slate filled, relevance retained 137% |
+| | | MMR lambda 0.4 vs 1.0 | 0 violations, diversity +0.064, relevance retained 95% |
+| 6 VLM rationale | feed placement -> VLM generation -> quality -> fallback | Streetwear shopper | 0.51 s, source `vlm`, 29 words, 2 grounded terms |
+| | | Classic Formal shopper | 0.59 s, source `vlm`, 35 words, 5 grounded terms |
+
+Feed-flow numbers depend on live impression counters (UCB), which the simulator and earlier calls advance, so they vary
+between runs (e.g. the Streetwear lift was 1.5x in an earlier run). Checks, not single values, are the stable signal.
+
+## Screenshots (`outputs/screenshots/`)
+Live Playwright captures of every Streamlit tab and Swagger: `tab1_live_feed`, `tab2_onboarding_studio`, `tab3_discovery_simulator`,
+`tab4_visualizations_metrics`, `tab5_architecture_logs_api`, `swagger_apidocs`, and for tab 6 one per flow
+(`tab6_flow_onboarding`, `tab6_flow_feed_known`, `tab6_flow_feed_anonymous`, `tab6_flow_bandit_graduation`,
+`tab6_flow_guardrails_diversity`, `tab6_flow_vlm_rationale`) plus `tab6_flows_scorecard`.
+
 ## Caveats (read before trusting the numbers)
 - **Synthetic data.** Affinity is generated from a latent style model, so absolute recall is not a prediction for real catalogs; the comparisons (lift over baselines, ablations, bandit policies) are the meaningful part.
 - User profile features include style-affinity values directly, which makes the user side easy; the item side must still infer style from content.
@@ -70,5 +99,5 @@ The first ingest after server start can exceed 100 ms (CUDA warm-up; 115 ms obse
 ## Layout
 `config/settings.py` paths & constants · `src/data` synthetic catalog + studio images · `src/features` VLM client, encoders ·
 `src/models` Two-Tower, MMoE + UCB, trainer, metrics · `src/retrieval` dual index, re-ranker, simulator ·
-`src/api` Flask app + service · `src/ui` Streamlit · `scripts` pipeline & verification · `tests` (29 tests).
+`src/api` Flask app, service, end-to-end flows · `src/ui` Streamlit · `scripts` pipeline & verification · `tests` (33 tests).
 Everything generated lands in `outputs/{data,models,indices,plots,feature_visualizations,metrics,screenshots,logs}`.

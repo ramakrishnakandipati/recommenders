@@ -171,8 +171,24 @@ class MerchandisingService:
         self.assets: SimAssets = build_sim_assets(self.ctx, self.tower, self.ranker, self._sim_index)
         self.sims: Dict[str, BanditSimulator] = {}
         self._load_ingested()
+        self._warmup()
         log.info("MerchandisingService ready in %.1fs (device %s, index %s, %d SKUs)", time.time() - t0, d,
                  self.index.backend, self.n_total)
+
+    @torch.no_grad()
+    def _warmup(self) -> None:
+        """Pay CUDA kernel / cuDNN start-up costs once, so the first real request is not an outlier."""
+        try:
+            if self.encoder is not None:
+                img = Image.new("RGB", (256, 256), (200, 200, 200))
+                row = {"title": "warmup", "brand": "x", "category": "Tops", "description": "", "price": 50.0,
+                       "margin_pct": 0.4, "inventory": 10, "publish_month": 1}
+                f = self.encoder.encode_single(img, row, ["warmup"])
+                with torch.autocast("cuda", dtype=torch.bfloat16, enabled=self.dev == "cuda"):
+                    self.tower.encode_items(*(f[k].to(self.dev) for k in ("visual", "text", "tabular")))
+            self.recommend(RecommendRequest(user_id=0, k=5))
+        except Exception as e:  # warm-up is best effort
+            log.warning("warm-up skipped: %s", e)
 
     @property
     def n_total(self) -> int:
@@ -305,7 +321,8 @@ class MerchandisingService:
 
     # ---- hot ingestion ----
     @torch.no_grad()
-    def ingest(self, req: IngestRequest, image: Image.Image) -> Dict[str, Any]:
+    def ingest(self, req: IngestRequest, image: Image.Image, dry_run: bool = False) -> Dict[str, Any]:
+        """dry_run=True runs every stage (incl. a timed insert into a scratch clone) but leaves the live index untouched."""
         if self.encoder is None:
             raise RuntimeError("encoder not loaded")
         if req.category not in settings.CATEGORIES:
@@ -333,18 +350,26 @@ class MerchandisingService:
                 torch.cuda.synchronize()
             embed_ms = (time.perf_counter() - t) * 1000
 
+            size_before = self.index.sizes()["cold_start"]
+            target = self.index
+            if dry_run:
+                target = DualFaissIndex(device=self.dev, indices_dir=settings.INDICES_DIR)
+                target.build(self.index.warm.vectors(), self.index.warm.ids, self.index.cold.vectors(), self.index.cold.ids)
             t = time.perf_counter()
-            self.index.hot_ingest(vec[0], sku_id, persist=self.persist)
+            target.hot_ingest(vec[0], sku_id, persist=self.persist and not dry_run)
             index_ms = (time.perf_counter() - t) * 1000
+            size_after = target.sizes()["cold_start"]
 
             img_rel = f"images/sku_{sku_id}.png"
-            image.resize((256, 256)).save(settings.DATA_DIR / img_rel)
+            if not dry_run:
+                image.resize((256, 256)).save(settings.DATA_DIR / img_rel)
             meta = {**{k: row[k] for k in ("title", "brand", "category", "price", "margin_pct", "description")},
                     "inventory": req.inventory, "image_path": img_rel, "is_cold_start": True,
                     "style_tags": en["style_tags"], "occasion": en.get("occasion", ""),
                     "enrichment_source": en["source"]}
-            self._append_item(sku_id, vec[0], dev_feats["visual"][0], dev_feats["tabular"][0], meta)
-            if self.persist:
+            if not dry_run:
+                self._append_item(sku_id, vec[0], dev_feats["visual"][0], dev_feats["tabular"][0], meta)
+            if self.persist and not dry_run:
                 self._persist_ingested({"sku_id": sku_id, "embedding": vec[0].cpu().tolist(),
                                         "visual": feats["visual"][0].tolist(), "tabular": feats["tabular"][0].tolist(),
                                         "meta": meta})
@@ -362,7 +387,9 @@ class MerchandisingService:
                 "latency_ms": {"vlm_enrichment": round(vlm_ms, 2), "embed_gpu": round(embed_ms, 2),
                                "index_insert": round(index_ms, 2),
                                "embed_to_index": round(embed_ms + index_ms, 2), "total": round(total, 2)},
-                "cold_index_size": self.index.sizes()["cold_start"], "persisted": self.persist,
+                "cold_index_size": size_after, "cold_index_size_before": size_before,
+                "persisted": self.persist and not dry_run, "dry_run": dry_run,
+                "embedding_norm": float(vec[0].norm()), "_vector": vec[0].detach(),
                 "image_path": img_rel, "target_users": users, "nearest_warm_skus": neighbors}
 
     # ---- bandit traffic ----

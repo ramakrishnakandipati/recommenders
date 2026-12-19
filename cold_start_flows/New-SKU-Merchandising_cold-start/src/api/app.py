@@ -25,7 +25,7 @@ log = get_logger("api")
 SWAGGER_TEMPLATE = {
     "info": {"title": "New SKU Merchandising & Cold-Start API", "version": "1.0.0",
              "description": "Two-Tower + MMoE + UCB bandit serving with hot SKU ingestion and Qwen3-VL enrichment."},
-    "tags": [{"name": "system"}, {"name": "merchandising"}, {"name": "artifacts"}],
+    "tags": [{"name": "system"}, {"name": "merchandising"}, {"name": "artifacts"}, {"name": "flows"}],
 }
 
 
@@ -217,7 +217,9 @@ def create_app(service: Optional[Any] = None, persist: bool = True, load_encoder
                 img = decode_image(req.image_base64)
             except Exception:
                 return _err("image_base64 is not a valid image", 400)
-        return jsonify(svc().ingest(req, img))
+        out = svc().ingest(req, img)
+        out.pop("_vector", None)
+        return jsonify(out)
 
     @app.post("/api/v1/simulate-traffic")
     def simulate_traffic():
@@ -241,6 +243,55 @@ def create_app(service: Optional[Any] = None, persist: bool = True, load_encoder
         """
         from src.api.service import SimulateRequest
         return jsonify(svc().simulate(body(SimulateRequest)))
+
+    def flows_runner():
+        if "flows" not in holder:
+            from src.api.flows import FlowRunner
+            holder["flows"] = FlowRunner(svc())
+        return holder["flows"]
+
+    @app.get("/api/v1/flows")
+    def flows_list():
+        """List the end-to-end flows (6 flows x 2 examples).
+        ---
+        tags: [flows]
+        responses:
+          200: {description: Flow catalog}
+        """
+        return jsonify(flows_runner().catalog())
+
+    @app.post("/api/v1/flows/<flow_id>/run")
+    def flows_run(flow_id: str):
+        """Run one flow (all examples, or a subset) with per-stage and overall metrics.
+        ---
+        tags: [flows]
+        parameters:
+          - {in: path, name: flow_id, type: string, required: true,
+             enum: [onboarding, feed_known, feed_anonymous, bandit_graduation, guardrails_diversity, vlm_rationale]}
+          - in: body
+            name: body
+            schema:
+              type: object
+              properties:
+                example_ids: {type: array, items: {type: string}}
+        responses:
+          200: {description: Stages, overall metrics and checks per example}
+          400: {description: Unknown flow}
+        """
+        data = request.get_json(force=True, silent=True) or {}
+        with svc().lock:
+            return jsonify(flows_runner().run(flow_id, data.get("example_ids")))
+
+    @app.post("/api/v1/flows/run-all")
+    def flows_run_all():
+        """Run every flow and save outputs/metrics/e2e_flows_metrics.json.
+        ---
+        tags: [flows]
+        responses:
+          200: {description: Summary table, per-flow results and check totals}
+        """
+        with svc().lock:
+            return jsonify(flows_runner().run_all(save=True))
 
     @app.get("/api/v1/sku/<int:sku_id>")
     def sku(sku_id: int):
