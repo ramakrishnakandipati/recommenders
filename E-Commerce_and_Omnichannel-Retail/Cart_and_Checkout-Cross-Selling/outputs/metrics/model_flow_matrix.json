@@ -1,0 +1,342 @@
+{
+  "n_test_carts": 3750,
+  "candidate_recall@150": 0.8168,
+  "models": {
+    "Popularity": {
+      "HitRate@5": 0.032,
+      "HitRate@10": 0.0608,
+      "NDCG@10": 0.02923468966716924,
+      "CategoryHitRate@10": 0.18933333333333333,
+      "Complementarity_Score": 0.2046222222222222,
+      "Simulated_AOV_Lift_%": 1.4710522558511503
+    },
+    "PMI/Swing": {
+      "HitRate@5": 0.14826666666666666,
+      "HitRate@10": 0.22,
+      "NDCG@10": 0.12190882390432546,
+      "CategoryHitRate@10": 0.7218666666666667,
+      "Complementarity_Score": 0.7136,
+      "Simulated_AOV_Lift_%": 3.8809449541579273
+    },
+    "SASRec": {
+      "HitRate@5": 0.2576,
+      "HitRate@10": 0.37306666666666666,
+      "NDCG@10": 0.2022396907364778,
+      "CategoryHitRate@10": 0.776,
+      "Complementarity_Score": 0.8297777777777778,
+      "Simulated_AOV_Lift_%": 6.663575802104595
+    },
+    "VisualCompat": {
+      "HitRate@5": 0.03573333333333333,
+      "HitRate@10": 0.08746666666666666,
+      "NDCG@10": 0.037370305284192454,
+      "CategoryHitRate@10": 0.5650666666666667,
+      "Complementarity_Score": 0.8277333333333333,
+      "Simulated_AOV_Lift_%": 1.213569727251561
+    },
+    "Hybrid (RRF)": {
+      "HitRate@5": 0.21093333333333333,
+      "HitRate@10": 0.3138666666666667,
+      "NDCG@10": 0.17267205443136238,
+      "CategoryHitRate@10": 0.7749333333333334,
+      "Complementarity_Score": 0.8739555555555555,
+      "Simulated_AOV_Lift_%": 5.4291563697898
+    },
+    "Hybrid + Ranker (P only)": {
+      "HitRate@5": 0.26453333333333334,
+      "HitRate@10": 0.39013333333333333,
+      "NDCG@10": 0.21438868442921333,
+      "CategoryHitRate@10": 0.7933333333333333,
+      "Complementarity_Score": 0.8886666666666667,
+      "Simulated_AOV_Lift_%": 7.115574125159316
+    },
+    "Full Hybrid + Multi-Objective Ranker": {
+      "HitRate@5": 0.26106666666666667,
+      "HitRate@10": 0.3821333333333333,
+      "NDCG@10": 0.2087799209978452,
+      "CategoryHitRate@10": 0.7842666666666667,
+      "Complementarity_Score": 0.8967111111111111,
+      "Simulated_AOV_Lift_%": 7.636579283004925
+    },
+    "Full + Guardrails (ship-to-home)": {
+      "HitRate@5": 0.148,
+      "HitRate@10": 0.15386666666666668,
+      "NDCG@10": 0.11528303315936657,
+      "CategoryHitRate@10": 0.6848,
+      "Complementarity_Score": 0.9221466666666667,
+      "Simulated_AOV_Lift_%": 3.5419057730692716
+    }
+  },
+  "by_segment": {
+    "All test carts": {
+      "n_carts": 3750,
+      "models": {
+        "Popularity": {
+          "HitRate@10": 0.0608,
+          "NDCG@10": 0.02923468966716924,
+          "Simulated_AOV_Lift_%": 1.4710522558511503
+        },
+        "PMI/Swing": {
+          "HitRate@10": 0.22,
+          "NDCG@10": 0.12190882390432546,
+          "Simulated_AOV_Lift_%": 3.8809449541579273
+        },
+        "SASRec": {
+          "HitRate@10": 0.37306666666666666,
+          "NDCG@10": 0.2022396907364778,
+          "Simulated_AOV_Lift_%": 6.663575802104595
+        },
+        "VisualCompat": {
+          "HitRate@10": 0.08746666666666666,
+          "NDCG@10": 0.037370305284192454,
+          "Simulated_AOV_Lift_%": 1.213569727251561
+        },
+        "Hybrid (RRF)": {
+          "HitRate@10": 0.3138666666666667,
+          "NDCG@10": 0.17267205443136238,
+          "Simulated_AOV_Lift_%": 5.4291563697898
+        },
+        "Hybrid + Ranker (P only)": {
+          "HitRate@10": 0.39013333333333333,
+          "NDCG@10": 0.21438868442921333,
+          "Simulated_AOV_Lift_%": 7.115574125159316
+        },
+        "Full Hybrid + Multi-Objective Ranker": {
+          "HitRate@10": 0.3821333333333333,
+          "NDCG@10": 0.2087799209978452,
+          "Simulated_AOV_Lift_%": 7.636579283004925
+        },
+        "Full + Guardrails (ship-to-home)": {
+          "HitRate@10": 0.15386666666666668,
+          "NDCG@10": 0.11528303315936657,
+          "Simulated_AOV_Lift_%": 3.5419057730692716
+        }
+      }
+    },
+    "Free-shipping gap (ship, cart below threshold)": {
+      "n_carts": 616,
+      "models": {
+        "Popularity": {
+          "HitRate@10": 0.048701298701298704,
+          "NDCG@10": 0.024455944182797906,
+          "Simulated_AOV_Lift_%": 4.45102537400885
+        },
+        "PMI/Swing": {
+          "HitRate@10": 0.23863636363636365,
+          "NDCG@10": 0.14326734321806137,
+          "Simulated_AOV_Lift_%": 16.403680537796703
+        },
+        "SASRec": {
+          "HitRate@10": 0.43344155844155846,
+          "NDCG@10": 0.2509141871927575,
+          "Simulated_AOV_Lift_%": 29.092541706227404
+        },
+        "VisualCompat": {
+          "HitRate@10": 0.07954545454545454,
+          "NDCG@10": 0.029543940596488936,
+          "Simulated_AOV_Lift_%": 5.213864750955523
+        },
+        "Hybrid (RRF)": {
+          "HitRate@10": 0.32305194805194803,
+          "NDCG@10": 0.17283045526816337,
+          "Simulated_AOV_Lift_%": 18.147626125660512
+        },
+        "Hybrid + Ranker (P only)": {
+          "HitRate@10": 0.45454545454545453,
+          "NDCG@10": 0.2578163782407359,
+          "Simulated_AOV_Lift_%": 28.69783985799118
+        },
+        "Full Hybrid + Multi-Objective Ranker": {
+          "HitRate@10": 0.44642857142857145,
+          "NDCG@10": 0.2505407380992897,
+          "Simulated_AOV_Lift_%": 30.487314823662334
+        },
+        "Full + Guardrails (ship-to-home)": {
+          "HitRate@10": 0.16396103896103897,
+          "NDCG@10": 0.1295820693426158,
+          "Simulated_AOV_Lift_%": 16.33028575475459
+        }
+      }
+    },
+    "BOPIS sessions": {
+      "n_carts": 1133,
+      "models": {
+        "Popularity": {
+          "HitRate@10": 0.06001765225066196,
+          "NDCG@10": 0.029467670297503728,
+          "Simulated_AOV_Lift_%": 1.2085882745487937
+        },
+        "PMI/Swing": {
+          "HitRate@10": 0.21535745807590467,
+          "NDCG@10": 0.1200436583465253,
+          "Simulated_AOV_Lift_%": 3.6565257811479905
+        },
+        "SASRec": {
+          "HitRate@10": 0.35481023830538394,
+          "NDCG@10": 0.19464139872903374,
+          "Simulated_AOV_Lift_%": 6.065732035046712
+        },
+        "VisualCompat": {
+          "HitRate@10": 0.0820829655781112,
+          "NDCG@10": 0.03820358462673932,
+          "Simulated_AOV_Lift_%": 1.1583706945160561
+        },
+        "Hybrid (RRF)": {
+          "HitRate@10": 0.3115622241835834,
+          "NDCG@10": 0.16701091541041654,
+          "Simulated_AOV_Lift_%": 5.124586890130312
+        },
+        "Hybrid + Ranker (P only)": {
+          "HitRate@10": 0.38393645189761694,
+          "NDCG@10": 0.2067466345310628,
+          "Simulated_AOV_Lift_%": 6.694704585634025
+        },
+        "Full Hybrid + Multi-Objective Ranker": {
+          "HitRate@10": 0.38128861429832306,
+          "NDCG@10": 0.20575770505630248,
+          "Simulated_AOV_Lift_%": 7.424854724753682
+        },
+        "Full + Guardrails (ship-to-home)": {
+          "HitRate@10": 0.14651368049426303,
+          "NDCG@10": 0.10928286900506082,
+          "Simulated_AOV_Lift_%": 3.294622893212306
+        }
+      }
+    },
+    "Apparel / footwear / accessories": {
+      "n_carts": 1636,
+      "models": {
+        "Popularity": {
+          "HitRate@10": 0.07579462102689487,
+          "NDCG@10": 0.029053265997070324,
+          "Simulated_AOV_Lift_%": 2.27007145252901
+        },
+        "PMI/Swing": {
+          "HitRate@10": 0.18643031784841077,
+          "NDCG@10": 0.10025428328275691,
+          "Simulated_AOV_Lift_%": 4.656306158291762
+        },
+        "SASRec": {
+          "HitRate@10": 0.3746943765281174,
+          "NDCG@10": 0.2016250834143805,
+          "Simulated_AOV_Lift_%": 8.848102236379754
+        },
+        "VisualCompat": {
+          "HitRate@10": 0.0843520782396088,
+          "NDCG@10": 0.0363283900229675,
+          "Simulated_AOV_Lift_%": 1.32137401043533
+        },
+        "Hybrid (RRF)": {
+          "HitRate@10": 0.3092909535452323,
+          "NDCG@10": 0.16410538500824937,
+          "Simulated_AOV_Lift_%": 7.142618011893215
+        },
+        "Hybrid + Ranker (P only)": {
+          "HitRate@10": 0.38753056234718825,
+          "NDCG@10": 0.2105269902378915,
+          "Simulated_AOV_Lift_%": 9.056012787798457
+        },
+        "Full Hybrid + Multi-Objective Ranker": {
+          "HitRate@10": 0.38325183374083127,
+          "NDCG@10": 0.20693687135044198,
+          "Simulated_AOV_Lift_%": 9.680569143535472
+        },
+        "Full + Guardrails (ship-to-home)": {
+          "HitRate@10": 0.1815403422982885,
+          "NDCG@10": 0.1271218863816986,
+          "Simulated_AOV_Lift_%": 5.546028023202699
+        }
+      }
+    },
+    "Home decor": {
+      "n_carts": 973,
+      "models": {
+        "Popularity": {
+          "HitRate@10": 0.0010277492291880781,
+          "NDCG@10": 0.0010277492291880781,
+          "Simulated_AOV_Lift_%": 0.05468790998318395
+        },
+        "PMI/Swing": {
+          "HitRate@10": 0.2446043165467626,
+          "NDCG@10": 0.13333852785083536,
+          "Simulated_AOV_Lift_%": 3.895123558968363
+        },
+        "SASRec": {
+          "HitRate@10": 0.3484069886947585,
+          "NDCG@10": 0.1901450068426518,
+          "Simulated_AOV_Lift_%": 4.742605409026712
+        },
+        "VisualCompat": {
+          "HitRate@10": 0.09558067831449127,
+          "NDCG@10": 0.04124875751401098,
+          "Simulated_AOV_Lift_%": 1.0429848199868754
+        },
+        "Hybrid (RRF)": {
+          "HitRate@10": 0.32065775950668035,
+          "NDCG@10": 0.1774922541309355,
+          "Simulated_AOV_Lift_%": 4.159918836959151
+        },
+        "Hybrid + Ranker (P only)": {
+          "HitRate@10": 0.36382322713257964,
+          "NDCG@10": 0.20352609869600025,
+          "Simulated_AOV_Lift_%": 5.116453527082839
+        },
+        "Full Hybrid + Multi-Objective Ranker": {
+          "HitRate@10": 0.35046248715313466,
+          "NDCG@10": 0.19299801330863744,
+          "Simulated_AOV_Lift_%": 5.586195831199849
+        },
+        "Full + Guardrails (ship-to-home)": {
+          "HitRate@10": 0.12744090441932168,
+          "NDCG@10": 0.09924865438372908,
+          "Simulated_AOV_Lift_%": 2.1486019217147625
+        }
+      }
+    },
+    "Tech gadgets": {
+      "n_carts": 1141,
+      "models": {
+        "Popularity": {
+          "HitRate@10": 0.09027169149868536,
+          "NDCG@10": 0.05354859165703559,
+          "Simulated_AOV_Lift_%": 1.3788694452458086
+        },
+        "PMI/Swing": {
+          "HitRate@10": 0.24715162138475022,
+          "NDCG@10": 0.14321095056246044,
+          "Simulated_AOV_Lift_%": 3.217023751367923
+        },
+        "SASRec": {
+          "HitRate@10": 0.39176161262050835,
+          "NDCG@10": 0.2134348046783217,
+          "Simulated_AOV_Lift_%": 5.604257535921215
+        },
+        "VisualCompat": {
+          "HitRate@10": 0.08501314636283962,
+          "NDCG@10": 0.03555684283699753,
+          "Simulated_AOV_Lift_%": 1.1926464920116657
+        },
+        "Hybrid (RRF)": {
+          "HitRate@10": 0.31463628396143734,
+          "NDCG@10": 0.18084472478064215,
+          "Simulated_AOV_Lift_%": 4.500012136888151
+        },
+        "Hybrid + Ranker (P only)": {
+          "HitRate@10": 0.4163014899211218,
+          "NDCG@10": 0.22918888391687234,
+          "Simulated_AOV_Lift_%": 6.295746001920997
+        },
+        "Full Hybrid + Multi-Objective Ranker": {
+          "HitRate@10": 0.4075372480280456,
+          "NDCG@10": 0.22488073204495385,
+          "Simulated_AOV_Lift_%": 6.750073894002256
+        },
+        "Full + Guardrails (ship-to-home)": {
+          "HitRate@10": 0.13672217353198948,
+          "NDCG@10": 0.11198161920402921,
+          "Simulated_AOV_Lift_%": 2.417401832850283
+        }
+      }
+    }
+  }
+}

@@ -40,12 +40,15 @@ def evaluate(corpus: Corpus, retriever: HybridRetriever, ranker: AttachRanker, p
             pop[it] += 1
     acc = {m: {"h5": [], "h10": [], "n10": [], "comp": [], "rev": [], "c10": []} for m in MODELS}
     cart_totals, cand_recall, ranker_pos = [], [], []
+    seg_mode, seg_gap, seg_l1 = [], [], []
     p = RuleParams(cfg["rules"]["max_price_ratio"], cfg["rules"]["max_per_l2"])
     for bi, cart, u in zip(idx, carts, uvecs):
         target = corpus.baskets[bi][-1]
         thr = float(corpus.thresholds[bi])
         total = float(cat.price[cart].sum())
         cart_totals.append(total)
+        seg_mode.append(corpus.sessions.at[bi, "fulfillment_mode"]); seg_gap.append(thr - total)
+        seg_l1.append(cat.df.at[cart[0], "category_l1"])
         cand = retriever.retrieve(cart, u)
         d = cand.dense
         X = build_features(cat, cart, cand, thr, prior)
@@ -78,4 +81,24 @@ def evaluate(corpus: Corpus, retriever: HybridRetriever, ranker: AttachRanker, p
         out["models"][m] = {"HitRate@5": float(np.mean(a["h5"])), "HitRate@10": float(np.mean(a["h10"])),
                             "NDCG@10": float(np.mean(a["n10"])), "CategoryHitRate@10": float(np.mean(a["c10"])), "Complementarity_Score": float(np.mean(a["comp"])),
                             "Simulated_AOV_Lift_%": simulated_aov_lift_pct(a["rev"], cart_totals)}
+    mode, gap, l1 = np.array(seg_mode), np.array(seg_gap), np.array(seg_l1)
+    segs = {"All test carts": np.ones(len(idx), bool), "Free-shipping gap (ship, cart below threshold)": (mode == "SHIP_TO_HOME") & (gap > 0),
+            "BOPIS sessions": mode == "BOPIS", "Apparel / footwear / accessories": np.isin(l1, ["Apparel", "Footwear", "Accessories"]),
+            "Home decor": l1 == "Home Decor", "Tech gadgets": l1 == "Tech Gadgets"}
+    ct = np.array(cart_totals)
+    out["by_segment"] = {}
+    for sname, mask in segs.items():
+        out["by_segment"][sname] = {"n_carts": int(mask.sum()), "models": {
+            m: {"HitRate@10": float(np.mean(np.array(a["h10"])[mask])), "NDCG@10": float(np.mean(np.array(a["n10"])[mask])),
+                "Simulated_AOV_Lift_%": simulated_aov_lift_pct(np.array(a["rev"])[mask], ct[mask])} for m, a in acc.items()}}
     return out
+
+
+if __name__ == "__main__":  # python -m src.engine.evaluation -> outputs/metrics/model_flow_matrix.json (artifacts untouched)
+    import json
+    from src.engine.pipeline import CartCrossSellPipeline
+    from src.utils.paths import METRIC_DIR, load_config
+    pp = CartCrossSellPipeline(load_config())
+    res = evaluate(pp.corpus, pp.retriever, pp.ranker, pp.prior, pp.lift, pp.rules, pp.cfg)
+    (METRIC_DIR / "model_flow_matrix.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+    print("saved model_flow_matrix.json")
