@@ -21,6 +21,7 @@ from src.models.candidate_gen import CandidateGenerator
 from src.models.contextual_bandit import NBABandit
 from src.models.synergy_dcn import SynergyScorer, bundle_features, dynamic_discount, opaque_pricing
 from src.models.uplift_cate import UpliftModel
+from src.services.flows import FlowRunner
 from src.services.qwen_client import QwenClient
 
 BRANDS = ["Meridian", "Atlas", "Harbor", "Summit", "Crescent", "Northgate", "Vista", "Pioneer", "Aurora", "Sterling"]
@@ -60,6 +61,7 @@ class BundlingEngine:
         self.latencies: deque = deque(maxlen=500)
         self.margin_audit: deque = deque(maxlen=300)
         self._chart_cache: Dict[tuple, dict] = {}
+        self.flows = FlowRunner(self)
         (s.out_dir / "logs").mkdir(exist_ok=True)
 
     # ------------------------------------------------------------------ helpers
@@ -210,6 +212,11 @@ class BundlingEngine:
                        "note": "Sure Thing: discount suppressed (tau <= 0)" if suppress else "Discount permitted"},
             "bundles": bundles, "pitch": pitch,
             "candidate_stats": {k: v for k, v in cands.stats.items()} | {"n_scored": int(N)},
+            "stage_stats": {"p_book_retail_mean": float(pc0.mean()), "p_book_retail_max": float(pc0.max()),
+                            "p_book_final_mean": float(pc1.mean()), "p_book_final_max": float(pc1.max()),
+                            "discount_mean_pct": float(P["discount"].mean() * 100), "n_discounted": int(P["applied"].sum()),
+                            "exp_value_best": float(ev.max()), "exp_value_median": float(np.median(ev)),
+                            "affinity_top3_mean": float(np.mean([aff[i].mean() for i in picks[:3]]))},
             "latency_ms": lat, "device": self.device,
         }
         if record:

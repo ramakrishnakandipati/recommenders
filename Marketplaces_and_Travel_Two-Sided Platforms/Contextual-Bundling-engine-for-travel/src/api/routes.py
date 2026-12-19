@@ -163,6 +163,21 @@ def analytics():
                     "stage2": m.get("stage2_dcn"), "data": m.get("data")})
 
 
+@bp.route("/api/v1/flows", methods=["GET"])
+def flows():
+    """End-to-end flows: five scenarios x two real-account examples with per-stage and overall metrics.
+    ---
+    tags: [analytics]
+    parameters:
+      - {name: refresh, in: query, type: boolean, default: false, description: "Recompute instead of serving the cache"}
+    responses:
+      200:
+        description: Flows, per-example stage metrics, checks and system-level scorecard
+    """
+    refresh = request.args.get("refresh", "").lower() in ("1", "true", "yes")
+    return jsonify(eng().flows.run(refresh))
+
+
 @bp.route("/api/v1/telemetry", methods=["GET"])
 def telemetry():
     """GPU hardware metrics and API latency benchmarks.

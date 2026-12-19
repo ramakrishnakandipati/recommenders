@@ -88,7 +88,7 @@ PIDS+=("$!")
 wait_http "http://localhost:${STREAMLIT_PORT}/healthz" "Streamlit UI" 120
 curl -s -o /dev/null -w "Swagger UI /apidocs/ -> HTTP %{http_code}\n" "http://localhost:${FLASK_PORT}/apidocs/" || true
 
-banner "6/6 Playwright E2E: click through all 5 tabs, live recommendation + feedback loop, screenshots"
+banner "6/6 Playwright E2E: click through all 6 tabs and 5 flows, live recommendation + feedback loop, screenshots"
 "$PY" -m pytest tests/test_e2e_playwright.py -q -p no:cacheprovider
 echo "Screenshots:"; ls outputs/screenshots
 

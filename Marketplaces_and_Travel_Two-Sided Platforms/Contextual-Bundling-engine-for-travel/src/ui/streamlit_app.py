@@ -86,7 +86,7 @@ with st.sidebar:
         st.success("Bandit reset")
 
 tabs = st.tabs(["1 · Live Bundle Concierge", "2 · Causal Uplift & NDR", "3 · Bandit & Sparse Telemetry Lab",
-                "4 · OPE & Margin Guardrails", "5 · VLM Diagnostics & Telemetry"])
+                "4 · OPE & Margin Guardrails", "5 · VLM Diagnostics & Telemetry", "6 · End-to-End Flows"])
 
 # ================================================================== TAB 1
 with tabs[0]:
@@ -431,3 +431,112 @@ with tabs[4]:
             st.image(img, use_column_width=True)
         if pick in notes:
             st.write(f"**Audit ({notes[pick]['source']}):** {notes[pick]['summary']}")
+
+
+# ================================================================== TAB 6
+with tabs[5]:
+    st.subheader("End-to-End Flows: scenarios, stage metrics and overall scorecard")
+    st.caption("Five flows x two real accounts each, run live through every stage (candidate generation → DCNv2 → causal uplift → bandit → "
+               "opaque pricing → pitch). Each stage shows what that account saw next to the offline quality of the model behind it.")
+    if st.button("Recompute flows", key="flows_refresh") or "flows" not in st.session_state:
+        with st.spinner("Running 10 accounts through the full pipeline..."):
+            fl_, fe_ = call("GET", "/api/v1/flows" + ("?refresh=true" if "flows" in st.session_state else ""), timeout=240)
+        if fe_:
+            st.error(fe_)
+        else:
+            st.session_state["flows"] = fl_
+    FL = st.session_state.get("flows")
+    if FL:
+        ov = FL["overall"]
+        bz, fo = ov["business"], ov["flows"]
+        st.markdown("#### Overall scorecard")
+        k = st.columns(5)
+        k[0].metric("Flow checks passed", f"{fo['checks_passed']} / {fo['checks_total']}", f"{fo['examples']} accounts")
+        k[1].metric("Min net margin (all flows)", f"{fo['min_margin_pct']:.1f}%", "floor 12%", delta_color="off")
+        k[2].metric("Best policy DR value", f"{bz['best_policy_dr']:.2f}", f"{bz['dr_lift_pct']:+.1f}% vs logging {bz['logging_dr']:.2f}")
+        k[3].metric("Margin / discount violations", f"{bz['margin_floor_violations']} / {bz['discount_range_violations']}", f"{bz['bundles_audited']} bundles audited", delta_color="off")
+        k[4].metric("Latency mean / p95 (benchmark)", f"{bz['latency_mean_ms']:.0f} / {bz['latency_p95_ms']:.0f} ms", f"flows live mean {fo['live_mean_ms']:.0f} ms", delta_color="off")
+        st.table(pd.DataFrame([{"stage model (offline held-out)": a, "metric": b_} for a, b_ in ov["stage_models"].items()]).set_index("stage model (offline held-out)"))
+
+        st.markdown("#### Pick a flow")
+        titles = [f["title"] for f in FL["flows"]]
+        pick_t = st.radio("Flow", titles, key="flow_pick")
+        F = next(f for f in FL["flows"] if f["title"] == pick_t)
+        E1, E2 = F["examples"][0], F["examples"][1]
+        st.info(esc(f"{F['story']}  Expected: {F['expect']}"))
+        st.markdown("`Stage 1 candidates` → `Stage 2 DCNv2` → `Stage 3a uplift` → `Stage 3b bandit` → `Stage 4 opaque pricing` → `Stage 5 pitch`"
+                    + (" → `Stage 6 feedback`" if F["key"] == "learning" else ""))
+
+        rows = {}
+        for i, x in enumerate(F["examples"], 1):
+            o, t_ = x["overall"], x["trip"]
+            rows[f"Example {i}"] = {"account": x["label"], "trip": f"{t_['origin']}→{t_['destination']} · {t_['duration']}n · {t_['party']} pax",
+                                    "remaining budget": money(x["account"]["remaining_budget_usd"]),
+                                    "telemetry sparsity": f"{x['account']['telemetry_sparsity_score']:.2f}", "uplift segment": o["segment"],
+                                    "τ NDR (pts)": f"{o['tau_ndr_pts']:+.2f}", "NBA arm": o["arm"], "discount": f"{o['discount_pct']:.1f}%",
+                                    "net margin (min)": f"{o['margin_pct']:.1f}%", "P(book)": f"{o['p_book']:.3f}",
+                                    "latency": f"{o['total_ms']:.0f} ms", "checks passed": f"{o['checks_passed']}/{o['checks_total']}"}
+        st.markdown("##### Flow result per example")
+        st.table(pd.DataFrame(rows))
+
+        st.markdown("##### Stage-by-stage metrics")
+        for si, stg in enumerate(E1["stages"]):
+            st.markdown(f"**{stg['name']}**" + (f"  ·  {stg['latency_ms']:.1f} ms" if stg.get("latency_ms") is not None else ""))
+            s2 = E2["stages"][si]
+            df_ = pd.DataFrame({"metric": [m_["name"] for m_ in stg["metrics"]],
+                                f"Ex 1 {E1['account']['account_id']}": [m_["value"] for m_ in stg["metrics"]],
+                                f"Ex 2 {E2['account']['account_id']}": [m_["value"] for m_ in s2["metrics"]]}).set_index("metric")
+            st.table(df_)
+            st.caption(esc(stg["model"]))
+
+        st.markdown("##### Flow visuals")
+        fun = pd.DataFrame([{"example": f"Ex {i}", "step": f_["step"], "n": f_["n"]} for i, x in enumerate(F["examples"], 1) for f_ in x["funnel"]])
+        order_ = [f_["step"] for f_ in E1["funnel"]]
+        st.altair_chart(alt.Chart(fun).mark_bar().encode(
+            x=alt.X("step:N", sort=order_, title=None), y=alt.Y("n:Q", scale=alt.Scale(type="symlog"), title="bundles (symlog)"),
+            color=alt.Color("example:N", scale=alt.Scale(range=[COL[0], COL[1]])),
+            column=alt.Column("example:N", title=None)).properties(height=190, width=300))
+        arow = pd.DataFrame([{"example": f"Ex {i}", "arm": a_["arm"], "mean": a_["mean"], "lcb": a_["lcb"], "ucb": a_["ucb"], "allowed": a_["allowed"]}
+                             for i, x in enumerate(F["examples"], 1) for a_ in x["bandit_arms"]])
+        base_ = alt.Chart(arow).encode(y=alt.Y("arm:N", sort=ARMS, title=None), color=alt.Color("example:N", scale=alt.Scale(range=[COL[0], COL[1]])))
+        st.altair_chart((base_.mark_rule(strokeWidth=3, opacity=0.8).encode(x=alt.X("lcb:Q", title="arm reward (LCB … UCB)"), x2="ucb:Q") +
+                         base_.mark_point(size=80, filled=True).encode(x="mean:Q")).properties(height=210), use_container_width=True)
+        lrows = [{"example": f"Ex {i}", "stage": k_.replace("_ms", "").replace("stage", "s").replace("_", " "), "ms": v_}
+                 for i, x in enumerate(F["examples"], 1) for k_, v_ in x["latency_ms"].items() if k_ != "total_ms"]
+        st.altair_chart(alt.Chart(pd.DataFrame(lrows)).mark_bar().encode(
+            y=alt.Y("example:N", title=None), x=alt.X("ms:Q", stack="zero", title="latency (ms)"),
+            color=alt.Color("stage:N", scale=alt.Scale(range=COL + ["#8a8a8a"]))).properties(height=130), use_container_width=True)
+
+        if F["key"] == "learning":
+            st.markdown("##### Posterior trajectory of the chosen arm (50 replayed events)")
+            tr = pd.DataFrame([{"example": f"Ex {i} · {'booked' if x['feedback']['converted'] else 'declined'}", "events": t_["events"],
+                                "mean": t_["mean"], "lo": t_["mean"] - t_["std"], "hi": t_["mean"] + t_["std"], "prob": t_["prob"]}
+                               for i, x in enumerate(F["examples"], 1) for t_ in x["trajectory"]])
+            cc = alt.Color("example:N", scale=alt.Scale(range=[COL[0], COL[1]]))
+            band = alt.Chart(tr).mark_area(opacity=0.18).encode(x="events:Q", y=alt.Y("lo:Q", title="posterior mean ± 1 sd"), y2="hi:Q", color=cc)
+            line = alt.Chart(tr).mark_line(strokeWidth=2.4, point=True).encode(x="events:Q", y="mean:Q", color=cc)
+            st.altair_chart((band + line).properties(height=250), use_container_width=True)
+            st.altair_chart(alt.Chart(tr).mark_line(strokeWidth=2.4, point=True).encode(
+                x="events:Q", y=alt.Y("prob:Q", title="selection probability of the arm", axis=alt.Axis(format="%")), color=cc).properties(height=170),
+                use_container_width=True)
+
+        st.markdown("##### Executive justification per example")
+        for i, x in enumerate(F["examples"], 1):
+            st.write(esc(f"**Example {i}** · {x['bundle']['hotel']} + {x['bundle']['flight']} ({x['bundle']['cabin']}) + {x['bundle']['activity'].replace('_', ' ')}"))
+            st.success(esc(x["pitch"]))
+        st.markdown("##### Flow checks")
+        chk = [{"example": f"Example {i}", "check": c_["name"], "result": "✅ pass" if c_["passed"] else "❌ FAIL"}
+               for i, x in enumerate(F["examples"], 1) for c_ in x["checks"]]
+        st.table(pd.DataFrame(chk).set_index("example"))
+
+        st.markdown("#### All flows at a glance")
+        glance = []
+        for f in FL["flows"]:
+            for i, x in enumerate(f["examples"], 1):
+                o = x["overall"]
+                glance.append({"flow": f["title"].split(":")[0], "ex": i, "account": x["account"]["account_id"], "segment": o["segment"], "arm": o["arm"],
+                               "discount %": round(o["discount_pct"], 1), "savings %": round(o["savings_pct"], 1), "net margin %": round(o["margin_pct"], 1),
+                               "P(book)": round(o["p_book"], 3), "E[margin] $": round(o["expected_value_usd"]), "latency ms": round(o["total_ms"]),
+                               "checks": f"{o['checks_passed']}/{o['checks_total']}"})
+        st.table(pd.DataFrame(glance))
+        st.caption(f"Computed {FL['generated_at']} in {FL['compute_seconds']} s on `{FL['device']}`.")

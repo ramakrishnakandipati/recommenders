@@ -1,4 +1,4 @@
-"""Headless Playwright E2E: click through all 5 Streamlit tabs, run a live recommendation + feedback loop, capture screenshots.
+"""Headless Playwright E2E: click through all 6 Streamlit tabs, run a live recommendation + feedback loop, capture screenshots.
 
 Requires the Flask API and Streamlit UI to be running (run_e2e.sh starts both).
 """
@@ -36,7 +36,7 @@ def test_streamlit_command_center_end_to_end():
         page.goto(UI, wait_until="networkidle")
         page.get_by_text("Live B2B Bundle Concierge").first.wait_for(timeout=WAIT)
         tabs = page.locator('button[role="tab"]')
-        assert tabs.count() == 5, f"expected 5 tabs, found {tabs.count()}"
+        assert tabs.count() == 6, f"expected 6 tabs, found {tabs.count()}"
 
         # ---- Tab 1: live recommendation + feedback loop
         page.get_by_role("button", name="Assemble bundles").click()
@@ -66,10 +66,33 @@ def test_streamlit_command_center_end_to_end():
             page.wait_for_timeout(1500)
             assert page.locator('[data-testid="stException"]').count() == 0, f"Streamlit exception on tab {i + 1}"
             page.screenshot(path=str(SHOTS / shot), full_page=True)
+        # ---- Tab 6: end-to-end flows, one screenshot per flow
+        page.set_viewport_size({"width": 1500, "height": 7600})          # flows tab is long; avoid clipped full-page shots
+        tabs.nth(5).click()
+        page.get_by_text("End-to-End Flows: scenarios").first.wait_for(timeout=WAIT)
+        page.get_by_text("Overall scorecard").wait_for(timeout=WAIT)
+        flow_titles = [("cold_start", "Cold-start SMB with sparse telemetry", "A small account with almost no booking history"),
+                       ("persuadable", "Persuadable mid-market / enterprise: opaque saver", "A data-rich account whose NDR"),
+                       ("sure_thing", "Sure Thing: discount suppression", "An account that would renew and expand anyway"),
+                       ("guardrails", "Guardrail stress: strict policy, thin budget, long trip", "A Strict-policy account with little budget"),
+                       ("learning", "Online learning loop: feedback moves the posterior", "The same recommendation is followed")]
+        for key, title, marker in flow_titles:
+            page.get_by_text(title, exact=True).first.click()
+            page.get_by_text(marker).first.wait_for(timeout=WAIT)      # new flow actually rendered (not the previous one)
+            page.locator('[data-testid="stStatusWidget"]').wait_for(state="hidden", timeout=WAIT)
+            page.get_by_text("Stage-by-stage metrics").wait_for(timeout=WAIT)
+            page.get_by_text("Stage 3b · Contextual bandit (NBA arm)").first.wait_for(timeout=WAIT)
+            if key == "learning":
+                page.get_by_text("Posterior trajectory of the chosen arm").wait_for(timeout=WAIT)
+            page.get_by_text("All flows at a glance").wait_for(timeout=WAIT)
+            page.wait_for_timeout(1500)
+            assert page.locator('[data-testid="stException"]').count() == 0, f"Streamlit exception on flow {key}"
+            assert page.get_by_text("❌ FAIL").count() == 0, f"flow check failed in {key}"
+            page.screenshot(path=str(SHOTS / f"tab6_flow_{key}.png"), full_page=True)
         assert not page.get_by_text(re.compile(r"Traceback|StreamlitAPIException")).count()
         browser.close()
     after = requests.get(f"{API}/health", timeout=10).json()["models"]["bandit_online_updates"]
     assert after == before + 1, "feedback click must update the live GPU bandit"
     shots = sorted(p.name for p in SHOTS.glob("*.png"))
-    assert len(shots) >= 6, shots
+    assert len(shots) >= 11, shots
     assert not console_errors, console_errors

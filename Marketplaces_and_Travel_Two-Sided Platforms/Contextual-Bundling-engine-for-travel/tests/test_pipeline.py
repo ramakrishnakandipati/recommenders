@@ -300,3 +300,21 @@ def test_ope_and_analytics_endpoints(client):
     ca = client.get("/api/v1/chart_audit?chart=qini_ndr_uplift.png").get_json()
     assert ca["charts"][0]["summary"] and "executive_summary" in ca
     assert client.get("/api/v1/charts/qini_ndr_uplift.png").mimetype == "image/png"
+
+
+def test_flows_endpoint_two_examples_per_flow_all_checks_pass(client):
+    d = client.get("/api/v1/flows").get_json()
+    assert [f["key"] for f in d["flows"]] == ["cold_start", "persuadable", "sure_thing", "guardrails", "learning"]
+    for f in d["flows"]:
+        assert len(f["examples"]) == 2, f["key"]
+        assert f["examples"][0]["account"]["account_id"] != f["examples"][1]["account"]["account_id"]
+        for ex in f["examples"]:
+            ids = [s["id"] for s in ex["stages"]]
+            assert ids[:5] == ["s1", "s2", "s3a", "s3b", "s4"] and "s5" in ids
+            assert all(c["passed"] for c in ex["checks"]), (f["key"], [c for c in ex["checks"] if not c["passed"]])
+            assert ex["overall"]["margin_pct"] >= 12 - 1e-6
+    st = {x["flow"]: x for f in d["flows"] for x in f["examples"][:1]}
+    assert st["sure_thing"]["overall"]["discount_pct"] == 0 and st["sure_thing"]["overall"]["segment"] == "Sure Thing"
+    up, dn = d["flows"][4]["examples"]
+    assert up["trajectory"][-1]["mean"] > up["trajectory"][0]["mean"] and dn["trajectory"][-1]["mean"] < dn["trajectory"][0]["mean"]
+    assert d["overall"]["flows"]["checks_passed"] == d["overall"]["flows"]["checks_total"]
