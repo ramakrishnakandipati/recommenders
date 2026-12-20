@@ -199,3 +199,14 @@ def test_flows_run_all_stage_overall_metrics_and_saved_scorecard(client):
     assert all(e["overall"]["purchase_lift_vs_popularity"] > 1 for e in feeds)
     guards = [e for f in rep["flows"] if f["flow"] == "guardrails_diversity" for e in f["examples"]]
     assert all(e["overall"]["stock_violations"] == 0 and e["overall"]["margin_violations"] == 0 for e in guards)
+
+
+def test_flows_are_reproducible_after_simulated_traffic(client):
+    """Simulated traffic drains stock and inflates impressions; flows must still run on the start-up baseline."""
+    first = client.post("/api/v1/flows/guardrails_diversity/run", json={}).get_json()
+    r = client.post("/api/v1/simulate-traffic", json={"policy": "content_ucb", "steps": 2000, "reset": True})
+    assert r.status_code == 200
+    again = client.post("/api/v1/flows/guardrails_diversity/run", json={}).get_json()
+    for a, b in zip(first["examples"], again["examples"]):
+        assert a["overall"] == b["overall"], (a["name"], a["overall"], b["overall"])
+        assert b["passed"] == b["n_checks"]

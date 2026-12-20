@@ -188,6 +188,9 @@ def ui_screenshots(ui: str, api: str) -> None:
             # Streamlit scrolls an inner container, so grow the viewport to capture the whole tab
             page.set_viewport_size({"width": 1600, "height": height})
             page.wait_for_timeout(2500)
+            page.evaluate("""() => { window.scrollTo(0, 0);
+                document.querySelectorAll('section.main, [data-testid="stAppViewContainer"], .main').forEach(e => e.scrollTop = 0); }""")
+            page.wait_for_timeout(500)
             page.screenshot(path=str(out / f"{name}.png"))
             page.set_viewport_size({"width": 1600, "height": 1000})
             log.info("screenshot %s", name)

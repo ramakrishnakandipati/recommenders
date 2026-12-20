@@ -94,17 +94,19 @@ class FlowRunner:
         flow = next((f for f in FLOWS if f["id"] == flow_id), None)
         if flow is None:
             raise ValueError(f"unknown flow {flow_id}; choose from {[f['id'] for f in FLOWS]}")
+        s = self.svc
         fn: Callable = getattr(self, f"_flow_{flow_id}")
         exs = [e for e in flow["examples"] if not example_ids or e["id"] in example_ids]
         ctx: Dict[str, Any] = {}
         out = []
         t0 = _ms()
-        for e in exs:
-            r = fn(e, ctx)
-            r.update(id=e["id"], name=e["name"])
-            r["passed"] = sum(c["pass"] for c in r["checks"])
-            r["n_checks"] = len(r["checks"])
-            out.append(r)
+        with s.baseline_state():            # reproducible: independent of simulated traffic run earlier
+            for e in exs:
+                r = fn(e, ctx)
+                r.update(id=e["id"], name=e["name"])
+                r["passed"] = sum(c["pass"] for c in r["checks"])
+                r["n_checks"] = len(r["checks"])
+                out.append(r)
         return {"flow": flow["id"], "title": flow["title"], "description": flow["description"], "examples": out,
                 "elapsed_ms": round((_ms() - t0) * 1000, 1)}
 

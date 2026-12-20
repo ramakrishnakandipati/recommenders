@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import io
+import contextlib
 import json
 import threading
 import time
@@ -171,6 +172,7 @@ class MerchandisingService:
         self.assets: SimAssets = build_sim_assets(self.ctx, self.tower, self.ranker, self._sim_index)
         self.sims: Dict[str, BanditSimulator] = {}
         self._load_ingested()
+        self._baseline = tuple(x.clone() for x in (self.imp, self.clicks, self.purch, self.stock))
         self._warmup()
         log.info("MerchandisingService ready in %.1fs (device %s, index %s, %d SKUs)", time.time() - t0, d,
                  self.index.backend, self.n_total)
@@ -193,6 +195,25 @@ class MerchandisingService:
     @property
     def n_total(self) -> int:
         return int(self.E.shape[0])
+
+    @contextlib.contextmanager
+    def baseline_state(self):
+        """Temporarily restore start-up impression/click/purchase/stock counters (live ones are put back on exit).
+
+        Simulated traffic drains stock and inflates impressions, which would make the end-to-end flows depend on what ran
+        before them. Flows run inside this context so their numbers are reproducible.
+        """
+        with self.lock:
+            tgt = (self.imp, self.clicks, self.purch, self.stock)
+            n = len(self._baseline[0])
+            live = [t[:n].clone() for t in tgt]
+            for t, b in zip(tgt, self._baseline):
+                t[:n] = b
+            try:
+                yield
+            finally:
+                for t, l in zip(tgt, live):
+                    t[:n] = l
 
     def total_impressions(self) -> float:
         return float(self.imp.sum())

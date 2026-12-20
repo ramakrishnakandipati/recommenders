@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T18:58:04",
+  "generated": "2026-12-19T19:19:28",
   "n_flows": 6,
   "n_examples": 12,
   "checks_passed": 57,
@@ -8,8 +8,8 @@
     {
       "flow": "onboarding",
       "example": "Techwear storm shell jacket",
-      "embed_to_index_ms": 30.7,
-      "total_ms": 924.55,
+      "embed_to_index_ms": 27.64,
+      "total_ms": 770.31,
       "target_style_precision_at_10": 1.0,
       "lift_vs_random": 4.89,
       "vlm_source": "vlm",
@@ -18,8 +18,8 @@
     {
       "flow": "onboarding",
       "example": "Athleisure performance runners",
-      "embed_to_index_ms": 27.19,
-      "total_ms": 825.14,
+      "embed_to_index_ms": 32.41,
+      "total_ms": 736.93,
       "target_style_precision_at_10": 1.0,
       "lift_vs_random": 4.69,
       "vlm_source": "vlm",
@@ -28,48 +28,48 @@
     {
       "flow": "feed_known",
       "example": "Streetwear shopper",
-      "latency_ms": 7.8,
-      "purchase_lift_vs_popularity": 1.018,
-      "click_lift_vs_popularity": 0.991,
-      "cold_in_slate": 9,
+      "latency_ms": 9.52,
+      "purchase_lift_vs_popularity": 1.506,
+      "click_lift_vs_popularity": 1.334,
+      "cold_in_slate": 10,
       "candidate_recall_at_100": 0.8,
-      "diversity": 0.319,
+      "diversity": 0.293,
       "user_id": 0,
       "checks": "5/5"
     },
     {
       "flow": "feed_known",
       "example": "Classic Formal shopper",
-      "latency_ms": 10.88,
-      "purchase_lift_vs_popularity": 3.853,
-      "click_lift_vs_popularity": 2.726,
-      "cold_in_slate": 3,
+      "latency_ms": 11.85,
+      "purchase_lift_vs_popularity": 3.753,
+      "click_lift_vs_popularity": 2.668,
+      "cold_in_slate": 9,
       "candidate_recall_at_100": 0.5,
-      "diversity": 0.361,
+      "diversity": 0.335,
       "user_id": 1,
       "checks": "5/5"
     },
     {
       "flow": "feed_anonymous",
       "example": "Style hint: Athleisure",
-      "latency_ms": 6.99,
-      "purchase_lift_vs_popularity": 4.004,
-      "click_lift_vs_popularity": 2.778,
-      "cold_in_slate": 4,
+      "latency_ms": 8.79,
+      "purchase_lift_vs_popularity": 2.71,
+      "click_lift_vs_popularity": 2.185,
+      "cold_in_slate": 10,
       "candidate_recall_at_100": 0.443,
-      "diversity": 0.372,
+      "diversity": 0.351,
       "target_group": "Athleisure",
       "checks": "5/5"
     },
     {
       "flow": "feed_anonymous",
       "example": "Session: viewed 3 techwear SKUs",
-      "latency_ms": 7.21,
-      "purchase_lift_vs_popularity": 2.984,
-      "click_lift_vs_popularity": 2.327,
-      "cold_in_slate": 3,
-      "candidate_recall_at_100": 0.276,
-      "diversity": 0.289,
+      "latency_ms": 8.83,
+      "purchase_lift_vs_popularity": 3.792,
+      "click_lift_vs_popularity": 2.677,
+      "cold_in_slate": 7,
+      "candidate_recall_at_100": 0.275,
+      "diversity": 0.229,
       "target_group": "Outdoor/Techwear",
       "checks": "5/5"
     },
@@ -98,8 +98,8 @@
       "example": "Strict stock (>=60) and margin (>=0.50)",
       "stock_violations": 0,
       "margin_violations": 0,
-      "relevance_retained_pct": 137.2,
-      "diversity_gain": -0.0709,
+      "relevance_retained_pct": 96.1,
+      "diversity_gain": 0.0457,
       "slate_size": 10,
       "checks": "5/5"
     },
@@ -108,31 +108,31 @@
       "example": "Diversity: MMR lambda 0.4 vs pure relevance",
       "stock_violations": 0,
       "margin_violations": 0,
-      "relevance_retained_pct": 95.0,
-      "diversity_gain": 0.064,
+      "relevance_retained_pct": 97.1,
+      "diversity_gain": 0.1447,
       "slate_size": 10,
       "checks": "5/5"
     },
     {
       "flow": "vlm_rationale",
       "example": "Streetwear shopper",
-      "latency_ms": 513.1,
+      "latency_ms": 524.2,
       "source": "vlm",
-      "words": 29,
+      "words": 26,
       "grounded_terms": 2,
       "sku_id": 1464,
-      "rationale": "This duffel\u2019s clean lines and practical design match the quiet confidence of streetwear\u2014functional without fuss, it works as easily on a commute as it does at your next drop.",
+      "rationale": "This duffel\u2019s clean lines and practical design match the quiet confidence of streetwear\u2014functional without fuss, it goes with everything from your daily grind to weekend plans.",
       "checks": "5/5"
     },
     {
       "flow": "vlm_rationale",
       "example": "Classic Formal shopper",
-      "latency_ms": 587.3,
+      "latency_ms": 566.6,
       "source": "vlm",
-      "words": 35,
+      "words": 32,
       "grounded_terms": 5,
       "sku_id": 1381,
-      "rationale": "This duffel\u2019s classic silhouette and subtle striped pattern in neutral tones offer understated elegance, perfectly complementing a timeless, minimalist wardrobe. Its clean design ensures it pairs effortlessly with your existing pieces for refined everyday use.",
+      "rationale": "This duffel\u2019s classic silhouette and subtle striped pattern in neutral tones offer understated elegance that complements a timeless wardrobe. Its minimalist design ensures it remains versatile for both travel and daily use.",
       "checks": "5/5"
     }
   ],
@@ -147,7 +147,7 @@
             {
               "name": "VLM enrichment",
               "what": "qwen3-vl-30b-a3b-instruct reads the image: tags, occasion, silhouette, persona",
-              "ms": 891.45,
+              "ms": 740.68,
               "metrics": {
                 "source": "vlm",
                 "n_tags": 4,
@@ -158,7 +158,7 @@
             {
               "name": "GPU encoding",
               "what": "OpenCLIP image + BGE text (title, brand, VLM tags) + tabular, bf16 autocast",
-              "ms": 30.22,
+              "ms": 27.24,
               "metrics": {
                 "visual_dim": 512,
                 "text_dim": 384,
@@ -171,16 +171,16 @@
               "ms": null,
               "metrics": {
                 "norm": 1.0,
-                "cos_to_own_style_cluster": 0.5497,
-                "cos_margin_vs_best_other": 0.374,
-                "nearest_warm_mean_sim": 0.9792,
+                "cos_to_own_style_cluster": 0.5258,
+                "cos_margin_vs_best_other": 0.3386,
+                "nearest_warm_mean_sim": 0.9769,
                 "nearest_same_category": 1.0
               }
             },
             {
               "name": "Cold index insert",
               "what": "Hot-ingest into cold-start index, no retraining (scratch clone)",
-              "ms": 0.48,
+              "ms": 0.4,
               "metrics": {
                 "size_before": 311,
                 "size_after": 312,
@@ -195,13 +195,13 @@
                 "style_precision_at_10": 1.0,
                 "base_rate": 0.2045,
                 "lift_vs_random": 4.89,
-                "top_score": 0.6925
+                "top_score": 0.6915
               }
             }
           ],
           "overall": {
-            "embed_to_index_ms": 30.7,
-            "total_ms": 924.55,
+            "embed_to_index_ms": 27.64,
+            "total_ms": 770.31,
             "target_style_precision_at_10": 1.0,
             "lift_vs_random": 4.89,
             "vlm_source": "vlm"
@@ -209,7 +209,7 @@
           "checks": [
             {
               "name": "Embed -> index latency (ms)",
-              "value": 30.7,
+              "value": 27.64,
               "target": "< 100",
               "pass": true
             },
@@ -221,7 +221,7 @@
             },
             {
               "name": "Closest to its own style cluster",
-              "value": 0.374,
+              "value": 0.3386,
               "target": "> 0",
               "pass": true
             },
@@ -244,7 +244,7 @@
               "technical",
               "functional",
               "modern",
-              "layered"
+              "urban"
             ]
           },
           "id": "techwear_jacket",
@@ -257,10 +257,10 @@
             {
               "name": "VLM enrichment",
               "what": "qwen3-vl-30b-a3b-instruct reads the image: tags, occasion, silhouette, persona",
-              "ms": 791.0,
+              "ms": 702.06,
               "metrics": {
                 "source": "vlm",
-                "n_tags": 5,
+                "n_tags": 4,
                 "predicted_style": "Athleisure",
                 "style_correct": 1
               }
@@ -268,7 +268,7 @@
             {
               "name": "GPU encoding",
               "what": "OpenCLIP image + BGE text (title, brand, VLM tags) + tabular, bf16 autocast",
-              "ms": 26.33,
+              "ms": 31.91,
               "metrics": {
                 "visual_dim": 512,
                 "text_dim": 384,
@@ -281,16 +281,16 @@
               "ms": null,
               "metrics": {
                 "norm": 1.0,
-                "cos_to_own_style_cluster": 0.6085,
-                "cos_margin_vs_best_other": 0.3818,
-                "nearest_warm_mean_sim": 0.94,
+                "cos_to_own_style_cluster": 0.6033,
+                "cos_margin_vs_best_other": 0.3783,
+                "nearest_warm_mean_sim": 0.9473,
                 "nearest_same_category": 1.0
               }
             },
             {
               "name": "Cold index insert",
               "what": "Hot-ingest into cold-start index, no retraining (scratch clone)",
-              "ms": 0.87,
+              "ms": 0.5,
               "metrics": {
                 "size_before": 311,
                 "size_after": 312,
@@ -305,13 +305,13 @@
                 "style_precision_at_10": 1.0,
                 "base_rate": 0.213,
                 "lift_vs_random": 4.6948,
-                "top_score": 0.6888
+                "top_score": 0.6901
               }
             }
           ],
           "overall": {
-            "embed_to_index_ms": 27.19,
-            "total_ms": 825.14,
+            "embed_to_index_ms": 32.41,
+            "total_ms": 736.93,
             "target_style_precision_at_10": 1.0,
             "lift_vs_random": 4.69,
             "vlm_source": "vlm"
@@ -319,7 +319,7 @@
           "checks": [
             {
               "name": "Embed -> index latency (ms)",
-              "value": 27.19,
+              "value": 32.41,
               "target": "< 100",
               "pass": true
             },
@@ -331,7 +331,7 @@
             },
             {
               "name": "Closest to its own style cluster",
-              "value": 0.3818,
+              "value": 0.3783,
               "target": "> 0",
               "pass": true
             },
@@ -353,9 +353,8 @@
             "tags": [
               "performance",
               "athletic",
-              "sustainable",
-              "tech",
-              "running"
+              "modern",
+              "colorblock"
             ]
           },
           "id": "athleisure_runners",
@@ -364,7 +363,7 @@
           "n_checks": 5
         }
       ],
-      "elapsed_ms": 1782.1
+      "elapsed_ms": 1535.6
     },
     {
       "flow": "feed_known",
@@ -387,7 +386,7 @@
             {
               "name": "Dual retrieval",
               "what": "Warm top-60 + cold top-40 by inner product (exact, GPU)",
-              "ms": 0.53,
+              "ms": 0.67,
               "metrics": {
                 "candidates": 100,
                 "cold_candidates": 40,
@@ -398,23 +397,23 @@
             {
               "name": "MMoE ranking",
               "what": "pCTR, pCVR and p(buy)=pCTR*pCVR for every candidate",
-              "ms": 1.22,
+              "ms": 1.77,
               "metrics": {
-                "mean_pctr": 0.3692,
-                "mean_pcvr": 0.4065,
+                "mean_pctr": 0.369,
+                "mean_pcvr": 0.4061,
                 "rank_corr_with_truth": 0.7467
               }
             },
             {
               "name": "UCB re-rank",
               "what": "Guardrails, UCB bonus, cold-slot quota, MMR diversity",
-              "ms": 6.05,
+              "ms": 7.08,
               "metrics": {
-                "filtered_by_guardrails": 9,
-                "cold_in_slate": 9,
-                "diversity": 0.3185,
-                "categories": 2,
-                "ucb_share_of_score": 0.3304
+                "filtered_by_guardrails": 8,
+                "cold_in_slate": 10,
+                "diversity": 0.2929,
+                "categories": 3,
+                "ucb_share_of_score": 0.5252
               }
             },
             {
@@ -422,21 +421,21 @@
               "what": "Hidden-affinity click model vs popularity-only feed",
               "ms": null,
               "metrics": {
-                "exp_clicks": 2.0464,
-                "exp_purchases": 1.1316,
-                "popularity_exp_purchases": 1.1113,
-                "lift_vs_popularity": 1.0183,
-                "cost_of_exploration_pct": 28.802
+                "exp_clicks": 2.5082,
+                "exp_purchases": 1.4634,
+                "popularity_exp_purchases": 0.9714,
+                "lift_vs_popularity": 1.5065,
+                "cost_of_exploration_pct": 5.7584
               }
             }
           ],
           "overall": {
-            "latency_ms": 7.8,
-            "purchase_lift_vs_popularity": 1.018,
-            "click_lift_vs_popularity": 0.991,
-            "cold_in_slate": 9,
+            "latency_ms": 9.52,
+            "purchase_lift_vs_popularity": 1.506,
+            "click_lift_vs_popularity": 1.334,
+            "cold_in_slate": 10,
             "candidate_recall_at_100": 0.8,
-            "diversity": 0.319,
+            "diversity": 0.293,
             "user_id": 0
           },
           "checks": [
@@ -448,7 +447,7 @@
             },
             {
               "name": "Cold quota met",
-              "value": 9,
+              "value": 10,
               "target": ">= 3",
               "pass": true
             },
@@ -460,13 +459,13 @@
             },
             {
               "name": "Beats popularity-only feed",
-              "value": 1.018,
+              "value": 1.506,
               "target": "> 1.0",
               "pass": true
             },
             {
               "name": "Serving latency (ms)",
-              "value": 7.8,
+              "value": 9.52,
               "target": "< 100",
               "pass": true
             }
@@ -492,7 +491,7 @@
             {
               "name": "Dual retrieval",
               "what": "Warm top-60 + cold top-40 by inner product (exact, GPU)",
-              "ms": 0.59,
+              "ms": 1.01,
               "metrics": {
                 "candidates": 100,
                 "cold_candidates": 40,
@@ -503,7 +502,7 @@
             {
               "name": "MMoE ranking",
               "what": "pCTR, pCVR and p(buy)=pCTR*pCVR for every candidate",
-              "ms": 1.39,
+              "ms": 2.23,
               "metrics": {
                 "mean_pctr": 0.631,
                 "mean_pcvr": 0.6949,
@@ -513,13 +512,13 @@
             {
               "name": "UCB re-rank",
               "what": "Guardrails, UCB bonus, cold-slot quota, MMR diversity",
-              "ms": 8.9,
+              "ms": 8.61,
               "metrics": {
-                "filtered_by_guardrails": 14,
-                "cold_in_slate": 3,
-                "diversity": 0.3608,
-                "categories": 4,
-                "ucb_share_of_score": 0.0466
+                "filtered_by_guardrails": 13,
+                "cold_in_slate": 9,
+                "diversity": 0.3354,
+                "categories": 5,
+                "ucb_share_of_score": 0.4037
               }
             },
             {
@@ -527,21 +526,21 @@
               "what": "Hidden-affinity click model vs popularity-only feed",
               "ms": null,
               "metrics": {
-                "exp_clicks": 4.5664,
-                "exp_purchases": 3.7184,
-                "popularity_exp_purchases": 0.9651,
-                "lift_vs_popularity": 3.8528,
-                "cost_of_exploration_pct": 3.9813
+                "exp_clicks": 4.2513,
+                "exp_purchases": 3.3353,
+                "popularity_exp_purchases": 0.8887,
+                "lift_vs_popularity": 3.7528,
+                "cost_of_exploration_pct": 13.8734
               }
             }
           ],
           "overall": {
-            "latency_ms": 10.88,
-            "purchase_lift_vs_popularity": 3.853,
-            "click_lift_vs_popularity": 2.726,
-            "cold_in_slate": 3,
+            "latency_ms": 11.85,
+            "purchase_lift_vs_popularity": 3.753,
+            "click_lift_vs_popularity": 2.668,
+            "cold_in_slate": 9,
             "candidate_recall_at_100": 0.5,
-            "diversity": 0.361,
+            "diversity": 0.335,
             "user_id": 1
           },
           "checks": [
@@ -553,7 +552,7 @@
             },
             {
               "name": "Cold quota met",
-              "value": 3,
+              "value": 9,
               "target": ">= 3",
               "pass": true
             },
@@ -565,13 +564,13 @@
             },
             {
               "name": "Beats popularity-only feed",
-              "value": 3.853,
+              "value": 3.753,
               "target": "> 1.0",
               "pass": true
             },
             {
               "name": "Serving latency (ms)",
-              "value": 10.88,
+              "value": 11.85,
               "target": "< 100",
               "pass": true
             }
@@ -582,7 +581,7 @@
           "n_checks": 5
         }
       ],
-      "elapsed_ms": 61.4
+      "elapsed_ms": 65.5
     },
     {
       "flow": "feed_anonymous",
@@ -606,7 +605,7 @@
             {
               "name": "Dual retrieval",
               "what": "Warm top-60 + cold top-40 by inner product (exact, GPU)",
-              "ms": 0.53,
+              "ms": 0.62,
               "metrics": {
                 "candidates": 100,
                 "cold_candidates": 40,
@@ -617,7 +616,7 @@
             {
               "name": "MMoE ranking",
               "what": "pCTR, pCVR and p(buy)=pCTR*pCVR for every candidate",
-              "ms": 1.15,
+              "ms": 1.52,
               "metrics": {
                 "mean_pctr": 0.5641,
                 "mean_pcvr": 0.5967,
@@ -627,13 +626,13 @@
             {
               "name": "UCB re-rank",
               "what": "Guardrails, UCB bonus, cold-slot quota, MMR diversity",
-              "ms": 5.31,
+              "ms": 6.65,
               "metrics": {
-                "filtered_by_guardrails": 14,
-                "cold_in_slate": 4,
-                "diversity": 0.372,
-                "categories": 5,
-                "ucb_share_of_score": 0.044
+                "filtered_by_guardrails": 12,
+                "cold_in_slate": 10,
+                "diversity": 0.351,
+                "categories": 6,
+                "ucb_share_of_score": 0.4544
               }
             },
             {
@@ -641,21 +640,21 @@
               "what": "Hidden-affinity click model vs popularity-only feed",
               "ms": null,
               "metrics": {
-                "exp_clicks": 3.2055,
-                "exp_purchases": 2.2859,
-                "popularity_exp_purchases": 0.5709,
-                "lift_vs_popularity": 4.0038,
-                "cost_of_exploration_pct": 3.1205
+                "exp_clicks": 3.0621,
+                "exp_purchases": 2.1387,
+                "popularity_exp_purchases": 0.7892,
+                "lift_vs_popularity": 2.7098,
+                "cost_of_exploration_pct": 9.6336
               }
             }
           ],
           "overall": {
-            "latency_ms": 6.99,
-            "purchase_lift_vs_popularity": 4.004,
-            "click_lift_vs_popularity": 2.778,
-            "cold_in_slate": 4,
+            "latency_ms": 8.79,
+            "purchase_lift_vs_popularity": 2.71,
+            "click_lift_vs_popularity": 2.185,
+            "cold_in_slate": 10,
             "candidate_recall_at_100": 0.443,
-            "diversity": 0.372,
+            "diversity": 0.351,
             "target_group": "Athleisure"
           },
           "checks": [
@@ -667,7 +666,7 @@
             },
             {
               "name": "Cold quota met",
-              "value": 4,
+              "value": 10,
               "target": ">= 3",
               "pass": true
             },
@@ -679,13 +678,13 @@
             },
             {
               "name": "Beats popularity-only feed",
-              "value": 4.004,
+              "value": 2.71,
               "target": "> 1.0",
               "pass": true
             },
             {
               "name": "Serving latency (ms)",
-              "value": 6.99,
+              "value": 8.79,
               "target": "< 100",
               "pass": true
             }
@@ -712,34 +711,34 @@
             {
               "name": "Dual retrieval",
               "what": "Warm top-60 + cold top-40 by inner product (exact, GPU)",
-              "ms": 0.53,
+              "ms": 0.58,
               "metrics": {
                 "candidates": 100,
                 "cold_candidates": 40,
-                "candidate_recall_at_100": 0.2755,
-                "mean_truth_affinity": 1.3549
+                "candidate_recall_at_100": 0.275,
+                "mean_truth_affinity": 1.3533
               }
             },
             {
               "name": "MMoE ranking",
               "what": "pCTR, pCVR and p(buy)=pCTR*pCVR for every candidate",
-              "ms": 1.19,
+              "ms": 1.39,
               "metrics": {
-                "mean_pctr": 0.7795,
-                "mean_pcvr": 0.8062,
-                "rank_corr_with_truth": 0.1838
+                "mean_pctr": 0.7805,
+                "mean_pcvr": 0.8072,
+                "rank_corr_with_truth": 0.2052
               }
             },
             {
               "name": "UCB re-rank",
               "what": "Guardrails, UCB bonus, cold-slot quota, MMR diversity",
-              "ms": 5.49,
+              "ms": 6.86,
               "metrics": {
-                "filtered_by_guardrails": 13,
-                "cold_in_slate": 3,
-                "diversity": 0.2893,
+                "filtered_by_guardrails": 12,
+                "cold_in_slate": 7,
+                "diversity": 0.2295,
                 "categories": 3,
-                "ucb_share_of_score": 0.0328
+                "ucb_share_of_score": 0.2473
               }
             },
             {
@@ -747,21 +746,21 @@
               "what": "Hidden-affinity click model vs popularity-only feed",
               "ms": null,
               "metrics": {
-                "exp_clicks": 2.9963,
-                "exp_purchases": 2.0738,
-                "popularity_exp_purchases": 0.695,
-                "lift_vs_popularity": 2.9837,
-                "cost_of_exploration_pct": 5.3432
+                "exp_clicks": 2.8862,
+                "exp_purchases": 1.9664,
+                "popularity_exp_purchases": 0.5185,
+                "lift_vs_popularity": 3.7923,
+                "cost_of_exploration_pct": 10.2449
               }
             }
           ],
           "overall": {
-            "latency_ms": 7.21,
-            "purchase_lift_vs_popularity": 2.984,
-            "click_lift_vs_popularity": 2.327,
-            "cold_in_slate": 3,
-            "candidate_recall_at_100": 0.276,
-            "diversity": 0.289,
+            "latency_ms": 8.83,
+            "purchase_lift_vs_popularity": 3.792,
+            "click_lift_vs_popularity": 2.677,
+            "cold_in_slate": 7,
+            "candidate_recall_at_100": 0.275,
+            "diversity": 0.229,
             "target_group": "Outdoor/Techwear"
           },
           "checks": [
@@ -773,7 +772,7 @@
             },
             {
               "name": "Cold quota met",
-              "value": 3,
+              "value": 7,
               "target": ">= 3",
               "pass": true
             },
@@ -785,13 +784,13 @@
             },
             {
               "name": "Beats popularity-only feed",
-              "value": 2.984,
+              "value": 3.792,
               "target": "> 1.0",
               "pass": true
             },
             {
               "name": "Serving latency (ms)",
-              "value": 7.21,
+              "value": 8.83,
               "target": "< 100",
               "pass": true
             }
@@ -802,7 +801,7 @@
           "n_checks": 5
         }
       ],
-      "elapsed_ms": 50.9
+      "elapsed_ms": 64.9
     },
     {
       "flow": "bandit_graduation",
@@ -814,7 +813,7 @@
             {
               "name": "Day 1 \u00b7 exposure",
               "what": "Cold-slot quota + UCB bonus put new SKUs in front of shoppers",
-              "ms": 84.48,
+              "ms": 88.84,
               "metrics": {
                 "cold_impression_share": 0.4627,
                 "impression_coverage": 0.87
@@ -823,7 +822,7 @@
             {
               "name": "Day 2 \u00b7 first clicks",
               "what": "Shoppers click; zero-click SKUs get their first signal",
-              "ms": 84.48,
+              "ms": 88.84,
               "metrics": {
                 "discovery_rate": 0.85,
                 "ctr": 0.432
@@ -832,7 +831,7 @@
             {
               "name": "Day 4 \u00b7 first sales",
               "what": "Conversions start; time-to-first-sale falls",
-              "ms": 84.48,
+              "ms": 88.84,
               "metrics": {
                 "sold_rate": 0.8433,
                 "median_ttfs_days": 0.125
@@ -841,7 +840,7 @@
             {
               "name": "Day 7 \u00b7 graduation",
               "what": ">=25 clicks: enough signal for collaborative models to take over",
-              "ms": 84.48,
+              "ms": 88.84,
               "metrics": {
                 "graduation_rate": 0.4567,
                 "discovery_rate": 0.8667
@@ -939,7 +938,7 @@
             {
               "name": "Day 1 \u00b7 exposure",
               "what": "Cold-slot quota + UCB bonus put new SKUs in front of shoppers",
-              "ms": 82.92,
+              "ms": 86.63,
               "metrics": {
                 "cold_impression_share": 0.8288,
                 "impression_coverage": 0.87
@@ -948,7 +947,7 @@
             {
               "name": "Day 2 \u00b7 first clicks",
               "what": "Shoppers click; zero-click SKUs get their first signal",
-              "ms": 82.92,
+              "ms": 86.63,
               "metrics": {
                 "discovery_rate": 0.87,
                 "ctr": 0.4086
@@ -957,7 +956,7 @@
             {
               "name": "Day 4 \u00b7 first sales",
               "what": "Conversions start; time-to-first-sale falls",
-              "ms": 82.92,
+              "ms": 86.63,
               "metrics": {
                 "sold_rate": 0.8667,
                 "median_ttfs_days": 0.125
@@ -966,7 +965,7 @@
             {
               "name": "Day 7 \u00b7 graduation",
               "what": ">=25 clicks: enough signal for collaborative models to take over",
-              "ms": 82.92,
+              "ms": 86.63,
               "metrics": {
                 "graduation_rate": 0.8567,
                 "discovery_rate": 0.87
@@ -1060,7 +1059,7 @@
           "n_checks": 4
         }
       ],
-      "elapsed_ms": 1830.8
+      "elapsed_ms": 1940.1
     },
     {
       "flow": "guardrails_diversity",
@@ -1072,7 +1071,7 @@
             {
               "name": "Candidate pool",
               "what": "Dual retrieval output (identical for both settings)",
-              "ms": 0.52,
+              "ms": 0.6,
               "metrics": {
                 "candidates": 100
               }
@@ -1082,9 +1081,9 @@
               "what": "Stock and margin hard filters before selection",
               "ms": null,
               "metrics": {
-                "default_pass": 91,
-                "variant_pass": 30,
-                "variant_dropped_pct": 67.033,
+                "default_pass": 92,
+                "variant_pass": 35,
+                "variant_dropped_pct": 61.9565,
                 "min_stock": 60,
                 "margin_floor": 0.5
               }
@@ -1094,20 +1093,20 @@
               "what": "Guaranteed positions for zero-click SKUs",
               "ms": null,
               "metrics": {
-                "default_cold": 9,
-                "variant_cold": 6,
+                "default_cold": 10,
+                "variant_cold": 10,
                 "quota": 3
               }
             },
             {
               "name": "MMR diversity",
               "what": "Penalise near-duplicate visuals in the slate",
-              "ms": 5.84,
+              "ms": 5.34,
               "metrics": {
-                "default_diversity": 0.3185,
-                "variant_diversity": 0.2476,
-                "default_categories": 2,
-                "variant_categories": 2
+                "default_diversity": 0.2929,
+                "variant_diversity": 0.3386,
+                "default_categories": 3,
+                "variant_categories": 3
               }
             },
             {
@@ -1115,18 +1114,18 @@
               "what": "Expected purchases (hidden affinity) of constrained vs default slate",
               "ms": null,
               "metrics": {
-                "default_exp_purchases": 1.1316,
-                "variant_exp_purchases": 1.5525,
-                "relevance_retained_pct": 137.1947,
-                "variant_mean_p_buy": 0.2481
+                "default_exp_purchases": 1.4634,
+                "variant_exp_purchases": 1.4059,
+                "relevance_retained_pct": 96.0738,
+                "variant_mean_p_buy": 0.2354
               }
             }
           ],
           "overall": {
             "stock_violations": 0,
             "margin_violations": 0,
-            "relevance_retained_pct": 137.2,
-            "diversity_gain": -0.0709,
+            "relevance_retained_pct": 96.1,
+            "diversity_gain": 0.0457,
             "slate_size": 10
           },
           "checks": [
@@ -1144,13 +1143,13 @@
             },
             {
               "name": "Cold quota met",
-              "value": 6,
+              "value": 10,
               "target": ">= 3",
               "pass": true
             },
             {
               "name": "Relevance retained (%)",
-              "value": 137.1947,
+              "value": 96.0738,
               "target": ">= 60",
               "pass": true
             },
@@ -1171,7 +1170,7 @@
             {
               "name": "Candidate pool",
               "what": "Dual retrieval output (identical for both settings)",
-              "ms": 0.49,
+              "ms": 0.53,
               "metrics": {
                 "candidates": 100
               }
@@ -1181,8 +1180,8 @@
               "what": "Stock and margin hard filters before selection",
               "ms": null,
               "metrics": {
-                "default_pass": 91,
-                "variant_pass": 91,
+                "default_pass": 92,
+                "variant_pass": 92,
                 "variant_dropped_pct": 0.0,
                 "min_stock": 3,
                 "margin_floor": 0.3
@@ -1193,7 +1192,7 @@
               "what": "Guaranteed positions for zero-click SKUs",
               "ms": null,
               "metrics": {
-                "default_cold": 9,
+                "default_cold": 10,
                 "variant_cold": 10,
                 "quota": 3
               }
@@ -1201,11 +1200,11 @@
             {
               "name": "MMR diversity",
               "what": "Penalise near-duplicate visuals in the slate",
-              "ms": 5.58,
+              "ms": 6.1,
               "metrics": {
-                "default_diversity": 0.3185,
-                "variant_diversity": 0.3825,
-                "default_categories": 2,
+                "default_diversity": 0.151,
+                "variant_diversity": 0.2958,
+                "default_categories": 1,
                 "variant_categories": 3
               }
             },
@@ -1214,18 +1213,18 @@
               "what": "Expected purchases (hidden affinity) of constrained vs default slate",
               "ms": null,
               "metrics": {
-                "default_exp_purchases": 1.1316,
-                "variant_exp_purchases": 1.0756,
-                "relevance_retained_pct": 95.0499,
-                "variant_mean_p_buy": 0.2267
+                "default_exp_purchases": 1.5145,
+                "variant_exp_purchases": 1.4699,
+                "relevance_retained_pct": 97.0564,
+                "variant_mean_p_buy": 0.2741
               }
             }
           ],
           "overall": {
             "stock_violations": 0,
             "margin_violations": 0,
-            "relevance_retained_pct": 95.0,
-            "diversity_gain": 0.064,
+            "relevance_retained_pct": 97.1,
+            "diversity_gain": 0.1447,
             "slate_size": 10
           },
           "checks": [
@@ -1249,13 +1248,13 @@
             },
             {
               "name": "Relevance retained (%)",
-              "value": 95.0499,
+              "value": 97.0564,
               "target": ">= 60",
               "pass": true
             },
             {
               "name": "Diversity gain",
-              "value": 0.064,
+              "value": 0.1447,
               "target": "> 0",
               "pass": true
             }
@@ -1266,7 +1265,7 @@
           "n_checks": 5
         }
       ],
-      "elapsed_ms": 35.4
+      "elapsed_ms": 36.5
     },
     {
       "flow": "vlm_rationale",
@@ -1278,20 +1277,20 @@
             {
               "name": "Feed placement",
               "what": "New arrival surfaced by the personalised feed",
-              "ms": 10.23,
+              "ms": 8.84,
               "metrics": {
                 "user_id": 0,
                 "sku_id": 1464,
                 "rank": 1,
                 "p_buy": 0.3623,
-                "ucb_bonus": 0.0144,
-                "impressions": 152
+                "ucb_bonus": 0.1776,
+                "impressions": 0
               }
             },
             {
               "name": "VLM generation",
               "what": "qwen3-vl-30b-a3b-instruct: image + metadata + shopper style -> 2 sentences",
-              "ms": 513.15,
+              "ms": 524.17,
               "metrics": {
                 "source": "vlm",
                 "model": "qwen3-vl-30b-a3b-instruct"
@@ -1302,7 +1301,7 @@
               "what": "Length, product grounding, tone",
               "ms": null,
               "metrics": {
-                "words": 29,
+                "words": 26,
                 "sentences": 1,
                 "grounded_terms": 2,
                 "mentions": "duffel, functional",
@@ -1320,17 +1319,17 @@
             }
           ],
           "overall": {
-            "latency_ms": 513.1,
+            "latency_ms": 524.2,
             "source": "vlm",
-            "words": 29,
+            "words": 26,
             "grounded_terms": 2,
             "sku_id": 1464,
-            "rationale": "This duffel\u2019s clean lines and practical design match the quiet confidence of streetwear\u2014functional without fuss, it works as easily on a commute as it does at your next drop."
+            "rationale": "This duffel\u2019s clean lines and practical design match the quiet confidence of streetwear\u2014functional without fuss, it goes with everything from your daily grind to weekend plans."
           },
           "checks": [
             {
               "name": "Length (words)",
-              "value": 29,
+              "value": 26,
               "target": "8-60",
               "pass": true
             },
@@ -1354,7 +1353,7 @@
             },
             {
               "name": "Latency (s)",
-              "value": 0.5131,
+              "value": 0.5242,
               "target": "< 30",
               "pass": true
             }
@@ -1362,7 +1361,7 @@
           "preview": {
             "image_path": "images/sku_1464.png",
             "title": "Blockhaus Classic Duffel",
-            "rationale": "This duffel\u2019s clean lines and practical design match the quiet confidence of streetwear\u2014functional without fuss, it works as easily on a commute as it does at your next drop."
+            "rationale": "This duffel\u2019s clean lines and practical design match the quiet confidence of streetwear\u2014functional without fuss, it goes with everything from your daily grind to weekend plans."
           },
           "id": "streetwear_rationale",
           "name": "Streetwear shopper",
@@ -1374,20 +1373,20 @@
             {
               "name": "Feed placement",
               "what": "New arrival surfaced by the personalised feed",
-              "ms": 9.19,
+              "ms": 22.1,
               "metrics": {
                 "user_id": 1,
                 "sku_id": 1381,
-                "rank": 7,
+                "rank": 1,
                 "p_buy": 0.4443,
-                "ucb_bonus": 0.0162,
-                "impressions": 120
+                "ucb_bonus": 0.1776,
+                "impressions": 0
               }
             },
             {
               "name": "VLM generation",
               "what": "qwen3-vl-30b-a3b-instruct: image + metadata + shopper style -> 2 sentences",
-              "ms": 587.27,
+              "ms": 566.6,
               "metrics": {
                 "source": "vlm",
                 "model": "qwen3-vl-30b-a3b-instruct"
@@ -1398,7 +1397,7 @@
               "what": "Length, product grounding, tone",
               "ms": null,
               "metrics": {
-                "words": 35,
+                "words": 32,
                 "sentences": 2,
                 "grounded_terms": 5,
                 "mentions": "classic, duffel, minimalist, neutral, striped",
@@ -1416,17 +1415,17 @@
             }
           ],
           "overall": {
-            "latency_ms": 587.3,
+            "latency_ms": 566.6,
             "source": "vlm",
-            "words": 35,
+            "words": 32,
             "grounded_terms": 5,
             "sku_id": 1381,
-            "rationale": "This duffel\u2019s classic silhouette and subtle striped pattern in neutral tones offer understated elegance, perfectly complementing a timeless, minimalist wardrobe. Its clean design ensures it pairs effortlessly with your existing pieces for refined everyday use."
+            "rationale": "This duffel\u2019s classic silhouette and subtle striped pattern in neutral tones offer understated elegance that complements a timeless wardrobe. Its minimalist design ensures it remains versatile for both travel and daily use."
           },
           "checks": [
             {
               "name": "Length (words)",
-              "value": 35,
+              "value": 32,
               "target": "8-60",
               "pass": true
             },
@@ -1450,7 +1449,7 @@
             },
             {
               "name": "Latency (s)",
-              "value": 0.5873,
+              "value": 0.5666,
               "target": "< 30",
               "pass": true
             }
@@ -1458,7 +1457,7 @@
           "preview": {
             "image_path": "images/sku_1381.png",
             "title": "Bellamy Classic Duffel",
-            "rationale": "This duffel\u2019s classic silhouette and subtle striped pattern in neutral tones offer understated elegance, perfectly complementing a timeless, minimalist wardrobe. Its clean design ensures it pairs effortlessly with your existing pieces for refined everyday use."
+            "rationale": "This duffel\u2019s classic silhouette and subtle striped pattern in neutral tones offer understated elegance that complements a timeless wardrobe. Its minimalist design ensures it remains versatile for both travel and daily use."
           },
           "id": "formal_rationale",
           "name": "Classic Formal shopper",
@@ -1466,7 +1465,7 @@
           "n_checks": 5
         }
       ],
-      "elapsed_ms": 1120.6
+      "elapsed_ms": 1123.2
     }
   ]
 }
