@@ -1,0 +1,24 @@
+torch
+# GPU FAISS: `pip install faiss-gpu` on Linux (or conda install -c pytorch faiss-gpu).
+# On Windows no wheel exists -> use faiss-cpu; the code falls back to a torch-CUDA exact searcher.
+faiss-cpu
+transformers
+sentence-transformers
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+matplotlib
+flask
+flask-cors
+flasgger
+streamlit
+plotly
+openai
+pydantic
+pyyaml
+loguru
+pytest
+playwright
+requests

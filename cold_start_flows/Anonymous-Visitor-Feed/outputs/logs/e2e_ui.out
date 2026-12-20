@@ -1,0 +1,18 @@
+2026-12-19 19:57:48.547 INFO    numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-19 19:57:48.547 INFO    numexpr.utils: NumExpr defaulting to 16 threads.
+
+  You can now view your Streamlit app in your browser.
+
+  Network URL: http://192.168.1.92:8511
+  External URL: http://104.15.7.243:8511
+
+2026-12-19 19:57:56.909 Loading faiss with AVX2 support.
+2026-12-19 19:57:56.925 Successfully loaded faiss with AVX2 support.
+2026-12-19 19:57:58.364 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+[32m2026-12-19 19:57:59.750 -05:00[0m | [1mINFO    [0m | [36msrc.pipeline[0m:[36mfeedback[0m:[36m188[0m - [1mbandit_update session=ui-20676c item=2290 arm=16 action=click reward=0.100[0m
+2026-12-19 19:58:00.376 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+[32m2026-12-19 19:58:00.748 -05:00[0m | [1mINFO    [0m | [36msrc.pipeline[0m:[36mfeedback[0m:[36m188[0m - [1mbandit_update session=ui-20676c item=1372 arm=13 action=dwell_10s reward=0.100[0m
+[32m2026-12-19 19:58:03.296 -05:00[0m | [1mINFO    [0m | [36msrc.pipeline[0m:[36mfeedback[0m:[36m188[0m - [1mbandit_update session=ui-20676c item=1034 arm=12 action=add_to_cart reward=0.500[0m
+[32m2026-12-19 19:58:05.832 -05:00[0m | [1mINFO    [0m | [36msrc.pipeline[0m:[36mfeedback[0m:[36m188[0m - [1mbandit_update session=ui-20676c item=746 arm=12 action=purchase reward=0.498[0m
+2026-12-19 19:58:11.254 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_
+2026-12-19 19:58:14.971 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_

@@ -1,0 +1,20 @@
+seed: 42
+device: {prefer_cuda: true, gpu_id: 0, bf16: true}
+paths: {outputs: outputs}
+llm:
+  base_url: http://127.0.0.1:1234/v1
+  model: qwen3-vl-30b-a3b-instruct
+  timeout_s: 20
+  enabled: true
+data: {n_items: 2500, n_sessions: 15000, emb_dim: 64, max_events: 8}
+sasrec: {dim: 64, heads: 2, layers: 2, max_len: 20, dropout: 0.1, epochs: 60, batch_size: 128, lr: 0.002, n_neg: 128}
+bandit:
+  n_clusters: 24
+  ctx_dim: 32
+  alpha0: 0.3
+  ridge: 3.0
+  ts_scale: 0.5
+reward: {bounce: -1.0, engaged_click: 0.1, add_to_cart: 0.5, purchase_margin_mult: 2.0}
+retrieval: {candidates: 50, top_k: 10, above_fold: 6, min_subcats: 3, mmr_lambda: 0.7, bonus_weight: 1.0, temperature: 0.2, cold_boost: 1.2}
+api: {host: 127.0.0.1, port: 5055}
+ui: {port: 8511}

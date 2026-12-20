@@ -1,0 +1,11 @@
+,value
+sasrec_next_item_HR@10,0.06904231625835189
+sasrec_next_item_NDCG@10,0.035845928574457994
+popularity_HR@10,0.0
+hybrid_slate_HR@10,0.0467706013363029
+hybrid_slate_NDCG@10,0.024607700256649788
+catalog_coverage,0.3956
+intra_list_diversity,0.6986064775483911
+mean_subcats_above_fold,5.097995545657016
+pct_slates_ge3_subcats,1.0
+n_eval_sessions,449.0
