@@ -12,6 +12,19 @@ fallback so CI never depends on it).
 
 Everything here was produced by one command: `FRESH=1 ./run_e2e.sh` (exit 0 — 33 tests, 7 screenshots, 35 artifacts + 1,500 images validated).
 
+## Contents
+
+1. [Results at a glance](#results-at-a-glance)
+2. [How it works in one page](#how-it-works-in-one-page)
+3. [Architecture](#architecture): system context, components, offline and online lifecycles
+4. [Stage-by-stage flows](#stage-by-stage-flows): a diagram, inputs, process, outputs and metrics for each of the 7 stages
+5. [End-to-end flows](#end-to-end-flows): five shopper situations, two worked examples each, metrics at every stage
+6. [Model comparison](#model-comparison): every model and policy, compared overall, per flow and per stage
+7. [Metrics reference](#metrics-reference)
+8. [Quick start](#quick-start) · [GPU notes](#gpu-acceleration-notes) · [Latency](#latency-300-requests-rtx-3090-host-ms) · [API](#api) · [Streamlit workbench](#streamlit-workbench)
+9. [Data and evaluation design](#data-and-evaluation-design) · [Limitations](#limitations-and-honest-caveats) · [Repository layout](#repository-layout)
+10. [Presentation and glossary](#presentation-and-glossary)
+
 ## Results at a glance
 
 Held-out sessions: 10,622 events, 4,182 positives (a *positive* = the SKU the shopper switched to **and** whose cart was recovered).
@@ -49,6 +62,353 @@ How to read these honestly:
   A self-normalised IPS estimator using logged propensities is also in `offline_eval_summary.json`, but it needs ≥ 30 supporting events per cell and is noisy for low-overlap policies, so it is not used for the headline.
 * The ranker (`test` AUC 0.861, AUCPR 0.127 vs 0.0125 base rate; ECE 0.0005) predicts P(this candidate is the one chosen *and* recovered | eligible pool) — a small number by construction (≈1 positive per ~80 eligible candidates), well calibrated, and used for ranking, not as a shopper-facing percentage.
 
+## How it works in one page
+
+When a shopper's item is out of stock at their fulfilment node, the engine answers one question: **which in-stock items would this shopper accept instead, and why?**
+
+| Step | What happens | Why it exists |
+|---|---|---|
+| 1. Look up evidence | Count how many times shoppers switched away from this SKU (`N`) | Decides how much to trust behaviour versus appearance |
+| 2. Retrieve candidates | FAISS finds ~300 look-alikes (CLIP image + text); the co-visitation graph adds items real shoppers switched to | Two independent views of "similar" |
+| 3. Fuse | `score = α·graph + (1−α)·content`, `α = N / (N + τ)` | New SKUs lean on content, popular SKUs lean on behaviour |
+| 4. Guard | Same leaf category → hard facets (size, wattage, dietary…) → stock ≥ 2 at the node → price cap | A wrong-size shoe is worse than no suggestion |
+| 5. Re-rank | XGBoost scores `P(accept)` from 11 features | Learns what pure similarity cannot: price, brand, margin, depth of stock |
+| 6. Explain | Computed badges; Qwen3-VL only phrases them (rule fallback otherwise) | Trust without letting a generative model pick items |
+| 7. Learn | Clicks and cart recoveries are logged to `feedback_events.jsonl` | Closes the loop and feeds the live KPIs |
+
+```mermaid
+flowchart LR
+    A([Shopper hits an out-of-stock item]) --> B["Retrieve<br/>graph + CLIP"] --> C["Fuse<br/>alpha(N)"] --> D["Guardrails<br/>facets, stock, price"] --> E["Re-rank<br/>XGBoost P(accept)"] --> F["Explain<br/>badges + Qwen3-VL"] --> G([Top-K in-stock substitutes])
+    G --> H[("Feedback log<br/>click / cart recovery")]
+```
+
+## Architecture
+
+### System context
+
+```mermaid
+flowchart TB
+    subgraph CLIENTS["Clients"]
+      U1["Shopper PDP / cart<br/>(Streamlit Tab 1)"]
+      U2["Merchandiser<br/>(Tabs 2, 3, 4)"]
+      U3["Operator / integrator<br/>(Tab 5, Swagger, curl)"]
+    end
+    subgraph SERVE["Serving layer (Flask + Flasgger, :5000)"]
+      API["/health · /substitute ·<br/>/cold-start/enrich · /feedback · /kpis"]
+      SVC["Service: lazy singleton,<br/>thread lock for live index adds"]
+    end
+    subgraph CORE["Engine (src/models)"]
+      RET["HybridRetriever<br/>alpha-fusion + guardrails"]
+      RNK["SubstitutionRanker<br/>XGBoost (CPU copy per request)"]
+      IDX["VectorIndex<br/>faiss-gpu, faiss-cpu or torch"]
+      GRA["Co-visitation graph<br/>(torch tensors)"]
+      FS["FeatureStore<br/>catalog, inventory, facet rules, badges"]
+    end
+    subgraph EXT["External, optional"]
+      VLM["Qwen3-VL-30B-A3B<br/>LM Studio :1234"]
+    end
+    subgraph ART["outputs/ (artifacts)"]
+      A1[("data/ parquet + PNGs")]
+      A2[("models/ graph, embeddings,<br/>index, ranker")]
+      A3[("metrics/ json + csv")]
+    end
+    U1 --> API
+    U2 --> SVC
+    U3 --> API
+    API --> SVC --> RET
+    RET --> IDX
+    RET --> GRA
+    RET --> FS
+    RET --> RNK
+    SVC -. "facets, rationales" .-> VLM
+    CORE -. loads .-> A2
+    FS -. loads .-> A1
+    SVC -- appends --> A3
+```
+
+### Components
+
+| Component | Module | Responsibility | Runs on | Persisted as |
+|---|---|---|---|---|
+| Synthetic catalogue and logs | `src/data/synthetic_catalog.py` | 1,500 SKUs, 224² PNGs, 5-node inventory, 50,000 switch events with logged propensity | CPU | `catalog.parquet`, `inventory.parquet`, `session_switches.parquet`, `images/` |
+| Feature store | `src/data/feature_store.py` | stock lookup, unit price, hard-facet validator with rejection reason, attribute badges | CPU | loaded from the parquet files |
+| Multimodal encoder | `src/models/multimodal_encoder.py` | open_clip ViT-B-32 image + text towers, joint 512-d embedding, `VectorIndex`, live `add_sku` | CUDA fp16 | `multimodal_embeddings.npy`, `faiss_multimodal.index` |
+| Co-visitation graph | `src/models/covisitation_graph.py` | time-decayed directed pairs, row-normalised transitions, PPMI, `N_i` | CUDA | `covisitation_graph.pt` |
+| Hybrid retriever | `src/models/hybrid_retriever.py` | pool, α-fusion, guardrails in order, rejection audit, per-stage timings | CPU + index | in memory |
+| Re-ranker | `src/models/substitution_ranker.py` | 11 pairwise features, XGBoost `P(accept)`, SHAP, calibration | CUDA train; CPU per request | `substitution_ranker_xgb.json` |
+| VLM client | `src/llm/qwen_vl_client.py` | facet extraction, batched rationales, circuit breaker, rule fallback | external GPU | `vlm_inference.log` |
+| Evaluation | `src/evaluation/` | offline metrics, slices, latency benchmark, five-flow report | CPU/CUDA | `metrics/*.json`, `plots/*.png` |
+| API and UI | `src/api/`, `src/ui/` | Flask + Swagger; six-tab Streamlit workbench | CPU | logs, screenshots |
+
+### Offline lifecycle (`scripts/run_pipeline.py`, about 74 s on an RTX 3090)
+
+```mermaid
+flowchart LR
+    S0["0 env<br/>2.3 s"] --> S1["1 data<br/>12.9 s"] --> S2["2 embeddings + index<br/>8.2 s"] --> S3["3 graph<br/>0.2 s"] --> S4["4 visualisations<br/>12.6 s"] --> S5["5 ranker<br/>6.0 s"] --> S6["6 evaluation + latency<br/>14.1 s"] --> S7["7 flows<br/>13.9 s"] --> S8["8 feedback seed<br/>4.0 s"]
+    S1 -. "split by session" .-> S3
+    S1 -. "split by session" .-> S5
+    S3 -. "train sessions only" .-> S5
+```
+
+Step by step:
+
+1. **env** records Python, torch, CUDA, FAISS, XGBoost and VLM status to `environment.json` and decides the device.
+2. **data** generates the catalogue, inventory and 50,000 switch events, then splits them: warm events by *session* (graph 50 %, ranker-train 20 %, ranker-val 10 %, test 20 %); cold-start SKUs (300, zero graph history) by *source SKU*.
+3. **embeddings** encodes every image and title on the GPU, averages them into one L2-normalised vector and builds the FAISS index.
+4. **graph** builds the co-visitation matrix from the *graph* split only, so evaluation sessions never influence it.
+5. **visualisations** draws the five diagnostic figures (heatmap, embedding map, α curve, network, feature distributions).
+6. **ranker** builds the candidate rows with the 11 features, trains XGBoost on `rank_train`, early-stops on `rank_val`, scores `test`, and writes SHAP, learning-curve and calibration plots.
+7. **evaluation** replays the held-out events through all four policies and writes overall, sliced and latency metrics.
+8. **flows** re-cuts the same events into the five flows and records a metric after every pipeline stage.
+9. **feedback seed** writes simulated clicks and recoveries (`"simulated": true`) so the KPI counters are not empty.
+
+### Online request lifecycle (`POST /api/v1/substitute`, retrieval p50 3.7 ms)
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant A as Flask API
+    participant R as HybridRetriever
+    participant I as FAISS index
+    participant G as Graph
+    participant F as FeatureStore
+    participant X as XGBoost (CPU copy)
+    participant V as Qwen3-VL
+    C->>A: sku_id, node, k, tau, safety_stock_min, price cap
+    A->>R: retrieve(sku, node)
+    R->>I: content top-300 (0.4 ms)
+    R->>G: transition row and N_i (0.1 ms)
+    R->>R: alpha = N / (N + tau); fuse; normalise
+    R->>F: same leaf, hard facets, stock at node, price cap (0.8 ms)
+    F-->>R: eligible set plus a reason for every rejection
+    R->>X: 11 features per candidate (1.2 ms)
+    X-->>R: P(accept)
+    R-->>A: top-K, scores, badges, stage timings
+    opt rationale=true
+      A->>V: one batched call, facts only (about 1.3 s)
+      V-->>A: sentences, or fallback templates
+    end
+    A-->>C: JSON with source = vlm or rule_fallback
+```
+
+1. The API validates the request (400 on bad input) and gets the shared `Service`.
+2. The retriever fetches the content neighbours from FAISS and the graph row for the source SKU; `N` is the number of historical switches.
+3. It computes `α`, min-max normalises both signals over the pool and blends them.
+4. Guardrails run **in a fixed order** and each rejected candidate keeps its first failing reason: wrong leaf, hard-facet mismatch, stock below the safety level at the *shopper's* node, price rise above the cap.
+5. Survivors get 11 features and an XGBoost `P(accept)`; the list is sorted by it.
+6. Badges are computed from data. If `rationale=true`, one batched VLM call phrases the top-K; any number the model adds that is not in the supplied facts causes the rationale to be rejected for the template.
+7. The response carries scores, badges, rationales labelled by source, stage latencies and (optionally) the rejection audit.
+
+### Cold-start enrichment (`POST /api/v1/cold-start/enrich`)
+
+```mermaid
+sequenceDiagram
+    participant UI as Streamlit or client
+    participant API as Flask
+    participant VLM as qwen3-vl
+    participant ENC as CLIP on GPU
+    participant IDX as Live FAISS index
+    participant RT as HybridRetriever
+    UI->>API: title, specs, image (path or base64)
+    API->>VLM: image + title, return JSON facets
+    VLM-->>API: facets (or regex fallback if offline)
+    API->>API: facts in title and specs override visual guesses
+    API->>ENC: embed image + text
+    ENC-->>API: 512-d vector
+    API->>IDX: add_sku (searchable at once, in memory)
+    API->>RT: retrieve, N = 0 so alpha = 0
+    RT-->>API: guardrailed, XGBoost-ranked substitutes
+    API-->>UI: facets, timings (VLM, CLIP, index), substitutes
+```
+
+### The three ideas
+
+1. **α(Nᵢ) routing.** `N_i` is the number of historical OOS switches for the source SKU (graph split only). `α(0) = 0` → 100 % multimodal content; `α → 1` as evidence accumulates. `τ` (default 15), a manual α override, and `safety_stock_min` / `max_price_increase_pct` are all tunable per request.
+   ![alpha](outputs/feature_visualizations/alpha_decay_routing_curve.png)
+2. **Guardrails before ranking.** Same leaf category → hard facets (dietary tags ⊇, size/pack ratio, shoe/jacket size+gender+waterproof ≥, charger wattage ≥ / connector / device, tumbler capacity ±15 % + material, liner dimensions + material) → node stock ≥ `safety_stock_min` → price cap. Every rejected candidate keeps its reason (Tab 2 audit table).
+3. **Honest explanations.** Badges ("Same Size & Fit", "12 % Lower Unit Price", "In Stock at Store #01") are computed from data. The VLM only *phrases* them; its output is rejected if it contains a number that is not in the supplied facts, and every card is labelled **Qwen3-VL** or **rule fallback**.
+
+### Design decisions
+
+| Decision | Alternative rejected | Reason |
+|---|---|---|
+| α = N/(N+τ), one interpretable knob | learned gate per category | explainable, tunable live in Tab 2, and no extra training data needed |
+| Guardrails **before** the ranker | let the ranker learn compatibility | a hard rule is guaranteed; a learned one is probabilistic |
+| VLM phrases, never selects | VLM ranks candidates | selection stays deterministic and auditable |
+| CPU XGBoost copy per request | CUDA predict in workers | CUDA `predict()` off the main thread killed the Flask worker; CPU is also faster for ~80 rows |
+| Train graph and ranker on separate session splits | one shared split | no evaluation leakage |
+
+## Stage-by-stage flows
+
+Each stage lists what goes in, what is done, what comes out and the metric that shows its effect. Numbers are from the held-out test split
+(10,622 events, 4,182 positives) unless stated.
+
+### Stage 1 · Data generation
+
+```mermaid
+flowchart LR
+    A["Seed 42<br/>9 leaf templates"] --> B["1,500 SKUs<br/>facets, price, margin, rating"]
+    B --> C["Repair facets so each SKU has<br/>at least 8 compatible alternatives"]
+    C --> D["Render 224x224 PNGs<br/>5-node inventory 0 / 1 / 2-50"]
+    D --> E["Sample 50,000 switches from compatible,<br/>in-stock candidates + logged propensity"]
+    E --> F[("catalog, inventory,<br/>session_switches, images")]
+```
+
+| | |
+|---|---|
+| Input | seed, leaf templates, brand tiers, colour palettes, latent similarity and acceptance model |
+| Process | create SKUs; guarantee ≥ 8 facet-compatible alternatives; render images; sample switches by a hidden softmax; hold out 300 SKUs (20 %) from the logs as true cold-start |
+| Output | `catalog.parquet`, `inventory.parquet`, `session_switches.parquet`, 1,500 PNGs, `data_summary.json` |
+| Key numbers | 1,500 SKUs · 50,000 events · 39.2 % accepted · 300 cold SKUs · stock: 5,357 healthy / 438 low / 1,705 out-of-stock SKU-node cells |
+| Why it matters | switch targets are compatible and in stock *by construction*, so later "retention" metrics are about 100 % and must be re-measured on real logs |
+
+### Stage 2 · Multimodal embeddings and vector index
+
+```mermaid
+flowchart LR
+    I["SKU image"] --> IE["CLIP image tower<br/>fp16, CUDA"]
+    T["Title + specs"] --> TE["CLIP text tower"]
+    IE --> N1["L2-normalise"]
+    TE --> N2["L2-normalise"]
+    N1 --> J["Joint = normalised mean<br/>512-d"]
+    N2 --> J
+    N1 -. s_visual .-> K[("ranker features")]
+    N2 -. s_text .-> K
+    J --> X[("FAISS index<br/>cosine top-N")]
+```
+
+| | |
+|---|---|
+| Input | product PNG and text of each SKU; `open_clip ViT-B-32 (laion2b_s34b_b79k)` |
+| Process | encode on the GPU, normalise, average, index; keep image-only and text-only vectors for ranker features |
+| Output | `multimodal_embeddings.npy` (1,500×512), `faiss_multimodal.index`, `encoder_meta.json` |
+| Metrics | 8.2 s to encode 1,500 SKUs, 584 MB peak VRAM, FAISS search p50 0.36 ms (`faiss-cpu`) |
+
+### Stage 3 · Directed co-visitation graph
+
+```mermaid
+flowchart LR
+    S["Graph split<br/>23,893 events"] --> P["Pair each OOS SKU with the SKU the shopper<br/>switched to, same leaf, weight exp(-lambda dt)"]
+    P --> M["Dense CUDA matrix 1,500x1,500"]
+    M --> T["Row-normalise<br/>transition probability"]
+    T --> PP["PPMI = max(0, log p_ij / (p_i p_j))"]
+    M --> N["N_i = history count per SKU"]
+    PP --> O[("covisitation_graph.pt")]
+    N --> O
+```
+
+| | |
+|---|---|
+| Input | `graph` split only (never the test split); λ = 0.0023 /s (5-min half-life) |
+| Process | decayed directed pair counts → transition probabilities → PPMI to remove popularity bias |
+| Output | `covisitation_graph.pt`; `N_i` for every SKU |
+| Key numbers | 24,817 decayed pairs · 1,154 SKUs with history · 346 with `N = 0` · median warm `N` = 5 · max 4,137 · built in 0.2 s |
+
+### Stage 4 · Dynamic weighted fusion (α)
+
+```mermaid
+flowchart TB
+    Q(["OOS SKU, N_i"]) --> A{"N_i = 0 ?"}
+    A -- yes --> C["alpha = 0<br/>100 percent content"]
+    A -- no --> B["alpha = N / (N + tau), tau = 15"]
+    B --> L{"alpha"}
+    L -- "above 0.62 (N at least 25)" --> G["graph-led<br/>content breaks ties"]
+    L -- "0.06 to 0.62 (N 1 to 24)" --> H["blend"]
+    C --> F["score = alpha x graph_norm + (1 - alpha) x content_norm"]
+    G --> F
+    H --> F
+```
+
+| N<sub>i</sub> | 0 | 1 | 5 | 15 | 25 | 100 | 1,000 | 4,137 |
+|---|---|---|---|---|---|---|---|---|
+| α | 0.000 | 0.063 | 0.250 | 0.500 | 0.625 | 0.870 | 0.985 | 0.996 |
+
+Both signals are min-max normalised over the surviving pool before blending. `τ` and a manual `alpha_override` are request parameters and Tab 2 sliders.
+
+### Stage 5 · Guardrails
+
+```mermaid
+flowchart LR
+    P["Pool<br/>299 median"] --> L{"Same leaf<br/>category?"}
+    L -- no --> R1["reject different_leaf_category"]
+    L -- yes --> H{"Hard facets<br/>compatible?"}
+    H -- no --> R2["reject size_mismatch, material_mismatch,<br/>waterproof_rating_lower ..."]
+    H -- yes --> S{"Stock at node<br/>at least 2?"}
+    S -- no --> R3["reject insufficient_stock"]
+    S -- yes --> PR{"Price rise<br/>at most 60 percent?"}
+    PR -- no --> R4["reject price_increase_exceeds_cap"]
+    PR -- yes --> OK["Eligible set<br/>14 to 33 median"]
+```
+
+Rules per leaf: milk, coffee, sparkling water: dietary tags ⊇, unit size, pack count. Trail shoes and waterproof jackets: size, gender, waterproof rating ≥. USB-C GaN chargers: wattage ≥, connector, device. Laptop sleeves: compatible device. Insulated tumblers: capacity ±15 %, material. Air-fryer liners: dimensions, material.
+Order matters: a candidate is counted against the first rule it breaks, which is exactly what the Tab 2 audit table shows.
+
+| Stage effect (median over events) | Warm strong | Warm thin | Cold-start | Stock pressure | Not equivalent |
+|---|---|---|---|---|---|
+| Pool → eligible | 299 → 33 | 299 → 17 | 299 → 17 | 299 → 21 | 299 → 14 |
+| Equivalence precision, pool → eligible | 21 % → 100 % | 18 % → 100 % | 16 % → 100 % | 16 % → 100 % | 12 % → 100 % |
+| Targets kept after the price cap | 99.2 % | 98.4 % | 98.2 % | 97.8 % | 98.8 % |
+
+### Stage 6 · XGBoost re-ranker
+
+```mermaid
+flowchart LR
+    E["Eligible candidates"] --> FB["11 pairwise features"]
+    FB --> XG["XGBoost binary:logistic<br/>device=cuda, hist, depth 5, eta 0.06"]
+    XG --> PA["P(accept)"]
+    PA --> RK["Sort descending, top-K"]
+    XG -.-> SH["SHAP + calibration"]
+```
+
+| | |
+|---|---|
+| Input | `s_graph, s_visual, s_text, s_hybrid, alpha_weight, price_ratio, unit_price_ratio, margin_delta, brand_match, rating_delta, stock_depth` |
+| Process | trained on `rank_train` (grouped by source SKU), early-stopped on `rank_val`; best round 161 of 202 |
+| Output | `substitution_ranker_xgb.json`, learning curve, SHAP plot, calibration curve |
+| Quality | test AUC 0.861 · AUCPR 0.127 (base rate 0.0125) · ECE 0.0005 · Brier 0.0115 |
+
+Feature importance (mean absolute SHAP):
+
+| Rank | Feature | mean abs SHAP |
+|---|---|---|
+| 1 | `s_hybrid` | 0.835 |
+| 2 | `s_graph` | 0.438 |
+| 3 | `alpha_weight` | 0.390 |
+| 4 | `price_ratio` | 0.261 |
+| 5 | `unit_price_ratio` | 0.144 |
+| 6 | `s_text` | 0.105 |
+| 7 | `stock_depth` | 0.095 |
+| 8 | `s_visual` | 0.082 |
+| 9 | `margin_delta` | 0.074 |
+| 10 | `rating_delta` | 0.047 |
+| 11 | `brand_match` | 0.043 |
+
+The fusion score (`s_hybrid`) and the graph signal dominate, followed by the evidence weight `alpha_weight` and the price ratio; brand match and rating difference matter least.
+
+### Stage 7 · Explanation and feedback
+
+```mermaid
+flowchart LR
+    T["Top-K substitutes"] --> BG["Computed badges<br/>size, brand, unit price, stock"]
+    BG --> Q{"rationale requested<br/>and VLM online?"}
+    Q -- yes --> V["One batched Qwen3-VL call<br/>facts only"]
+    V --> CK{"numbers all in<br/>the facts?"}
+    CK -- yes --> OKR["rationale, source = vlm"]
+    CK -- no --> TPL
+    Q -- no --> TPL["template rationale<br/>source = rule_fallback"]
+    OKR --> OUT["Response"]
+    TPL --> OUT
+    OUT --> FB[("click / cart_recovery<br/>feedback_events.jsonl")]
+    FB --> K["Live CTR and cart-recovery KPIs"]
+```
+
+| | |
+|---|---|
+| Input | the ranked list and the computed attribute differences |
+| Process | badges from data; one batched VLM call (30 s circuit breaker); numeric grounding check; template fallback |
+| Output | badges, a one-sentence rationale per item, `source` label, `feedback_events.jsonl` |
+| Metrics | rationale batch p50 1.29 s (p95 2.50 s); 0 tests need the VLM |
+
 ## End-to-end flows
 
 `python scripts/run_pipeline.py --only flows` (also part of the full pipeline) writes `outputs/metrics/flow_report.json` and
@@ -66,6 +426,24 @@ for contrast, and the rank every policy gave the shopper's real switches.
 | 5 · Look-alikes that are not equivalent | unguarded content-only AEP@5 ≤ 0.2 — 5,535 events, 2,107 positives | hard facets must catch them |
 
 Populations overlap (a cold-start event can also be under stock pressure).
+
+### How events are routed to flows
+
+```mermaid
+flowchart TB
+    E(["Held-out OOS event"]) --> N{"N_i"}
+    N -- "at least 25" --> F1["Flow 1<br/>warm, strong evidence"]
+    N -- "1 to 24" --> F2["Flow 2<br/>warm, thin evidence"]
+    N -- "0" --> F3["Flow 3<br/>cold-start"]
+    E --> SP{"alternatives out of stock<br/>at the node: top quartile?"}
+    SP -- yes --> F4["Flow 4<br/>stock pressure"]
+    E --> CF{"unguarded content-only<br/>AEP@5 at most 0.2?"}
+    CF -- yes --> F5["Flow 5<br/>look-alikes not equivalent"]
+```
+
+Flows 1–3 partition the events by history; flows 4 and 5 are orthogonal cuts, so one event can belong to a history flow and to flow 4 and/or 5.
+The seven pipeline stages measured in each flow are the ones documented in [Stage-by-stage flows](#stage-by-stage-flows).
+
 
 **Overall metrics per flow** (Recall@5 by policy; Hybrid+XGBoost quality alongside):
 
@@ -124,53 +502,179 @@ How to read this honestly:
 * Per-example numbers come from few events (9–16 positives in several examples) and are illustrative, not statistically meaningful; the flow-level table is the benchmark.
   XGBoost does not win every example (flow 3 example 1 and flow 5 example 2 are slightly lower than the fusion score).
 
-## Architecture
+## Model comparison
 
-```mermaid
-flowchart LR
-    subgraph OFFLINE["Offline pipeline  (scripts/run_pipeline.py)"]
-      D[synthetic_catalog<br/>1,500 SKUs · PNGs · 5 nodes · 50k switches] --> E[multimodal_encoder<br/>open_clip ViT-B-32 fp16 CUDA]
-      D --> G[covisitation_graph<br/>exp-decay pairs · transition · PPMI · torch CUDA]
-      E --> V[feature_visualizer<br/>5 × 300-DPI diagnostics]
-      G --> V
-      E --> R[substitution_ranker<br/>XGBoost device=cuda hist]
-      G --> R
-      R --> M[offline_metrics<br/>Recall/NDCG/MRR/AEP · slices · latency]
-    end
-    subgraph ONLINE["Online serving"]
-      Q([OOS SKU + node]) --> F[FAISS content top-N]
-      Q --> GR[graph row · N_i]
-      F --> H{{"α = N / (N+τ)<br/>score = α·graph + (1-α)·content"}}
-      GR --> H
-      H --> GU[Guardrails: same leaf · hard facets ·<br/>stock ≥ safety_min at node · price cap]
-      GU --> X[XGBoost P(accept)]
-      X --> B[attribute-diff badges]
-      B --> L[qwen3-vl rationale<br/>or rule template]
-      L --> OUT([Top-K substitutes])
-    end
-    ONLINE -. reads .-> OFFLINE
-```
+The system has five learned or served models and four ranking *policies* built from them. All policies rank the same held-out events, so the comparison is like for like.
 
-```mermaid
-sequenceDiagram
-    participant UI as Streamlit
-    participant API as Flask /api/v1
-    participant RT as HybridRetriever
-    participant VLM as qwen3-vl (LM Studio)
-    UI->>API: POST /cold-start/enrich {title, image}
-    API->>VLM: image + title → JSON facets (rules fill/override, fallback if offline)
-    API->>API: CLIP embed on GPU → add to live FAISS index
-    API->>RT: retrieve(new SKU)  (N_i = 0 ⇒ α = 0)
-    RT-->>API: guardrailed, XGBoost-ranked substitutes
-    API-->>UI: facets · latencies (VLM / CLIP / index) · substitutes
-```
+### The models
 
-### The three ideas
+| # | Model | Role | Technology | Trained / fitted on | Runs on |
+|---|---|---|---|---|---|
+| 1 | Co-visitation graph | behavioural similarity and the evidence count `N` | dense CUDA tensors, time-decayed PPMI | `graph` split (50 % of warm sessions) | CUDA |
+| 2 | CLIP ViT-B-32 + FAISS | content similarity from image and text | open_clip `laion2b_s34b_b79k`, fp16 | pretrained, frozen | CUDA (encode), CPU (index) |
+| 3 | α-fusion with guardrails | combine 1 and 2; enforce hard rules | rule: `α = N/(N+τ)`, τ = 15 | no training | CPU |
+| 4 | XGBoost re-ranker | learn `P(accept)` from 11 features | `xgboost 2.1.4`, hist, CUDA | `rank_train`, early-stop on `rank_val` | CUDA train, CPU serve |
+| 5 | Qwen3-VL-30B-A3B | read images for new SKUs; phrase rationales | LM Studio, OpenAI-compatible | pretrained, not fine-tuned | external GPU |
 
-1. **α(Nᵢ) routing.** `N_i` is the number of historical OOS switches for the source SKU (graph split only). `α(0) = 0` → 100 % multimodal content; `α → 1` as evidence accumulates. `τ` (default 15), a manual α override, and `safety_stock_min` / `max_price_increase_pct` are all tunable per request.
-   ![alpha](outputs/feature_visualizations/alpha_decay_routing_curve.png)
-2. **Guardrails before ranking.** Same leaf category → hard facets (dietary tags ⊇, size/pack ratio, shoe/jacket size+gender+waterproof ≥, charger wattage ≥ / connector / device, tumbler capacity ±15 % + material, liner dimensions + material) → node stock ≥ `safety_stock_min` → price cap. Every rejected candidate keeps its reason (Tab 2 audit table).
-3. **Honest explanations.** Badges ("Same Size & Fit", "12 % Lower Unit Price", "In Stock at Store #01") are computed from data. The VLM only *phrases* them; its output is rejected if it contains a number that is not in the supplied facts, and every card is labelled **Qwen3-VL** or **rule fallback**.
+### The four ranking policies
+
+| Policy | Candidate pool | Ranking signal | Facet + price guardrails | Learned | Purpose |
+|---|---|---|---|---|---|
+| **Graph-only** | same leaf, in stock | co-visitation score | no | no | behavioural baseline |
+| **Content-only** | same leaf, in stock | CLIP cosine | no | no | content baseline (works for cold start) |
+| **Hybrid** | same leaf, in stock, facets, price | `α·graph + (1−α)·content` | yes | no | the proposed fusion |
+| **Hybrid + XGBoost** | same as Hybrid | XGBoost `P(accept)` | yes | yes | production configuration |
+
+The baselines deliberately skip the facet and price guardrails: they show what each signal alone would put in front of a shopper.
+Their lower attribute-equivalence precision (graph 0.861, content 0.385) is the price of having no rules. The guarded policies score 1.000 by construction.
+
+### Capability matrix
+
+| Capability | Graph-only | Content-only | Hybrid | Hybrid + XGB |
+|---|---|---|---|---|
+| Uses shopper behaviour | ✔ | ✘ | ✔ | ✔ |
+| Uses image + text content | ✘ | ✔ | ✔ | ✔ |
+| Works with zero history | ✘ | ✔ | ✔ | ✔ |
+| Hard-attribute guardrails | ✘ | ✘ | ✔ | ✔ |
+| Learns price / brand / stock effects | ✘ | ✘ | ✘ | ✔ |
+| Overall Recall@5 | 0.577 | 0.186 | 0.666 | **0.689** |
+| Cold-start Recall@5 | 0.030 | 0.233 | 0.587 | **0.661** |
+| Attribute-equivalence precision@5 | 0.861 | 0.385 | 1.000 | 1.000 |
+
+### Overall comparison
+
+| Policy | R@1 | R@3 | R@5 | R@10 | NDCG@5 | MRR | AEP@5 | CTR@3 | Cart-rec.@3 |
+|---|---|---|---|---|---|---|---|---|---|
+| Graph-only | 0.284 | 0.480 | 0.577 | 0.670 | 0.437 | 0.416 | 0.861 | 0.270 | 0.189 |
+| Content-only | 0.047 | 0.100 | 0.186 | 0.313 | 0.112 | 0.129 | 0.385 | 0.051 | 0.039 |
+| Hybrid | 0.297 | 0.539 | 0.666 | 0.797 | 0.490 | 0.460 | **1.000** | 0.302 | 0.212 |
+| **Hybrid + XGB** | **0.320** | **0.561** | **0.689** | **0.819** | **0.514** | **0.483** | **1.000** | **0.311** | **0.221** |
+
+Hybrid + XGB is +19 % Recall@5 over graph-only, ×3.7 over content-only and +2.3 pt over the fusion score alone. It leads at every K; the gap to graph-only is widest at K = 3–5.
+
+### Comparison across the five flows
+
+Recall@5 by flow (best in bold) and the lift of the production policy over the best single signal:
+
+| Flow | Graph-only | Content-only | Hybrid | Hybrid+XGB | Best single signal | Lift of Hybrid+XGB over it | XGB over Hybrid |
+|---|---|---|---|---|---|---|---|
+| 1 · Warm, strong | 0.691 | 0.171 | 0.688 | **0.697** | 0.691 (graph) | +1% (+0.6 pt) | +0.9 pt |
+| 2 · Warm, thin | 0.586 | 0.199 | 0.652 | **0.685** | 0.586 (graph) | +17% (+9.9 pt) | +3.3 pt |
+| 3 · Cold-start | 0.030 | 0.233 | 0.587 | **0.661** | 0.233 (content) | +183% (+42.8 pt) | +7.4 pt |
+| 4 · Stock pressure | 0.619 | 0.172 | 0.736 | **0.766** | 0.619 (graph) | +24% (+14.7 pt) | +3.0 pt |
+| 5 · Not equivalent | 0.654 | 0.061 | 0.765 | **0.775** | 0.654 (graph) | +18% (+12.0 pt) | +1.0 pt |
+
+![flow metrics](outputs/plots/end_to_end_flow_metrics.png)
+
+**All metrics, all four models, every flow** (best per column in bold):
+
+**1 · Warm, strong** — 6,975 events, 2,636 positives
+
+| Policy | R@1 | R@3 | R@5 | R@10 | NDCG@5 | MRR | AEP@5 | CTR@3 | Cart-rec.@3 |
+|---|---|---|---|---|---|---|---|---|---|
+| Graph-only | **0.336** | 0.572 | 0.691 | 0.809 | 0.521 | 0.491 | 0.990 | 0.313 | 0.216 |
+| Content-only | 0.030 | 0.068 | 0.171 | 0.315 | 0.094 | 0.111 | 0.381 | 0.034 | 0.026 |
+| Hybrid | 0.332 | 0.566 | 0.688 | 0.808 | 0.519 | 0.489 | **1.000** | 0.310 | 0.214 |
+| Hybrid+XGBoost | 0.335 | **0.575** | **0.697** | **0.820** | **0.526** | **0.495** | **1.000** | **0.314** | **0.217** |
+
+**2 · Warm, thin** — 2,315 events, 980 positives
+
+| Policy | R@1 | R@3 | R@5 | R@10 | NDCG@5 | MRR | AEP@5 | CTR@3 | Cart-rec.@3 |
+|---|---|---|---|---|---|---|---|---|---|
+| Graph-only | 0.306 | 0.501 | 0.586 | 0.645 | 0.454 | 0.428 | 0.806 | 0.291 | 0.212 |
+| Content-only | 0.069 | 0.148 | 0.199 | 0.314 | 0.135 | 0.153 | 0.401 | 0.079 | 0.063 |
+| Hybrid | 0.249 | 0.493 | 0.652 | 0.798 | 0.456 | 0.421 | **1.000** | 0.289 | 0.209 |
+| Hybrid+XGBoost | **0.317** | **0.551** | **0.685** | **0.810** | **0.508** | **0.476** | **1.000** | **0.317** | **0.233** |
+
+**3 · Cold-start** — 1,332 events, 566 positives
+
+| Policy | R@1 | R@3 | R@5 | R@10 | NDCG@5 | MRR | AEP@5 | CTR@3 | Cart-rec.@3 |
+|---|---|---|---|---|---|---|---|---|---|
+| Graph-only | 0.004 | 0.016 | 0.030 | 0.065 | 0.017 | 0.041 | 0.283 | 0.011 | 0.007 |
+| Content-only | 0.088 | 0.168 | 0.233 | 0.306 | 0.160 | 0.170 | 0.383 | 0.092 | 0.071 |
+| Hybrid | 0.219 | 0.495 | 0.587 | 0.742 | 0.417 | 0.393 | **1.000** | 0.279 | 0.210 |
+| Hybrid+XGBoost | **0.260** | **0.514** | **0.661** | **0.830** | **0.468** | **0.435** | **1.000** | **0.287** | **0.218** |
+
+**4 · Stock pressure** — 2,709 events, 1,008 positives
+
+| Policy | R@1 | R@3 | R@5 | R@10 | NDCG@5 | MRR | AEP@5 | CTR@3 | Cart-rec.@3 |
+|---|---|---|---|---|---|---|---|---|---|
+| Graph-only | 0.342 | 0.540 | 0.619 | 0.693 | 0.489 | 0.467 | 0.778 | 0.310 | 0.201 |
+| Content-only | 0.049 | 0.115 | 0.172 | 0.252 | 0.110 | 0.126 | 0.386 | 0.061 | 0.043 |
+| Hybrid | 0.349 | 0.610 | 0.736 | 0.858 | 0.554 | 0.517 | **1.000** | 0.349 | 0.227 |
+| Hybrid+XGBoost | **0.379** | **0.652** | **0.766** | **0.878** | **0.586** | **0.548** | **1.000** | **0.363** | **0.243** |
+
+**5 · Not equivalent** — 5,535 events, 2,107 positives
+
+| Policy | R@1 | R@3 | R@5 | R@10 | NDCG@5 | MRR | AEP@5 | CTR@3 | Cart-rec.@3 |
+|---|---|---|---|---|---|---|---|---|---|
+| Graph-only | 0.315 | 0.542 | 0.654 | 0.738 | 0.493 | 0.460 | 0.822 | 0.301 | 0.207 |
+| Content-only | 0.023 | 0.049 | 0.061 | 0.214 | 0.042 | 0.084 | 0.118 | 0.024 | 0.019 |
+| Hybrid | 0.333 | 0.625 | 0.765 | 0.880 | 0.560 | 0.514 | **1.000** | 0.342 | 0.238 |
+| Hybrid+XGBoost | **0.366** | **0.652** | **0.775** | **0.893** | **0.584** | **0.542** | **1.000** | **0.356** | **0.248** |
+
+**Who wins where** (winner and its margin over the runner-up, in points):
+
+| Flow | R@1 | R@5 | NDCG@5 | MRR | CTR@3 | Cart-rec.@3 |
+|---|---|---|---|---|---|---|
+| 1 · Warm, strong | Graph-only (+0.1 pt) | Hybrid+XGBoost (+0.6 pt) | Hybrid+XGBoost (+0.4 pt) | Hybrid+XGBoost (+0.4 pt) | Hybrid+XGBoost (+0.0 pt) | Hybrid+XGBoost (+0.1 pt) |
+| 2 · Warm, thin | Hybrid+XGBoost (+1.1 pt) | Hybrid+XGBoost (+3.3 pt) | Hybrid+XGBoost (+5.2 pt) | Hybrid+XGBoost (+4.8 pt) | Hybrid+XGBoost (+2.7 pt) | Hybrid+XGBoost (+2.1 pt) |
+| 3 · Cold-start | Hybrid+XGBoost (+4.1 pt) | Hybrid+XGBoost (+7.4 pt) | Hybrid+XGBoost (+5.1 pt) | Hybrid+XGBoost (+4.1 pt) | Hybrid+XGBoost (+0.8 pt) | Hybrid+XGBoost (+0.8 pt) |
+| 4 · Stock pressure | Hybrid+XGBoost (+3.0 pt) | Hybrid+XGBoost (+3.0 pt) | Hybrid+XGBoost (+3.3 pt) | Hybrid+XGBoost (+3.1 pt) | Hybrid+XGBoost (+1.4 pt) | Hybrid+XGBoost (+1.6 pt) |
+| 5 · Not equivalent | Hybrid+XGBoost (+3.3 pt) | Hybrid+XGBoost (+1.0 pt) | Hybrid+XGBoost (+2.4 pt) | Hybrid+XGBoost (+2.8 pt) | Hybrid+XGBoost (+1.4 pt) | Hybrid+XGBoost (+1.0 pt) |
+
+### Comparison at each pipeline stage
+
+Stage metrics are about the *candidate set*, not a policy, so they are identical for the four policies up to the guardrails; they diverge at the ranking stage.
+
+| Stage | What changes | Warm strong | Warm thin | Cold-start | Stock pressure | Not equivalent |
+|---|---|---|---|---|---|---|
+| 1 Pool | size · equivalence precision | 299 · 21 % | 299 · 18 % | 299 · 16 % | 299 · 16 % | 299 · 12 % |
+| 2 Leaf + facets | size · equivalence precision | 68 · 100 % | 34 · 100 % | 31 · 100 % | 66 · 100 % | 29 · 100 % |
+| 3 Node stock | size | 40 | 21 | 19 | 34 | 17 |
+| 4 Price cap | size · targets kept | 33 · 99.2 % | 17 · 98.4 % | 17 · 98.2 % | 21 · 97.8 % | 14 · 98.8 % |
+| 5 Fusion ranking | Recall@5 (Hybrid) | 0.688 | 0.652 | 0.587 | 0.736 | 0.765 |
+| 6 XGBoost re-rank | Recall@5 (Hybrid+XGB) | 0.697 | 0.685 | 0.661 | 0.766 | 0.775 |
+| 6 gain | XGB minus fusion | +0.9 pt | +3.3 pt | +7.4 pt | +3.0 pt | +1.0 pt |
+
+### Detailed reading
+
+* **Graph-only** is a strong baseline where history is deep (flow 1: 0.691) and collapses at `N = 0` (0.030). It also puts a hard-attribute violation in about 14 % of its top-5 (AEP 0.861).
+* **Content-only** never wins a flow but is the only unguarded signal that works with no history (0.233). Rendered flat-colour icons carry little visual information, so CLIP alone is weak; in flow 5 it reaches only 0.061 with AEP 0.118.
+* **Hybrid** adds both signals and the guardrails. It equals graph-only in flow 1 (0.688 vs 0.691), so behaviour already carries the signal there, and it improves most where evidence is thin or absent (+6.6 pt in flow 2, +55.7 pt in flow 3 over graph-only).
+* **Hybrid + XGBoost** is best or tied in nearly every cell of the winner table. Its gain over the fusion score is largest where evidence is thinnest (+7.4 pt cold-start) because price, brand and stock features then carry information the missing graph cannot.
+* **Qwen3-VL** is not part of the ranking, so it does not move Recall; it affects *understanding* (cold-start facets) and *trust* (rationales). Its cost is latency (about 1.3 s per batched rationale call versus 3.7 ms for the whole retrieval).
+
+### Strengths and limits
+
+| Model | Strengths | Limits |
+|---|---|---|
+| Graph | real preferences, hard to fake; strongest with deep history | blind at `N = 0`; noisy when `N` is small; popularity-skewed |
+| CLIP + FAISS | works with zero history; understands colour, shape, text | ignores size, wattage and behaviour; weak on flat icons |
+| α-fusion + guardrails | smooth hand-over; explainable; 100 % attribute-equivalent | τ is one global constant, not learned per category |
+| XGBoost | +2.3 pt Recall@5 overall; calibrated (ECE 0.0005) | learns a synthetic acceptance model; real-data gains may differ |
+| Qwen3-VL | zero-shot facets; grounded phrasing; local and private | about 1 s per call, shares the GPU, needs validation (fallback is built in) |
+
+The presentation (`presentation/`) walks through the same comparison slide by slide, including one slide per model.
+
+## Metrics reference
+
+| Metric | Definition | Reading it |
+|---|---|---|
+| **Positive** | held-out event where the shopper switched to a SKU **and** the cart was recovered | the thing a good list should contain |
+| **Recall@K** | share of positives whose switch target is in the top-K | primary quality metric; K = 1, 3, 5, 10 |
+| **NDCG@K** | like Recall but earlier ranks score more (`1/log₂(rank+1)`) | rewards putting the right item first |
+| **MRR** | mean of `1/rank` of the target (0 if not retrieved) | how high the first hit is |
+| **AEP@K** (attribute-equivalence precision) | share of the top-K that satisfy the source's hard facets | safety; guarded policies are 1.000 by construction |
+| **CTR@3 (replay)** | share of events whose clicked SKU is in the top-3 | offline stand-in for click-through |
+| **Cart-recovery@3 (replay)** | share of events whose recovering SKU is in the top-3 | offline stand-in for saved carts |
+| **SNIPS** | self-normalised inverse-propensity estimate using logged propensities | in the JSON, masked below 30 supporting events; not used for headlines |
+| **Target retention** | share of positives still in the candidate set after a stage | catches stages that throw away the right answer |
+| **Equivalence precision** | share of a candidate set that satisfies the hard facets | shows the guardrails doing their job |
+| **AUC / AUCPR / ECE / Brier** | ranker quality and calibration on `test` | 0.861 / 0.127 (base 0.0125) / 0.0005 / 0.0115 |
+| **p50 / p95 / p99 (ms)** | latency percentiles per stage | retrieval p50 3.7 ms, p95 20.9 ms |
+
+Three levels of metrics are reported: **overall** (all events), **flow-level** (five populations, four models each) and **stage-level** (set size, retention and equivalence at every pipeline stage). Overall and flow metrics are in `offline_eval_summary.json` and `flow_report.json`; slices by category, node and history tier are in `offline_eval_slices.csv`.
 
 ## Quick start
 
@@ -355,3 +859,28 @@ src/utils/                    logging_utils · plot_style · io_utils · artifac
 tests/                        test_pipeline.py (33 tests) · verify_e2e_ui.py (Playwright)
 run_e2e.sh · run_e2e.ps1      end-to-end automation
 ```
+
+## Presentation and glossary
+
+`presentation/OOS_Substitution_Engine_Presentation.pptx` is a 113-slide deck: high-level documentation, the detailed end-to-end flow, every model and policy, overall / flow-level / stage-level metrics, ten real-screenshot scenarios told as a story, a 19-part appendix, a table of contents, and a glossary with abbreviations.
+Rebuild it with `cd presentation && python prepare_data.py && node build_deck.js`.
+
+Short glossary (the deck has the full A–Z list):
+
+| Term | Meaning |
+|---|---|
+| **OOS** | out of stock: the shopper's chosen SKU is unavailable at their fulfilment node |
+| **SKU** | stock-keeping unit: one sellable variant (brand, size, pack) |
+| **Substitution** | offering an in-stock equivalent so the purchase can still complete |
+| **Cart recovery** | the shopper accepts a substitute and completes the purchase |
+| **Cold-start SKU** | a new item with no history (`N = 0`) |
+| **Fulfilment node** | the store or warehouse that fills the order; stock is evaluated per node |
+| **Safety stock** | minimum units required at the node (2 here) before an item may be offered |
+| **Hard facet** | a non-negotiable attribute (size, wattage, dietary tag, capacity) a substitute must satisfy |
+| **Leaf category** | the lowest-level product category (for example trail running shoes) |
+| **Co-visitation graph** | directed graph of "shoppers who could not buy X chose Y", time-decayed |
+| **PPMI** | positive pointwise mutual information: association strength with popularity removed |
+| **CLIP** | model that embeds images and text in one vector space |
+| **FAISS** | library for fast nearest-neighbour search over vectors |
+| **α, τ** | weight on behaviour vs content, and the evidence level at which it is 0.5 |
+| **VLM** | vision-language model (Qwen3-VL here) |
