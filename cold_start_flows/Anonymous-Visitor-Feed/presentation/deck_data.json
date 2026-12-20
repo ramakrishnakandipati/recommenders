@@ -1,0 +1,4155 @@
+{
+ "data": {
+  "n_items": 2500,
+  "n_sessions": 15000,
+  "bounce_rate": 0.8016666666666666,
+  "atc_rate": 0.0634,
+  "cvr": 0.015133333333333334,
+  "mean_propensity": 0.10029542193426394
+ },
+ "training": {
+  "train_seconds": 12.0,
+  "best_val_ndcg10": 0.027829503094103404,
+  "history": [
+   {
+    "epoch": 1,
+    "loss": 5.46325403101304,
+    "val_hr10": 0.01284796573875803,
+    "val_ndcg10": 0.009341834188783961
+   },
+   {
+    "epoch": 2,
+    "loss": 4.592713496264289,
+    "val_hr10": 0.019271948608137045,
+    "val_ndcg10": 0.011487280786420345
+   },
+   {
+    "epoch": 3,
+    "loss": 3.827278123182409,
+    "val_hr10": 0.019271948608137045,
+    "val_ndcg10": 0.009732181050792751
+   },
+   {
+    "epoch": 4,
+    "loss": 3.271040635950425,
+    "val_hr10": 0.014989293361884369,
+    "val_ndcg10": 0.008575844815762701
+   },
+   {
+    "epoch": 5,
+    "loss": 2.815156838473152,
+    "val_hr10": 0.019271948608137045,
+    "val_ndcg10": 0.009796681700222498
+   },
+   {
+    "epoch": 6,
+    "loss": 2.4403570539811077,
+    "val_hr10": 0.014989293361884369,
+    "val_ndcg10": 0.00863410063422977
+   },
+   {
+    "epoch": 7,
+    "loss": 2.1299299071816837,
+    "val_hr10": 0.017130620985010708,
+    "val_ndcg10": 0.009463789120986579
+   },
+   {
+    "epoch": 8,
+    "loss": 1.8582522378248327,
+    "val_hr10": 0.023554603854389723,
+    "val_ndcg10": 0.01128602385265669
+   },
+   {
+    "epoch": 9,
+    "loss": 1.6933245869243847,
+    "val_hr10": 0.021413276231263382,
+    "val_ndcg10": 0.011281886498984229
+   },
+   {
+    "epoch": 10,
+    "loss": 1.5231936048058903,
+    "val_hr10": 0.023554603854389723,
+    "val_ndcg10": 0.012117349105932982
+   },
+   {
+    "epoch": 11,
+    "loss": 1.4139089584350586,
+    "val_hr10": 0.023554603854389723,
+    "val_ndcg10": 0.01221214167821586
+   },
+   {
+    "epoch": 12,
+    "loss": 1.3260504848816816,
+    "val_hr10": 0.02569593147751606,
+    "val_ndcg10": 0.012929467113421356
+   },
+   {
+    "epoch": 13,
+    "loss": 1.2433466700946583,
+    "val_hr10": 0.02569593147751606,
+    "val_ndcg10": 0.013024260706768811
+   },
+   {
+    "epoch": 14,
+    "loss": 1.1929178167791927,
+    "val_hr10": 0.029978586723768737,
+    "val_ndcg10": 0.014488740957778832
+   },
+   {
+    "epoch": 15,
+    "loss": 1.1285718398935654,
+    "val_hr10": 0.027837259100642397,
+    "val_ndcg10": 0.014121331290463564
+   },
+   {
+    "epoch": 16,
+    "loss": 1.0746494251139023,
+    "val_hr10": 0.027837259100642397,
+    "val_ndcg10": 0.013697954010401855
+   },
+   {
+    "epoch": 17,
+    "loss": 1.0418571514241837,
+    "val_hr10": 0.032119914346895075,
+    "val_ndcg10": 0.016580116059591223
+   },
+   {
+    "epoch": 18,
+    "loss": 1.0110498035655302,
+    "val_hr10": 0.034261241970021415,
+    "val_ndcg10": 0.016432458889816252
+   },
+   {
+    "epoch": 19,
+    "loss": 0.9799535204382503,
+    "val_hr10": 0.034261241970021415,
+    "val_ndcg10": 0.016708907019147526
+   },
+   {
+    "epoch": 20,
+    "loss": 0.948591435656828,
+    "val_hr10": 0.034261241970021415,
+    "val_ndcg10": 0.016765616945842603
+   },
+   {
+    "epoch": 21,
+    "loss": 0.9310953932649949,
+    "val_hr10": 0.034261241970021415,
+    "val_ndcg10": 0.01644613707091109
+   },
+   {
+    "epoch": 22,
+    "loss": 0.9066647396368139,
+    "val_hr10": 0.03854389721627409,
+    "val_ndcg10": 0.01766323890114239
+   },
+   {
+    "epoch": 23,
+    "loss": 0.8935647992526784,
+    "val_hr10": 0.04068522483940043,
+    "val_ndcg10": 0.01839968989696952
+   },
+   {
+    "epoch": 24,
+    "loss": 0.8829877201248618,
+    "val_hr10": 0.034261241970021415,
+    "val_ndcg10": 0.01596454685709461
+   },
+   {
+    "epoch": 25,
+    "loss": 0.8652582449071547,
+    "val_hr10": 0.03854389721627409,
+    "val_ndcg10": 0.0171269819108526
+   },
+   {
+    "epoch": 26,
+    "loss": 0.8492316077737248,
+    "val_hr10": 0.042826552462526764,
+    "val_ndcg10": 0.018244145003324913
+   },
+   {
+    "epoch": 27,
+    "loss": 0.8460576639455908,
+    "val_hr10": 0.032119914346895075,
+    "val_ndcg10": 0.01549172146162078
+   },
+   {
+    "epoch": 28,
+    "loss": 0.8280689611154444,
+    "val_hr10": 0.03640256959314775,
+    "val_ndcg10": 0.01721926164320756
+   },
+   {
+    "epoch": 29,
+    "loss": 0.8148822644177605,
+    "val_hr10": 0.034261241970021415,
+    "val_ndcg10": 0.016597363882452823
+   },
+   {
+    "epoch": 30,
+    "loss": 0.8015007972717285,
+    "val_hr10": 0.034261241970021415,
+    "val_ndcg10": 0.01724563369914347
+   },
+   {
+    "epoch": 31,
+    "loss": 0.8125494157566744,
+    "val_hr10": 0.042826552462526764,
+    "val_ndcg10": 0.019383681662843367
+   },
+   {
+    "epoch": 32,
+    "loss": 0.7872482608346378,
+    "val_hr10": 0.047109207708779445,
+    "val_ndcg10": 0.020721633633403246
+   },
+   {
+    "epoch": 33,
+    "loss": 0.7856620935832753,
+    "val_hr10": 0.034261241970021415,
+    "val_ndcg10": 0.016301294976179298
+   },
+   {
+    "epoch": 34,
+    "loss": 0.7659858535317814,
+    "val_hr10": 0.03640256959314775,
+    "val_ndcg10": 0.01651060504627432
+   },
+   {
+    "epoch": 35,
+    "loss": 0.7491795280400444,
+    "val_hr10": 0.04068522483940043,
+    "val_ndcg10": 0.016976254399889798
+   },
+   {
+    "epoch": 36,
+    "loss": 0.75359226324979,
+    "val_hr10": 0.042826552462526764,
+    "val_ndcg10": 0.01889681969260761
+   },
+   {
+    "epoch": 37,
+    "loss": 0.7520704584963182,
+    "val_hr10": 0.03854389721627409,
+    "val_ndcg10": 0.016914718921996287
+   },
+   {
+    "epoch": 38,
+    "loss": 0.7326618012259988,
+    "val_hr10": 0.03640256959314775,
+    "val_ndcg10": 0.016934545953983412
+   },
+   {
+    "epoch": 39,
+    "loss": 0.7237407950793996,
+    "val_hr10": 0.03854389721627409,
+    "val_ndcg10": 0.01788638643840651
+   },
+   {
+    "epoch": 40,
+    "loss": 0.7133844880496755,
+    "val_hr10": 0.042826552462526764,
+    "val_ndcg10": 0.019254296443702322
+   },
+   {
+    "epoch": 41,
+    "loss": 0.7111803503597484,
+    "val_hr10": 0.042826552462526764,
+    "val_ndcg10": 0.019418026191008932
+   },
+   {
+    "epoch": 42,
+    "loss": 0.6977926071952371,
+    "val_hr10": 0.042826552462526764,
+    "val_ndcg10": 0.019210353908497974
+   },
+   {
+    "epoch": 43,
+    "loss": 0.6953626555555007,
+    "val_hr10": 0.044967880085653104,
+    "val_ndcg10": 0.019634487797412423
+   },
+   {
+    "epoch": 44,
+    "loss": 0.6880691472221824,
+    "val_hr10": 0.04068522483940043,
+    "val_ndcg10": 0.018972405019102568
+   },
+   {
+    "epoch": 45,
+    "loss": 0.6743632555007935,
+    "val_hr10": 0.05139186295503212,
+    "val_ndcg10": 0.021876541399087845
+   },
+   {
+    "epoch": 46,
+    "loss": 0.6713359566295848,
+    "val_hr10": 0.047109207708779445,
+    "val_ndcg10": 0.022029353923920136
+   },
+   {
+    "epoch": 47,
+    "loss": 0.6656667099279516,
+    "val_hr10": 0.042826552462526764,
+    "val_ndcg10": 0.019960640329365047
+   },
+   {
+    "epoch": 48,
+    "loss": 0.655571509810055,
+    "val_hr10": 0.044967880085653104,
+    "val_ndcg10": 0.020358982127024222
+   },
+   {
+    "epoch": 49,
+    "loss": 0.6544631614404566,
+    "val_hr10": 0.03640256959314775,
+    "val_ndcg10": 0.018521762251598677
+   },
+   {
+    "epoch": 50,
+    "loss": 0.6461032874443952,
+    "val_hr10": 0.03854389721627409,
+    "val_ndcg10": 0.01941276566630002
+   },
+   {
+    "epoch": 51,
+    "loss": 0.6479360461235046,
+    "val_hr10": 0.04068522483940043,
+    "val_ndcg10": 0.018682545206531467
+   },
+   {
+    "epoch": 52,
+    "loss": 0.6336490617078894,
+    "val_hr10": 0.03854389721627409,
+    "val_ndcg10": 0.018528058135790285
+   },
+   {
+    "epoch": 53,
+    "loss": 0.6247232451158411,
+    "val_hr10": 0.034261241970021415,
+    "val_ndcg10": 0.018182272574120466
+   },
+   {
+    "epoch": 54,
+    "loss": 0.6178656500928542,
+    "val_hr10": 0.044967880085653104,
+    "val_ndcg10": 0.02161416047645585
+   },
+   {
+    "epoch": 55,
+    "loss": 0.6114393086994395,
+    "val_hr10": 0.03640256959314775,
+    "val_ndcg10": 0.019748218054434472
+   },
+   {
+    "epoch": 56,
+    "loss": 0.6060958504676819,
+    "val_hr10": 0.047109207708779445,
+    "val_ndcg10": 0.022901334905522285
+   },
+   {
+    "epoch": 57,
+    "loss": 0.6034793362897986,
+    "val_hr10": 0.044967880085653104,
+    "val_ndcg10": 0.021391300879402896
+   },
+   {
+    "epoch": 58,
+    "loss": 0.6002038857516121,
+    "val_hr10": 0.059957173447537475,
+    "val_ndcg10": 0.027829503094103404
+   },
+   {
+    "epoch": 59,
+    "loss": 0.5929228453075185,
+    "val_hr10": 0.047109207708779445,
+    "val_ndcg10": 0.024041610815795637
+   },
+   {
+    "epoch": 60,
+    "loss": 0.5851631515166339,
+    "val_hr10": 0.047109207708779445,
+    "val_ndcg10": 0.02411711241499515
+   }
+  ],
+  "device": "cuda:0",
+  "bandit_warm_start_updates": 10500
+ },
+ "evaluation": {
+  "ranking": {
+   "sasrec_next_item_HR@10": 0.06904231625835189,
+   "sasrec_next_item_NDCG@10": 0.035845928574457994,
+   "popularity_HR@10": 0.0,
+   "hybrid_slate_HR@10": 0.0467706013363029,
+   "hybrid_slate_NDCG@10": 0.024607700256649788,
+   "catalog_coverage": 0.3956,
+   "intra_list_diversity": 0.6986064775483911,
+   "mean_subcats_above_fold": 5.097995545657016,
+   "pct_slates_ge3_subcats": 1.0,
+   "n_eval_sessions": 449
+  },
+  "ope": {
+   "logging_policy": {
+    "bounce_rate": 0.8004444444444444,
+    "cvr": 0.016888888888888887,
+    "mean_reward": -0.7543395555555557,
+    "simulated_true_bounce_rate": 0.8025155555555555
+   },
+   "n_test": 2250,
+   "policies": {
+    "Uniform random": {
+     "bounce_rate": {
+      "IPS": 0.8557210730053019,
+      "DR": 0.8701155179193644,
+      "DM": 0.8640271433422624,
+      "SNIPS": 0.8693191395730818,
+      "ci95": {
+       "IPS": [
+        0.820628930711269,
+        0.892775883233382
+       ],
+       "DR": [
+        0.8542816298884828,
+        0.8843729500867572
+       ],
+       "DM": [
+        0.8628307623338305,
+        0.8650881798344239
+       ]
+      },
+      "ess": 1265.5569952951923
+     },
+     "cvr": {
+      "IPS": 0.012636060644636557,
+      "DR": 0.012413933645249781,
+      "DM": 0.008440992789060513,
+      "SNIPS": 0.01283685737527779,
+      "ci95": {
+       "IPS": [
+        0.007311407407353397,
+        0.018464574014159078
+       ],
+       "DR": [
+        0.007037533940712984,
+        0.018719695746012812
+       ],
+       "DM": [
+        0.008271669349963201,
+        0.008690303615863853
+       ]
+      },
+      "ess": 1265.5569952951923
+     },
+     "mean_reward": {
+      "IPS": -0.826451214387449,
+      "DR": -0.8404421984421457,
+      "DM": -0.8345309015552583,
+      "SNIPS": -0.8395841603704136,
+      "ci95": {
+       "IPS": [
+        -0.8668022245965751,
+        -0.7901287719235944
+       ],
+       "DR": [
+        -0.8601977116158136,
+        -0.8200715521885427
+       ],
+       "DM": [
+        -0.8358099541895926,
+        -0.8331512342695999
+       ]
+      },
+      "ess": 1265.5569952951923
+     },
+     "simulated_true_bounce_rate": 0.8670733333333334
+    },
+    "Global best arm (non-contextual)": {
+     "bounce_rate": {
+      "IPS": 0.7425640366659035,
+      "DR": 0.8117519095094301,
+      "DM": 0.7422334812056222,
+      "SNIPS": 0.8052396050910728,
+      "ci95": {
+       "IPS": [
+        0.6656374410705033,
+        0.8250331891974299
+       ],
+       "DR": [
+        0.7778093965685193,
+        0.8464704633094682
+       ],
+       "DM": [
+        0.7375035369876731,
+        0.7454292946521871
+       ]
+      },
+      "ess": 302.1468132038355
+     },
+     "cvr": {
+      "IPS": 0.008276436366786948,
+      "DR": 0.009340788878952023,
+      "DM": 0.020604078542676246,
+      "SNIPS": 0.008975002858307603,
+      "ci95": {
+       "IPS": [
+        0.003621104675841936,
+        0.013685878514919984
+       ],
+       "DR": [
+        0.004124378884720456,
+        0.015920228346060616
+       ],
+       "DM": [
+        0.01985811772079942,
+        0.021331675590829883
+       ]
+      },
+      "ess": 302.1468132038355
+     },
+     "mean_reward": {
+      "IPS": -0.702540460617373,
+      "DR": -0.769683890643064,
+      "DM": -0.6864065866194071,
+      "SNIPS": -0.7618378687016338,
+      "ci95": {
+       "IPS": [
+        -0.7821828133007225,
+        -0.6263192061527084
+       ],
+       "DR": [
+        -0.8164663304227306,
+        -0.7262103946489189
+       ],
+       "DM": [
+        -0.6903992162574264,
+        -0.6804126197685518
+       ]
+      },
+      "ess": 302.1468132038355
+     },
+     "simulated_true_bounce_rate": 0.7709915455489766
+    },
+    "LinUCB bandit (t=0)": {
+     "bounce_rate": {
+      "IPS": 0.698739701909567,
+      "DR": 0.7372202207301862,
+      "DM": 0.6122344831495017,
+      "SNIPS": 0.7473582162391028,
+      "ci95": {
+       "IPS": [
+        0.6099983419664584,
+        0.8051366570882939
+       ],
+       "DR": [
+        0.6861869387788342,
+        0.7913715257708144
+       ],
+       "DM": [
+        0.6086162961426324,
+        0.6164808904019445
+       ]
+      },
+      "ess": 268.52612496308564
+     },
+     "cvr": {
+      "IPS": 0.025220451535867,
+      "DR": 0.02939323247742418,
+      "DM": 0.028826857314239646,
+      "SNIPS": 0.02697529798446999,
+      "ci95": {
+       "IPS": [
+        0.011223290624146214,
+        0.04598761325095478
+       ],
+       "DR": [
+        0.014021698547784019,
+        0.050586591912604915
+       ],
+       "DM": [
+        0.027920627170404846,
+        0.029764016711416718
+       ]
+      },
+      "ess": 268.52612496308564
+     },
+     "mean_reward": {
+      "IPS": -0.6457851976024132,
+      "DR": -0.675599844893227,
+      "DM": -0.5194083047495064,
+      "SNIPS": -0.6907191219201967,
+      "ci95": {
+       "IPS": [
+        -0.7492461601908811,
+        -0.5518201071525062
+       ],
+       "DR": [
+        -0.7442806318163887,
+        -0.6131353072131422
+       ],
+       "DM": [
+        -0.5252494422366913,
+        -0.5148695417160435
+       ]
+      },
+      "ess": 268.52612496308564
+     },
+     "simulated_true_bounce_rate": 0.7332123497327739
+    },
+    "Thompson sampling (t=0)": {
+     "bounce_rate": {
+      "IPS": 0.7663630933664055,
+      "DR": 0.7716452758745741,
+      "DM": 0.6502807157523592,
+      "SNIPS": 0.774188642137317,
+      "ci95": {
+       "IPS": [
+        0.6826664191328237,
+        0.860799022943293
+       ],
+       "DR": [
+        0.732658497568485,
+        0.8174933923941529
+       ],
+       "DM": [
+        0.6462928925536654,
+        0.6532833112935197
+       ]
+      },
+      "ess": 365.03337214323795
+     },
+     "cvr": {
+      "IPS": 0.02688097417379676,
+      "DR": 0.028899385675152125,
+      "DM": 0.025381545195599896,
+      "SNIPS": 0.027155463350307878,
+      "ci95": {
+       "IPS": [
+        0.013837052910122704,
+        0.04558606108774447
+       ],
+       "DR": [
+        0.013584857768035969,
+        0.046319244421125644
+       ],
+       "DM": [
+        0.024699368043832975,
+        0.02615951465212317
+       ]
+      },
+      "ess": 365.03337214323795
+     },
+     "mean_reward": {
+      "IPS": -0.7152539826607155,
+      "DR": -0.717295910197937,
+      "DM": -0.5676059939068115,
+      "SNIPS": -0.7225576419487861,
+      "ci95": {
+       "IPS": [
+        -0.8115029196356043,
+        -0.6311161418900546
+       ],
+       "DR": [
+        -0.7764863571251179,
+        -0.6675424172486922
+       ],
+       "DM": [
+        -0.5716894504469374,
+        -0.5626687451748491
+       ]
+      },
+      "ess": 365.03337214323795
+     },
+     "simulated_true_bounce_rate": 0.7595176800000001
+    }
+   }
+  },
+  "regret_final": {
+   "LinUCB (alpha decay)": 2131.6239999999234,
+   "Thompson": 2752.882000000085,
+   "Random": 3039.1020000001927
+  },
+  "latency": {
+   "zero_click_bandit": {
+    "context_encode": {
+     "p50": 0.483,
+     "p95": 0.55905,
+     "p99": 1.441219999999998
+    },
+    "bandit": {
+     "p50": 0.85,
+     "p95": 1.1040500000000002,
+     "p99": 2.21709
+    },
+    "sasrec": {
+     "p50": 0.0,
+     "p95": 0.0,
+     "p99": 0.0
+    },
+    "retrieve": {
+     "p50": 0.819,
+     "p95": 0.899,
+     "p99": 0.9520599999999999
+    },
+    "rerank": {
+     "p50": 4.102,
+     "p95": 4.55085,
+     "p99": 4.90022
+    },
+    "total": {
+     "p50": 7.01,
+     "p95": 7.930150000000001,
+     "p99": 8.620739999999998
+    }
+   },
+   "hybrid_sasrec_bandit": {
+    "context_encode": {
+     "p50": 0.536,
+     "p95": 0.6702500000000006,
+     "p99": 1.7147699999999992
+    },
+    "bandit": {
+     "p50": 0.976,
+     "p95": 1.20405,
+     "p99": 2.7233699999999987
+    },
+    "sasrec": {
+     "p50": 3.0315,
+     "p95": 4.732900000000001,
+     "p99": 5.912439999999997
+    },
+    "retrieve": {
+     "p50": 0.434,
+     "p95": 0.5323000000000001,
+     "p99": 0.7946799999999958
+    },
+    "rerank": {
+     "p50": 4.148,
+     "p95": 4.671,
+     "p99": 5.046289999999997
+    },
+    "total": {
+     "p50": 9.968,
+     "p95": 12.6083,
+     "p99": 13.607049999999996
+    }
+   },
+   "meets_30ms_p99": true
+  },
+  "gpu": {
+   "cuda": true,
+   "device": "cuda:0",
+   "name": "NVIDIA GeForce RTX 3090",
+   "total_mem_mb": 24575,
+   "allocated_mb": 10.5,
+   "reserved_mb": 46.0,
+   "torch": "2.8.0+cu128"
+  },
+  "index_backend": "torch-cuda-exact"
+ },
+ "ope": {
+  "logging_policy": {
+   "bounce_rate": 0.8004444444444444,
+   "cvr": 0.016888888888888887,
+   "mean_reward": -0.7543395555555557,
+   "simulated_true_bounce_rate": 0.8025155555555555
+  },
+  "n_test": 2250,
+  "policies": {
+   "Uniform random": {
+    "bounce_rate": {
+     "IPS": 0.8557210730053019,
+     "DR": 0.8701155179193644,
+     "DM": 0.8640271433422624,
+     "SNIPS": 0.8693191395730818,
+     "ci95": {
+      "IPS": [
+       0.820628930711269,
+       0.892775883233382
+      ],
+      "DR": [
+       0.8542816298884828,
+       0.8843729500867572
+      ],
+      "DM": [
+       0.8628307623338305,
+       0.8650881798344239
+      ]
+     },
+     "ess": 1265.5569952951923
+    },
+    "cvr": {
+     "IPS": 0.012636060644636557,
+     "DR": 0.012413933645249781,
+     "DM": 0.008440992789060513,
+     "SNIPS": 0.01283685737527779,
+     "ci95": {
+      "IPS": [
+       0.007311407407353397,
+       0.018464574014159078
+      ],
+      "DR": [
+       0.007037533940712984,
+       0.018719695746012812
+      ],
+      "DM": [
+       0.008271669349963201,
+       0.008690303615863853
+      ]
+     },
+     "ess": 1265.5569952951923
+    },
+    "mean_reward": {
+     "IPS": -0.826451214387449,
+     "DR": -0.8404421984421457,
+     "DM": -0.8345309015552583,
+     "SNIPS": -0.8395841603704136,
+     "ci95": {
+      "IPS": [
+       -0.8668022245965751,
+       -0.7901287719235944
+      ],
+      "DR": [
+       -0.8601977116158136,
+       -0.8200715521885427
+      ],
+      "DM": [
+       -0.8358099541895926,
+       -0.8331512342695999
+      ]
+     },
+     "ess": 1265.5569952951923
+    },
+    "simulated_true_bounce_rate": 0.8670733333333334
+   },
+   "Global best arm (non-contextual)": {
+    "bounce_rate": {
+     "IPS": 0.7425640366659035,
+     "DR": 0.8117519095094301,
+     "DM": 0.7422334812056222,
+     "SNIPS": 0.8052396050910728,
+     "ci95": {
+      "IPS": [
+       0.6656374410705033,
+       0.8250331891974299
+      ],
+      "DR": [
+       0.7778093965685193,
+       0.8464704633094682
+      ],
+      "DM": [
+       0.7375035369876731,
+       0.7454292946521871
+      ]
+     },
+     "ess": 302.1468132038355
+    },
+    "cvr": {
+     "IPS": 0.008276436366786948,
+     "DR": 0.009340788878952023,
+     "DM": 0.020604078542676246,
+     "SNIPS": 0.008975002858307603,
+     "ci95": {
+      "IPS": [
+       0.003621104675841936,
+       0.013685878514919984
+      ],
+      "DR": [
+       0.004124378884720456,
+       0.015920228346060616
+      ],
+      "DM": [
+       0.01985811772079942,
+       0.021331675590829883
+      ]
+     },
+     "ess": 302.1468132038355
+    },
+    "mean_reward": {
+     "IPS": -0.702540460617373,
+     "DR": -0.769683890643064,
+     "DM": -0.6864065866194071,
+     "SNIPS": -0.7618378687016338,
+     "ci95": {
+      "IPS": [
+       -0.7821828133007225,
+       -0.6263192061527084
+      ],
+      "DR": [
+       -0.8164663304227306,
+       -0.7262103946489189
+      ],
+      "DM": [
+       -0.6903992162574264,
+       -0.6804126197685518
+      ]
+     },
+     "ess": 302.1468132038355
+    },
+    "simulated_true_bounce_rate": 0.7709915455489766
+   },
+   "LinUCB bandit (t=0)": {
+    "bounce_rate": {
+     "IPS": 0.698739701909567,
+     "DR": 0.7372202207301862,
+     "DM": 0.6122344831495017,
+     "SNIPS": 0.7473582162391028,
+     "ci95": {
+      "IPS": [
+       0.6099983419664584,
+       0.8051366570882939
+      ],
+      "DR": [
+       0.6861869387788342,
+       0.7913715257708144
+      ],
+      "DM": [
+       0.6086162961426324,
+       0.6164808904019445
+      ]
+     },
+     "ess": 268.52612496308564
+    },
+    "cvr": {
+     "IPS": 0.025220451535867,
+     "DR": 0.02939323247742418,
+     "DM": 0.028826857314239646,
+     "SNIPS": 0.02697529798446999,
+     "ci95": {
+      "IPS": [
+       0.011223290624146214,
+       0.04598761325095478
+      ],
+      "DR": [
+       0.014021698547784019,
+       0.050586591912604915
+      ],
+      "DM": [
+       0.027920627170404846,
+       0.029764016711416718
+      ]
+     },
+     "ess": 268.52612496308564
+    },
+    "mean_reward": {
+     "IPS": -0.6457851976024132,
+     "DR": -0.675599844893227,
+     "DM": -0.5194083047495064,
+     "SNIPS": -0.6907191219201967,
+     "ci95": {
+      "IPS": [
+       -0.7492461601908811,
+       -0.5518201071525062
+      ],
+      "DR": [
+       -0.7442806318163887,
+       -0.6131353072131422
+      ],
+      "DM": [
+       -0.5252494422366913,
+       -0.5148695417160435
+      ]
+     },
+     "ess": 268.52612496308564
+    },
+    "simulated_true_bounce_rate": 0.7332123497327739
+   },
+   "Thompson sampling (t=0)": {
+    "bounce_rate": {
+     "IPS": 0.7663630933664055,
+     "DR": 0.7716452758745741,
+     "DM": 0.6502807157523592,
+     "SNIPS": 0.774188642137317,
+     "ci95": {
+      "IPS": [
+       0.6826664191328237,
+       0.860799022943293
+      ],
+      "DR": [
+       0.732658497568485,
+       0.8174933923941529
+      ],
+      "DM": [
+       0.6462928925536654,
+       0.6532833112935197
+      ]
+     },
+     "ess": 365.03337214323795
+    },
+    "cvr": {
+     "IPS": 0.02688097417379676,
+     "DR": 0.028899385675152125,
+     "DM": 0.025381545195599896,
+     "SNIPS": 0.027155463350307878,
+     "ci95": {
+      "IPS": [
+       0.013837052910122704,
+       0.04558606108774447
+      ],
+      "DR": [
+       0.013584857768035969,
+       0.046319244421125644
+      ],
+      "DM": [
+       0.024699368043832975,
+       0.02615951465212317
+      ]
+     },
+     "ess": 365.03337214323795
+    },
+    "mean_reward": {
+     "IPS": -0.7152539826607155,
+     "DR": -0.717295910197937,
+     "DM": -0.5676059939068115,
+     "SNIPS": -0.7225576419487861,
+     "ci95": {
+      "IPS": [
+       -0.8115029196356043,
+       -0.6311161418900546
+      ],
+      "DR": [
+       -0.7764863571251179,
+       -0.6675424172486922
+      ],
+      "DM": [
+       -0.5716894504469374,
+       -0.5626687451748491
+      ]
+     },
+     "ess": 365.03337214323795
+    },
+    "simulated_true_bounce_rate": 0.7595176800000001
+   }
+  }
+ },
+ "flows": {
+  "flows": [
+   {
+    "id": "F1",
+    "title": "Zero-click landing (t=0 bandit)",
+    "description": "No history at all. The contextual bandit picks the slate from arrival context only; the visitor then clicks the best-matching item.",
+    "examples": [
+     {
+      "flow_id": "F1",
+      "example": "TikTok / iOS / 9pm",
+      "context": {
+       "utm_source": "tiktok",
+       "utm_campaign": "influencer_drop",
+       "referrer": "tiktok.com",
+       "device_os": "ios",
+       "geo_region": "us-west",
+       "hour_of_day": 21
+      },
+      "ingest": null,
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": null,
+        "cat_match": 0.2,
+        "first_match_rank": 4,
+        "above_fold_match": 0.3333333333333333,
+        "subcats_above_fold": 5,
+        "ild": 0.7212,
+        "n_explore": 2,
+        "n_exploit": 8,
+        "mean_propensity": 0.08283,
+        "cold_rank": null,
+        "lat_context_encode": 0.261,
+        "lat_bandit": 0.802,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 0.773,
+        "lat_rerank": 4.237,
+        "lat_total": 6.867,
+        "stage": 0,
+        "target": "Beauty",
+        "action": "click",
+        "picked_item": 121,
+        "picked_name": "Serums #120",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10501
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": null,
+        "cat_match": 1.0,
+        "first_match_rank": 1,
+        "above_fold_match": 1.0,
+        "subcats_above_fold": 5,
+        "ild": 0.5842,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.09999,
+        "cold_rank": null,
+        "lat_context_encode": 0.128,
+        "lat_bandit": 0.789,
+        "lat_sasrec": 2.85,
+        "lat_retrieve": 0.315,
+        "lat_rerank": 4.13,
+        "lat_total": 8.918,
+        "stage": 1,
+        "target": "Beauty",
+        "action": "(end)",
+        "picked_item": null,
+        "picked_name": "",
+        "picked_source": "",
+        "reward": 0.0,
+        "bandit_updates": 10501
+       }
+      ],
+      "overall": {
+       "n_stages": 2,
+       "n_actions": 1,
+       "outcome": "engaged_click",
+       "total_shaped_reward": 0.1,
+       "margin_won": 0.0,
+       "match_metric": "cat_match",
+       "sub_match_t0": null,
+       "sub_match_final": null,
+       "match_t0": 0.2,
+       "match_final": 1.0,
+       "match_lift": 0.8,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 0,
+       "min_subcats_above_fold": 5,
+       "explore_share_t0": 0.2,
+       "explore_share_final": 0.0,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.2121,
+       "latency_mean_ms": 7.89,
+       "latency_max_ms": 8.92,
+       "latency_sum_ms": 15.79,
+       "feed_pick_rate": 1.0,
+       "shift_recovery_actions": null,
+       "cold_first_stage": null,
+       "cold_best_rank": null,
+       "cold_converted": false,
+       "random_baseline_match": 0.125,
+       "likely_category": "Beauty"
+      }
+     },
+     {
+      "flow_id": "F1",
+      "example": "Google / Windows / 10am",
+      "context": {
+       "utm_source": "google",
+       "utm_campaign": "brand_search",
+       "referrer": "google.com",
+       "device_os": "windows",
+       "geo_region": "us-east",
+       "hour_of_day": 10
+      },
+      "ingest": null,
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": null,
+        "cat_match": 0.1,
+        "first_match_rank": 9,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.8645,
+        "n_explore": 2,
+        "n_exploit": 8,
+        "mean_propensity": 0.04312,
+        "cold_rank": null,
+        "lat_context_encode": 0.173,
+        "lat_bandit": 0.734,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 0.79,
+        "lat_rerank": 4.088,
+        "lat_total": 6.504,
+        "stage": 0,
+        "target": "Toys & Games",
+        "action": "click",
+        "picked_item": 999,
+        "picked_name": "Brick Sets #998",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10502
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": null,
+        "cat_match": 1.0,
+        "first_match_rank": 1,
+        "above_fold_match": 1.0,
+        "subcats_above_fold": 5,
+        "ild": 0.6076,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.085,
+        "lat_bandit": 0.636,
+        "lat_sasrec": 2.6,
+        "lat_retrieve": 0.329,
+        "lat_rerank": 4.113,
+        "lat_total": 8.477,
+        "stage": 1,
+        "target": "Toys & Games",
+        "action": "(end)",
+        "picked_item": null,
+        "picked_name": "",
+        "picked_source": "",
+        "reward": 0.0,
+        "bandit_updates": 10502
+       }
+      ],
+      "overall": {
+       "n_stages": 2,
+       "n_actions": 1,
+       "outcome": "engaged_click",
+       "total_shaped_reward": 0.1,
+       "margin_won": 0.0,
+       "match_metric": "cat_match",
+       "sub_match_t0": null,
+       "sub_match_final": null,
+       "match_t0": 0.1,
+       "match_final": 1.0,
+       "match_lift": 0.9,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 1,
+       "min_subcats_above_fold": 5,
+       "explore_share_t0": 0.2,
+       "explore_share_final": 0.1,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.2121,
+       "latency_mean_ms": 7.49,
+       "latency_max_ms": 8.48,
+       "latency_sum_ms": 14.98,
+       "feed_pick_rate": 1.0,
+       "shift_recovery_actions": null,
+       "cold_first_stage": null,
+       "cold_best_rank": null,
+       "cold_converted": false,
+       "random_baseline_match": 0.125,
+       "likely_category": "Toys & Games"
+      }
+     }
+    ],
+    "aggregate": {
+     "total_shaped_reward": 0.1,
+     "match_t0": 0.15,
+     "match_final": 1.0,
+     "match_lift": 0.85,
+     "latency_mean_ms": 7.69,
+     "min_subcats_above_fold": 5.0
+    }
+   },
+   {
+    "id": "F2",
+    "title": "Intent lock-in (t=0 -> SASRec hybrid hand-off)",
+    "description": "Visitor has a specific interest. Each interaction should move the feed from bandit exploration to SASRec intent lock-in.",
+    "examples": [
+     {
+      "flow_id": "F2",
+      "example": "Trail shoes (Google / Windows)",
+      "context": {
+       "utm_source": "google",
+       "utm_campaign": "brand_search",
+       "referrer": "google.com",
+       "device_os": "windows",
+       "geo_region": "us-east",
+       "hour_of_day": 10
+      },
+      "ingest": null,
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": 0.0,
+        "cat_match": 0.0,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.8645,
+        "n_explore": 3,
+        "n_exploit": 7,
+        "mean_propensity": 0.04308,
+        "cold_rank": null,
+        "lat_context_encode": 0.183,
+        "lat_bandit": 0.771,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 0.835,
+        "lat_rerank": 4.094,
+        "lat_total": 6.588,
+        "stage": 0,
+        "target": "Trail Shoes",
+        "action": "click",
+        "picked_item": 2312,
+        "picked_name": "Trail Shoes #2311",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10503
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": 0.0,
+        "cat_match": 0.1,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.9627,
+        "n_explore": 2,
+        "n_exploit": 8,
+        "mean_propensity": 0.09957,
+        "cold_rank": null,
+        "lat_context_encode": 0.11,
+        "lat_bandit": 0.733,
+        "lat_sasrec": 3.136,
+        "lat_retrieve": 0.349,
+        "lat_rerank": 4.192,
+        "lat_total": 9.252,
+        "stage": 1,
+        "target": "Trail Shoes",
+        "action": "dwell_10s",
+        "picked_item": 1256,
+        "picked_name": "Trail Shoes #1255",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10504
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 2,
+        "alpha": 0.1732,
+        "sub_match": 0.0,
+        "cat_match": 0.0,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.9349,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.103,
+        "lat_bandit": 0.729,
+        "lat_sasrec": 2.821,
+        "lat_retrieve": 0.317,
+        "lat_rerank": 4.154,
+        "lat_total": 8.869,
+        "stage": 2,
+        "target": "Trail Shoes",
+        "action": "dwell_10s",
+        "picked_item": 2168,
+        "picked_name": "Trail Shoes #2167",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10505
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 3,
+        "alpha": 0.15,
+        "sub_match": 0.1,
+        "cat_match": 0.3,
+        "first_match_rank": 4,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.9593,
+        "n_explore": 2,
+        "n_exploit": 8,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.127,
+        "lat_bandit": 0.821,
+        "lat_sasrec": 3.214,
+        "lat_retrieve": 0.363,
+        "lat_rerank": 4.146,
+        "lat_total": 9.469,
+        "stage": 3,
+        "target": "Trail Shoes",
+        "action": "add_to_cart",
+        "picked_item": 440,
+        "picked_name": "Trail Shoes #439",
+        "picked_source": "feed",
+        "reward": 0.5,
+        "bandit_updates": 10506
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 4,
+        "alpha": 0.1342,
+        "sub_match": 0.0,
+        "cat_match": 0.1,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.9598,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.09976,
+        "cold_rank": null,
+        "lat_context_encode": 0.105,
+        "lat_bandit": 0.767,
+        "lat_sasrec": 4.16,
+        "lat_retrieve": 0.391,
+        "lat_rerank": 4.458,
+        "lat_total": 10.717,
+        "stage": 4,
+        "target": "Trail Shoes",
+        "action": "(end)",
+        "picked_item": null,
+        "picked_name": "",
+        "picked_source": "",
+        "reward": 0.0,
+        "bandit_updates": 10506
+       }
+      ],
+      "overall": {
+       "n_stages": 5,
+       "n_actions": 4,
+       "outcome": "add_to_cart",
+       "total_shaped_reward": 0.8,
+       "margin_won": 0.0,
+       "match_metric": "cat_match",
+       "sub_match_t0": 0.0,
+       "sub_match_final": 0.0,
+       "match_t0": 0.0,
+       "match_final": 0.1,
+       "match_lift": 0.1,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 3,
+       "min_subcats_above_fold": 6,
+       "explore_share_t0": 0.3,
+       "explore_share_final": 0.1,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.1342,
+       "latency_mean_ms": 8.98,
+       "latency_max_ms": 10.72,
+       "latency_sum_ms": 44.89,
+       "feed_pick_rate": 0.25,
+       "shift_recovery_actions": null,
+       "cold_first_stage": null,
+       "cold_best_rank": null,
+       "cold_converted": false,
+       "random_baseline_match": 0.125
+      }
+     },
+     {
+      "flow_id": "F2",
+      "example": "Serums (Instagram / iOS)",
+      "context": {
+       "utm_source": "instagram",
+       "utm_campaign": "influencer_drop",
+       "referrer": "instagram.com",
+       "device_os": "ios",
+       "geo_region": "us-west",
+       "hour_of_day": 20
+      },
+      "ingest": null,
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": 0.3,
+        "cat_match": 0.8,
+        "first_match_rank": 2,
+        "above_fold_match": 0.3333333333333333,
+        "subcats_above_fold": 5,
+        "ild": 0.7378,
+        "n_explore": 3,
+        "n_exploit": 7,
+        "mean_propensity": 0.05095,
+        "cold_rank": null,
+        "lat_context_encode": 0.261,
+        "lat_bandit": 0.798,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 0.782,
+        "lat_rerank": 4.1,
+        "lat_total": 6.754,
+        "stage": 0,
+        "target": "Serums",
+        "action": "click",
+        "picked_item": 121,
+        "picked_name": "Serums #120",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10507
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": 0.3,
+        "cat_match": 1.0,
+        "first_match_rank": 2,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 5,
+        "ild": 0.5842,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.09999,
+        "cold_rank": null,
+        "lat_context_encode": 0.099,
+        "lat_bandit": 1.198,
+        "lat_sasrec": 2.975,
+        "lat_retrieve": 0.348,
+        "lat_rerank": 4.287,
+        "lat_total": 9.625,
+        "stage": 1,
+        "target": "Serums",
+        "action": "dwell_10s",
+        "picked_item": 841,
+        "picked_name": "Serums #840",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10508
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 2,
+        "alpha": 0.1732,
+        "sub_match": 0.3,
+        "cat_match": 1.0,
+        "first_match_rank": 1,
+        "above_fold_match": 0.3333333333333333,
+        "subcats_above_fold": 4,
+        "ild": 0.5383,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.09999,
+        "cold_rank": null,
+        "lat_context_encode": 0.093,
+        "lat_bandit": 0.69,
+        "lat_sasrec": 3.083,
+        "lat_retrieve": 0.397,
+        "lat_rerank": 4.18,
+        "lat_total": 9.217,
+        "stage": 2,
+        "target": "Serums",
+        "action": "click",
+        "picked_item": 2089,
+        "picked_name": "Serums #2088",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10509
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 3,
+        "alpha": 0.15,
+        "sub_match": 0.2,
+        "cat_match": 1.0,
+        "first_match_rank": 3,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 5,
+        "ild": 0.6008,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.09983,
+        "cold_rank": null,
+        "lat_context_encode": 0.133,
+        "lat_bandit": 0.849,
+        "lat_sasrec": 3.22,
+        "lat_retrieve": 0.343,
+        "lat_rerank": 4.347,
+        "lat_total": 9.632,
+        "stage": 3,
+        "target": "Serums",
+        "action": "add_to_cart",
+        "picked_item": 2425,
+        "picked_name": "Serums #2424",
+        "picked_source": "feed",
+        "reward": 0.5,
+        "bandit_updates": 10510
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 4,
+        "alpha": 0.1342,
+        "sub_match": 0.3,
+        "cat_match": 1.0,
+        "first_match_rank": 1,
+        "above_fold_match": 0.5,
+        "subcats_above_fold": 4,
+        "ild": 0.5729,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.083,
+        "lat_bandit": 0.719,
+        "lat_sasrec": 2.748,
+        "lat_retrieve": 0.313,
+        "lat_rerank": 4.193,
+        "lat_total": 8.846,
+        "stage": 4,
+        "target": "Serums",
+        "action": "(end)",
+        "picked_item": null,
+        "picked_name": "",
+        "picked_source": "",
+        "reward": 0.0,
+        "bandit_updates": 10510
+       }
+      ],
+      "overall": {
+       "n_stages": 5,
+       "n_actions": 4,
+       "outcome": "add_to_cart",
+       "total_shaped_reward": 0.8,
+       "margin_won": 0.0,
+       "match_metric": "cat_match",
+       "sub_match_t0": 0.3,
+       "sub_match_final": 0.3,
+       "match_t0": 0.8,
+       "match_final": 1.0,
+       "match_lift": 0.2,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 0,
+       "min_subcats_above_fold": 4,
+       "explore_share_t0": 0.3,
+       "explore_share_final": 0.0,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.1342,
+       "latency_mean_ms": 8.81,
+       "latency_max_ms": 9.63,
+       "latency_sum_ms": 44.07,
+       "feed_pick_rate": 1.0,
+       "shift_recovery_actions": null,
+       "cold_first_stage": null,
+       "cold_best_rank": null,
+       "cold_converted": false,
+       "random_baseline_match": 0.125
+      }
+     }
+    ],
+    "aggregate": {
+     "total_shaped_reward": 0.8,
+     "match_t0": 0.4,
+     "match_final": 0.55,
+     "match_lift": 0.15,
+     "latency_mean_ms": 8.895,
+     "min_subcats_above_fold": 5.0
+    }
+   },
+   {
+    "id": "F3",
+    "title": "Cart -> purchase conversion & reward shaping",
+    "description": "Full funnel with the shaped rewards (click +0.1, ATC +0.5, purchase 2 x margin, bounce -1). Example B abandons the cart.",
+    "examples": [
+     {
+      "flow_id": "F3",
+      "example": "Earbuds: purchase",
+      "context": {
+       "utm_source": "google",
+       "utm_campaign": "brand_search",
+       "referrer": "google.com",
+       "device_os": "android",
+       "geo_region": "uk",
+       "hour_of_day": 13
+      },
+      "ingest": null,
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": 0.1,
+        "cat_match": 0.3,
+        "first_match_rank": 6,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 4,
+        "ild": 0.6006,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.08737,
+        "cold_rank": null,
+        "lat_context_encode": 0.24,
+        "lat_bandit": 0.887,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 0.803,
+        "lat_rerank": 4.169,
+        "lat_total": 6.846,
+        "stage": 0,
+        "target": "Earbuds",
+        "action": "click",
+        "picked_item": 1357,
+        "picked_name": "Earbuds #1356",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10511
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": 0.1,
+        "cat_match": 0.5,
+        "first_match_rank": 5,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.9008,
+        "n_explore": 3,
+        "n_exploit": 7,
+        "mean_propensity": 0.09899,
+        "cold_rank": null,
+        "lat_context_encode": 0.08,
+        "lat_bandit": 0.692,
+        "lat_sasrec": 2.684,
+        "lat_retrieve": 0.309,
+        "lat_rerank": 4.098,
+        "lat_total": 8.554,
+        "stage": 1,
+        "target": "Earbuds",
+        "action": "dwell_10s",
+        "picked_item": 1981,
+        "picked_name": "Earbuds #1980",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10512
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 2,
+        "alpha": 0.1732,
+        "sub_match": 0.2,
+        "cat_match": 0.7,
+        "first_match_rank": 1,
+        "above_fold_match": 0.3333333333333333,
+        "subcats_above_fold": 5,
+        "ild": 0.8415,
+        "n_explore": 2,
+        "n_exploit": 8,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.087,
+        "lat_bandit": 0.925,
+        "lat_sasrec": 3.055,
+        "lat_retrieve": 0.321,
+        "lat_rerank": 4.381,
+        "lat_total": 9.514,
+        "stage": 2,
+        "target": "Earbuds",
+        "action": "add_to_cart",
+        "picked_item": 733,
+        "picked_name": "Earbuds #732",
+        "picked_source": "feed",
+        "reward": 0.5,
+        "bandit_updates": 10513
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 3,
+        "alpha": 0.15,
+        "sub_match": 0.3,
+        "cat_match": 0.7,
+        "first_match_rank": 1,
+        "above_fold_match": 0.3333333333333333,
+        "subcats_above_fold": 5,
+        "ild": 0.7851,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.124,
+        "lat_bandit": 0.744,
+        "lat_sasrec": 3.049,
+        "lat_retrieve": 0.322,
+        "lat_rerank": 4.228,
+        "lat_total": 9.185,
+        "stage": 3,
+        "target": "Earbuds",
+        "action": "purchase",
+        "picked_item": 1213,
+        "picked_name": "Earbuds #1212",
+        "picked_source": "feed",
+        "reward": 0.696,
+        "bandit_updates": 10514
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 4,
+        "alpha": 0.1342,
+        "sub_match": 0.2,
+        "cat_match": 0.6,
+        "first_match_rank": 1,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.8803,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.09,
+        "lat_bandit": 0.695,
+        "lat_sasrec": 3.061,
+        "lat_retrieve": 0.343,
+        "lat_rerank": 4.205,
+        "lat_total": 9.101,
+        "stage": 4,
+        "target": "Earbuds",
+        "action": "(end)",
+        "picked_item": null,
+        "picked_name": "",
+        "picked_source": "",
+        "reward": 0.0,
+        "bandit_updates": 10514
+       }
+      ],
+      "overall": {
+       "n_stages": 5,
+       "n_actions": 4,
+       "outcome": "first_session_purchase",
+       "total_shaped_reward": 1.396,
+       "margin_won": 0.348,
+       "match_metric": "cat_match",
+       "sub_match_t0": 0.1,
+       "sub_match_final": 0.2,
+       "match_t0": 0.3,
+       "match_final": 0.6,
+       "match_lift": 0.3,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 0,
+       "min_subcats_above_fold": 4,
+       "explore_share_t0": 0.1,
+       "explore_share_final": 0.0,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.1342,
+       "latency_mean_ms": 8.64,
+       "latency_max_ms": 9.51,
+       "latency_sum_ms": 43.2,
+       "feed_pick_rate": 1.0,
+       "shift_recovery_actions": null,
+       "cold_first_stage": null,
+       "cold_best_rank": null,
+       "cold_converted": false,
+       "random_baseline_match": 0.125
+      }
+     },
+     {
+      "flow_id": "F3",
+      "example": "Yoga mats: cart abandon",
+      "context": {
+       "utm_source": "facebook",
+       "utm_campaign": "retarget",
+       "referrer": "facebook.com",
+       "device_os": "ios",
+       "geo_region": "us-south",
+       "hour_of_day": 19
+      },
+      "ingest": null,
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": 0.0,
+        "cat_match": 0.0,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 4,
+        "ild": 0.8112,
+        "n_explore": 5,
+        "n_exploit": 5,
+        "mean_propensity": 0.09993,
+        "cold_rank": null,
+        "lat_context_encode": 0.261,
+        "lat_bandit": 0.976,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 0.811,
+        "lat_rerank": 4.227,
+        "lat_total": 6.993,
+        "stage": 0,
+        "target": "Yoga Mats",
+        "action": "click",
+        "picked_item": 2290,
+        "picked_name": "Yoga Mats #2289",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10515
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": 0.1,
+        "cat_match": 0.5,
+        "first_match_rank": 4,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.8753,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.101,
+        "lat_bandit": 0.705,
+        "lat_sasrec": 2.962,
+        "lat_retrieve": 0.338,
+        "lat_rerank": 4.423,
+        "lat_total": 9.456,
+        "stage": 1,
+        "target": "Yoga Mats",
+        "action": "add_to_cart",
+        "picked_item": 2434,
+        "picked_name": "Yoga Mats #2433",
+        "picked_source": "feed",
+        "reward": 0.5,
+        "bandit_updates": 10516
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 2,
+        "alpha": 0.1732,
+        "sub_match": 0.2,
+        "cat_match": 0.6,
+        "first_match_rank": 3,
+        "above_fold_match": 0.3333333333333333,
+        "subcats_above_fold": 4,
+        "ild": 0.8212,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.09997,
+        "cold_rank": null,
+        "lat_context_encode": 0.087,
+        "lat_bandit": 0.699,
+        "lat_sasrec": 2.954,
+        "lat_retrieve": 0.33,
+        "lat_rerank": 4.143,
+        "lat_total": 8.943,
+        "stage": 2,
+        "target": "Yoga Mats",
+        "action": "bounce",
+        "picked_item": 418,
+        "picked_name": "Yoga Mats #417",
+        "picked_source": "feed",
+        "reward": -1.0,
+        "bandit_updates": 10517
+       }
+      ],
+      "overall": {
+       "n_stages": 3,
+       "n_actions": 3,
+       "outcome": "cart_abandon_bounce",
+       "total_shaped_reward": -0.4,
+       "margin_won": 0.0,
+       "match_metric": "cat_match",
+       "sub_match_t0": 0.0,
+       "sub_match_final": 0.2,
+       "match_t0": 0.0,
+       "match_final": 0.6,
+       "match_lift": 0.6,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 1,
+       "min_subcats_above_fold": 4,
+       "explore_share_t0": 0.5,
+       "explore_share_final": 0.0,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.1732,
+       "latency_mean_ms": 8.46,
+       "latency_max_ms": 9.46,
+       "latency_sum_ms": 25.39,
+       "feed_pick_rate": 0.67,
+       "shift_recovery_actions": null,
+       "cold_first_stage": null,
+       "cold_best_rank": null,
+       "cold_converted": false,
+       "random_baseline_match": 0.125
+      }
+     }
+    ],
+    "aggregate": {
+     "total_shaped_reward": 0.498,
+     "match_t0": 0.15,
+     "match_final": 0.6,
+     "match_lift": 0.45,
+     "latency_mean_ms": 8.55,
+     "min_subcats_above_fold": 4.0
+    }
+   },
+   {
+    "id": "F4",
+    "title": "Mid-session intent shift",
+    "description": "Visitor changes interest after 3 actions (re-enters via search/filter). Measures how fast the feed re-targets the new intent.",
+    "examples": [
+     {
+      "flow_id": "F4",
+      "example": "Road Shoes -> Smartwatches",
+      "context": {
+       "utm_source": "google",
+       "utm_campaign": "brand_search",
+       "referrer": "google.com",
+       "device_os": "macos",
+       "geo_region": "us-west",
+       "hour_of_day": 8
+      },
+      "ingest": null,
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": 0.0,
+        "cat_match": 0.0,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 4,
+        "ild": 0.7638,
+        "n_explore": 3,
+        "n_exploit": 7,
+        "mean_propensity": 0.04583,
+        "cold_rank": null,
+        "lat_context_encode": 0.177,
+        "lat_bandit": 0.766,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 0.87,
+        "lat_rerank": 4.178,
+        "lat_total": 6.708,
+        "stage": 0,
+        "target": "Road Shoes",
+        "action": "click",
+        "picked_item": 343,
+        "picked_name": "Road Shoes #342",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10518
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": 0.0,
+        "cat_match": 0.0,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.9678,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.09996,
+        "cold_rank": null,
+        "lat_context_encode": 0.106,
+        "lat_bandit": 0.723,
+        "lat_sasrec": 3.275,
+        "lat_retrieve": 0.331,
+        "lat_rerank": 4.373,
+        "lat_total": 9.855,
+        "stage": 1,
+        "target": "Road Shoes",
+        "action": "dwell_10s",
+        "picked_item": 1783,
+        "picked_name": "Road Shoes #1782",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10519
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 2,
+        "alpha": 0.1732,
+        "sub_match": 0.1,
+        "cat_match": 0.2,
+        "first_match_rank": 4,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.8643,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.09997,
+        "cold_rank": null,
+        "lat_context_encode": 0.095,
+        "lat_bandit": 0.679,
+        "lat_sasrec": 2.855,
+        "lat_retrieve": 0.328,
+        "lat_rerank": 4.164,
+        "lat_total": 8.837,
+        "stage": 2,
+        "target": "Road Shoes",
+        "action": "dwell_10s",
+        "picked_item": 1255,
+        "picked_name": "Road Shoes #1254",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10520
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 3,
+        "alpha": 0.15,
+        "sub_match": 0.0,
+        "cat_match": 0.0,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.8885,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.09982,
+        "cold_rank": null,
+        "lat_context_encode": 0.092,
+        "lat_bandit": 0.714,
+        "lat_sasrec": 3.234,
+        "lat_retrieve": 0.344,
+        "lat_rerank": 4.17,
+        "lat_total": 9.298,
+        "stage": 3,
+        "target": "Smartwatches",
+        "action": "filter_click",
+        "picked_item": 1023,
+        "picked_name": "Smartwatches #1022",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10521
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 4,
+        "alpha": 0.1342,
+        "sub_match": 0.1,
+        "cat_match": 0.4,
+        "first_match_rank": 10,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.8302,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.09999,
+        "cold_rank": null,
+        "lat_context_encode": 0.111,
+        "lat_bandit": 0.75,
+        "lat_sasrec": 3.182,
+        "lat_retrieve": 0.352,
+        "lat_rerank": 4.379,
+        "lat_total": 9.526,
+        "stage": 4,
+        "target": "Smartwatches",
+        "action": "dwell_10s",
+        "picked_item": 447,
+        "picked_name": "Smartwatches #446",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10522
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 5,
+        "alpha": 0.1225,
+        "sub_match": 0.0,
+        "cat_match": 0.4,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.9205,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.088,
+        "lat_bandit": 0.718,
+        "lat_sasrec": 2.686,
+        "lat_retrieve": 0.279,
+        "lat_rerank": 4.086,
+        "lat_total": 8.525,
+        "stage": 5,
+        "target": "Smartwatches",
+        "action": "click",
+        "picked_item": 1407,
+        "picked_name": "Smartwatches #1406",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10523
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 6,
+        "alpha": 0.1134,
+        "sub_match": 0.1,
+        "cat_match": 0.4,
+        "first_match_rank": 8,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.9222,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.09997,
+        "cold_rank": null,
+        "lat_context_encode": 0.082,
+        "lat_bandit": 0.647,
+        "lat_sasrec": 3.713,
+        "lat_retrieve": 0.374,
+        "lat_rerank": 4.172,
+        "lat_total": 9.684,
+        "stage": 6,
+        "target": "Smartwatches",
+        "action": "dwell_10s",
+        "picked_item": 639,
+        "picked_name": "Smartwatches #638",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10524
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 7,
+        "alpha": 0.1061,
+        "sub_match": 0.1,
+        "cat_match": 0.8,
+        "first_match_rank": 1,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.8006,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.09997,
+        "cold_rank": null,
+        "lat_context_encode": 0.15,
+        "lat_bandit": 1.151,
+        "lat_sasrec": 5.366,
+        "lat_retrieve": 0.65,
+        "lat_rerank": 4.155,
+        "lat_total": 12.298,
+        "stage": 7,
+        "target": "Smartwatches",
+        "action": "(end)",
+        "picked_item": null,
+        "picked_name": "",
+        "picked_source": "",
+        "reward": 0.0,
+        "bandit_updates": 10524
+       }
+      ],
+      "overall": {
+       "n_stages": 8,
+       "n_actions": 7,
+       "outcome": "engaged_click",
+       "total_shaped_reward": 0.7,
+       "margin_won": 0.0,
+       "match_metric": "cat_match",
+       "sub_match_t0": 0.0,
+       "sub_match_final": 0.1,
+       "match_t0": 0.0,
+       "match_final": 0.8,
+       "match_lift": 0.8,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 2,
+       "min_subcats_above_fold": 4,
+       "explore_share_t0": 0.3,
+       "explore_share_final": 0.1,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.1061,
+       "latency_mean_ms": 9.34,
+       "latency_max_ms": 12.3,
+       "latency_sum_ms": 74.73,
+       "feed_pick_rate": 0.43,
+       "shift_recovery_actions": 1,
+       "cold_first_stage": null,
+       "cold_best_rank": null,
+       "cold_converted": false,
+       "random_baseline_match": 0.125
+      }
+     },
+     {
+      "flow_id": "F4",
+      "example": "Lipstick -> Tents",
+      "context": {
+       "utm_source": "tiktok",
+       "utm_campaign": "influencer_drop",
+       "referrer": "tiktok.com",
+       "device_os": "android",
+       "geo_region": "latam",
+       "hour_of_day": 22
+      },
+      "ingest": null,
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": 0.0,
+        "cat_match": 0.2,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 4,
+        "ild": 0.6964,
+        "n_explore": 4,
+        "n_exploit": 6,
+        "mean_propensity": 0.07395,
+        "cold_rank": null,
+        "lat_context_encode": 0.267,
+        "lat_bandit": 1.01,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 0.828,
+        "lat_rerank": 4.165,
+        "lat_total": 7.064,
+        "stage": 0,
+        "target": "Lipstick",
+        "action": "click",
+        "picked_item": 2139,
+        "picked_name": "Lipstick #2138",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10525
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": 0.1,
+        "cat_match": 1.0,
+        "first_match_rank": 5,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 5,
+        "ild": 0.5663,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.178,
+        "lat_bandit": 0.961,
+        "lat_sasrec": 3.489,
+        "lat_retrieve": 0.396,
+        "lat_rerank": 4.189,
+        "lat_total": 10.016,
+        "stage": 1,
+        "target": "Lipstick",
+        "action": "dwell_10s",
+        "picked_item": 1947,
+        "picked_name": "Lipstick #1946",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10526
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 2,
+        "alpha": 0.1732,
+        "sub_match": 0.3,
+        "cat_match": 1.0,
+        "first_match_rank": 2,
+        "above_fold_match": 0.3333333333333333,
+        "subcats_above_fold": 5,
+        "ild": 0.6345,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.151,
+        "lat_bandit": 0.793,
+        "lat_sasrec": 3.689,
+        "lat_retrieve": 0.65,
+        "lat_rerank": 4.265,
+        "lat_total": 10.318,
+        "stage": 2,
+        "target": "Lipstick",
+        "action": "dwell_10s",
+        "picked_item": 459,
+        "picked_name": "Lipstick #458",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10527
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 3,
+        "alpha": 0.15,
+        "sub_match": 0.0,
+        "cat_match": 0.0,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 4,
+        "ild": 0.5502,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.09965,
+        "cold_rank": null,
+        "lat_context_encode": 0.093,
+        "lat_bandit": 0.722,
+        "lat_sasrec": 2.899,
+        "lat_retrieve": 0.335,
+        "lat_rerank": 4.172,
+        "lat_total": 8.995,
+        "stage": 3,
+        "target": "Tents",
+        "action": "filter_click",
+        "picked_item": 751,
+        "picked_name": "Tents #750",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10528
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 4,
+        "alpha": 0.1342,
+        "sub_match": 0.1,
+        "cat_match": 0.4,
+        "first_match_rank": 1,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.8826,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.09993,
+        "cold_rank": null,
+        "lat_context_encode": 0.116,
+        "lat_bandit": 0.735,
+        "lat_sasrec": 3.148,
+        "lat_retrieve": 0.359,
+        "lat_rerank": 4.068,
+        "lat_total": 9.162,
+        "stage": 4,
+        "target": "Tents",
+        "action": "dwell_10s",
+        "picked_item": 175,
+        "picked_name": "Tents #174",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10529
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 5,
+        "alpha": 0.1225,
+        "sub_match": 0.0,
+        "cat_match": 0.2,
+        "first_match_rank": null,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 5,
+        "ild": 0.6273,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.113,
+        "lat_bandit": 0.741,
+        "lat_sasrec": 5.99,
+        "lat_retrieve": 0.73,
+        "lat_rerank": 11.378,
+        "lat_total": 97.699,
+        "stage": 5,
+        "target": "Tents",
+        "action": "click",
+        "picked_item": 1759,
+        "picked_name": "Tents #1758",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10530
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 6,
+        "alpha": 0.1134,
+        "sub_match": 0.1,
+        "cat_match": 0.6,
+        "first_match_rank": 8,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.802,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.1,
+        "cold_rank": null,
+        "lat_context_encode": 0.113,
+        "lat_bandit": 0.812,
+        "lat_sasrec": 3.534,
+        "lat_retrieve": 0.452,
+        "lat_rerank": 4.217,
+        "lat_total": 9.887,
+        "stage": 6,
+        "target": "Tents",
+        "action": "dwell_10s",
+        "picked_item": 991,
+        "picked_name": "Tents #990",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10531
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 7,
+        "alpha": 0.1061,
+        "sub_match": 0.1,
+        "cat_match": 0.4,
+        "first_match_rank": 10,
+        "above_fold_match": 0.0,
+        "subcats_above_fold": 6,
+        "ild": 0.8567,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.09918,
+        "cold_rank": null,
+        "lat_context_encode": 0.107,
+        "lat_bandit": 0.754,
+        "lat_sasrec": 3.142,
+        "lat_retrieve": 0.362,
+        "lat_rerank": 4.075,
+        "lat_total": 9.235,
+        "stage": 7,
+        "target": "Tents",
+        "action": "(end)",
+        "picked_item": null,
+        "picked_name": "",
+        "picked_source": "",
+        "reward": 0.0,
+        "bandit_updates": 10531
+       }
+      ],
+      "overall": {
+       "n_stages": 8,
+       "n_actions": 7,
+       "outcome": "engaged_click",
+       "total_shaped_reward": 0.7,
+       "margin_won": 0.0,
+       "match_metric": "cat_match",
+       "sub_match_t0": 0.0,
+       "sub_match_final": 0.1,
+       "match_t0": 0.2,
+       "match_final": 0.4,
+       "match_lift": 0.2,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 1,
+       "min_subcats_above_fold": 4,
+       "explore_share_t0": 0.4,
+       "explore_share_final": 0.1,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.1061,
+       "latency_mean_ms": 20.3,
+       "latency_max_ms": 97.7,
+       "latency_sum_ms": 162.38,
+       "feed_pick_rate": 0.57,
+       "shift_recovery_actions": 1,
+       "cold_first_stage": null,
+       "cold_best_rank": null,
+       "cold_converted": false,
+       "random_baseline_match": 0.125
+      }
+     }
+    ],
+    "aggregate": {
+     "total_shaped_reward": 0.7,
+     "match_t0": 0.1,
+     "match_final": 0.6,
+     "match_lift": 0.5,
+     "latency_mean_ms": 14.82,
+     "min_subcats_above_fold": 4.0
+    }
+   },
+   {
+    "id": "F5",
+    "title": "Cold-start SKU ingestion -> surfacing -> conversion",
+    "description": "A brand-new SKU with zero history is enriched by qwen3-vl, embedded, hot-added to the index, then must surface for matching visitors.",
+    "examples": [
+     {
+      "flow_id": "F5",
+      "example": "New trail runner",
+      "context": {
+       "utm_source": "google",
+       "utm_campaign": "brand_search",
+       "referrer": "google.com",
+       "device_os": "windows",
+       "geo_region": "us-east",
+       "hour_of_day": 10
+      },
+      "ingest": {
+       "item_id": 2501,
+       "reused": false,
+       "llm_used": true,
+       "enrichment": {
+        "intent_tags": [
+         "trail running",
+         "lightweight shoes",
+         "grip performance",
+         "rock protection"
+        ],
+        "occasions": [
+         "hiking",
+         "trail running",
+         "outdoor adventures"
+        ],
+        "style": "athletic",
+        "category_guess": "Footwear",
+        "source": "llm"
+       },
+       "ingest_ms": 1889.9,
+       "faiss_total": 2501,
+       "n_intent_tags": 4
+      },
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": 0.1,
+        "cat_match": 0.2,
+        "first_match_rank": 2,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 5,
+        "ild": 0.9407,
+        "n_explore": 4,
+        "n_exploit": 6,
+        "mean_propensity": 0.03745,
+        "cold_rank": 2,
+        "lat_context_encode": 0.096,
+        "lat_bandit": 0.777,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 1.095,
+        "lat_rerank": 5.637,
+        "lat_total": 8.976,
+        "stage": 0,
+        "target": "Trail Shoes",
+        "action": "click",
+        "picked_item": 2312,
+        "picked_name": "Trail Shoes #2311",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10532
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": 0.1,
+        "cat_match": 0.2,
+        "first_match_rank": 4,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.9489,
+        "n_explore": 2,
+        "n_exploit": 8,
+        "mean_propensity": 0.09945,
+        "cold_rank": 4,
+        "lat_context_encode": 0.201,
+        "lat_bandit": 1.259,
+        "lat_sasrec": 6.364,
+        "lat_retrieve": 0.614,
+        "lat_rerank": 14.086,
+        "lat_total": 24.545,
+        "stage": 1,
+        "target": "Trail Shoes",
+        "action": "dwell_10s",
+        "picked_item": 1256,
+        "picked_name": "Trail Shoes #1255",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10533
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 2,
+        "alpha": 0.1732,
+        "sub_match": 0.1,
+        "cat_match": 0.1,
+        "first_match_rank": 4,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.9453,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.1,
+        "cold_rank": 4,
+        "lat_context_encode": 0.18,
+        "lat_bandit": 1.423,
+        "lat_sasrec": 7.486,
+        "lat_retrieve": 0.612,
+        "lat_rerank": 15.283,
+        "lat_total": 26.962,
+        "stage": 2,
+        "target": "Trail Shoes",
+        "action": "dwell_10s",
+        "picked_item": 2168,
+        "picked_name": "Trail Shoes #2167",
+        "picked_source": "catalog",
+        "reward": 0.1,
+        "bandit_updates": 10534
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 3,
+        "alpha": 0.15,
+        "sub_match": 0.2,
+        "cat_match": 0.4,
+        "first_match_rank": 2,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.9449,
+        "n_explore": 3,
+        "n_exploit": 7,
+        "mean_propensity": 0.1,
+        "cold_rank": 10,
+        "lat_context_encode": 0.148,
+        "lat_bandit": 1.163,
+        "lat_sasrec": 3.497,
+        "lat_retrieve": 0.364,
+        "lat_rerank": 5.922,
+        "lat_total": 11.961,
+        "stage": 3,
+        "target": "Trail Shoes",
+        "action": "click",
+        "picked_item": 2501,
+        "picked_name": "AeroGlide Trail Runner X",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10535
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 4,
+        "alpha": 0.1342,
+        "sub_match": 0.3,
+        "cat_match": 0.5,
+        "first_match_rank": 2,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.8284,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.09986,
+        "cold_rank": 10,
+        "lat_context_encode": 0.128,
+        "lat_bandit": 0.852,
+        "lat_sasrec": 3.677,
+        "lat_retrieve": 0.372,
+        "lat_rerank": 4.427,
+        "lat_total": 10.234,
+        "stage": 4,
+        "target": "Trail Shoes",
+        "action": "purchase",
+        "picked_item": 2501,
+        "picked_name": "AeroGlide Trail Runner X",
+        "picked_source": "feed",
+        "reward": 0.7,
+        "bandit_updates": 10536
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 5,
+        "alpha": 0.1225,
+        "sub_match": 0.3,
+        "cat_match": 0.5,
+        "first_match_rank": 2,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.8209,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.0998,
+        "cold_rank": 10,
+        "lat_context_encode": 0.124,
+        "lat_bandit": 0.757,
+        "lat_sasrec": 3.129,
+        "lat_retrieve": 0.375,
+        "lat_rerank": 5.26,
+        "lat_total": 10.539,
+        "stage": 5,
+        "target": "Trail Shoes",
+        "action": "(end)",
+        "picked_item": null,
+        "picked_name": "",
+        "picked_source": "",
+        "reward": 0.0,
+        "bandit_updates": 10536
+       }
+      ],
+      "overall": {
+       "n_stages": 6,
+       "n_actions": 5,
+       "outcome": "first_session_purchase",
+       "total_shaped_reward": 1.1,
+       "margin_won": 0.35,
+       "match_metric": "cat_match",
+       "sub_match_t0": 0.1,
+       "sub_match_final": 0.3,
+       "match_t0": 0.2,
+       "match_final": 0.5,
+       "match_lift": 0.3,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 0,
+       "min_subcats_above_fold": 5,
+       "explore_share_t0": 0.4,
+       "explore_share_final": 0.1,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.1225,
+       "latency_mean_ms": 15.54,
+       "latency_max_ms": 26.96,
+       "latency_sum_ms": 93.22,
+       "feed_pick_rate": 0.4,
+       "shift_recovery_actions": null,
+       "cold_first_stage": 0,
+       "cold_best_rank": 2,
+       "cold_converted": true,
+       "random_baseline_match": 0.125
+      }
+     },
+     {
+      "flow_id": "F5",
+      "example": "New vitamin-C serum",
+      "context": {
+       "utm_source": "instagram",
+       "utm_campaign": "influencer_drop",
+       "referrer": "instagram.com",
+       "device_os": "ios",
+       "geo_region": "us-west",
+       "hour_of_day": 20
+      },
+      "ingest": {
+       "item_id": 2502,
+       "reused": false,
+       "llm_used": true,
+       "enrichment": {
+        "intent_tags": [
+         "brightening",
+         "anti-aging",
+         "hydrating"
+        ],
+        "occasions": [
+         "daily skincare",
+         "morning routine",
+         "skin renewal"
+        ],
+        "style": "natural",
+        "category_guess": "Beauty",
+        "source": "llm"
+       },
+       "ingest_ms": 527.7,
+       "faiss_total": 2502,
+       "n_intent_tags": 3
+      },
+      "stages": [
+       {
+        "stage_name": "zero_click_bandit",
+        "t": 0,
+        "alpha": 0.3,
+        "sub_match": 0.2,
+        "cat_match": 0.8,
+        "first_match_rank": 1,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.7849,
+        "n_explore": 5,
+        "n_exploit": 5,
+        "mean_propensity": 0.09847,
+        "cold_rank": 1,
+        "lat_context_encode": 0.087,
+        "lat_bandit": 0.755,
+        "lat_sasrec": 0.0,
+        "lat_retrieve": 1.09,
+        "lat_rerank": 6.398,
+        "lat_total": 9.191,
+        "stage": 0,
+        "target": "Serums",
+        "action": "click",
+        "picked_item": 121,
+        "picked_name": "Serums #120",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10537
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 1,
+        "alpha": 0.2121,
+        "sub_match": 0.3,
+        "cat_match": 1.0,
+        "first_match_rank": 1,
+        "above_fold_match": 0.16666666666666666,
+        "subcats_above_fold": 6,
+        "ild": 0.5778,
+        "n_explore": 0,
+        "n_exploit": 10,
+        "mean_propensity": 0.1,
+        "cold_rank": 1,
+        "lat_context_encode": 0.146,
+        "lat_bandit": 0.841,
+        "lat_sasrec": 3.792,
+        "lat_retrieve": 0.435,
+        "lat_rerank": 6.226,
+        "lat_total": 12.372,
+        "stage": 1,
+        "target": "Serums",
+        "action": "dwell_10s",
+        "picked_item": 841,
+        "picked_name": "Serums #840",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10538
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 2,
+        "alpha": 0.1732,
+        "sub_match": 0.3,
+        "cat_match": 1.0,
+        "first_match_rank": 1,
+        "above_fold_match": 0.5,
+        "subcats_above_fold": 4,
+        "ild": 0.5937,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.1,
+        "cold_rank": 1,
+        "lat_context_encode": 0.126,
+        "lat_bandit": 0.839,
+        "lat_sasrec": 8.082,
+        "lat_retrieve": 0.49,
+        "lat_rerank": 8.323,
+        "lat_total": 19.702,
+        "stage": 2,
+        "target": "Serums",
+        "action": "dwell_10s",
+        "picked_item": 2089,
+        "picked_name": "Serums #2088",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10539
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 3,
+        "alpha": 0.15,
+        "sub_match": 0.3,
+        "cat_match": 1.0,
+        "first_match_rank": 1,
+        "above_fold_match": 0.3333333333333333,
+        "subcats_above_fold": 5,
+        "ild": 0.6064,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.1,
+        "cold_rank": 1,
+        "lat_context_encode": 0.18,
+        "lat_bandit": 1.362,
+        "lat_sasrec": 6.461,
+        "lat_retrieve": 0.686,
+        "lat_rerank": 11.268,
+        "lat_total": 20.717,
+        "stage": 3,
+        "target": "Serums",
+        "action": "click",
+        "picked_item": 2502,
+        "picked_name": "LumiGlow Vitamin C Serum",
+        "picked_source": "feed",
+        "reward": 0.1,
+        "bandit_updates": 10540
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 4,
+        "alpha": 0.1342,
+        "sub_match": 0.5,
+        "cat_match": 1.0,
+        "first_match_rank": 1,
+        "above_fold_match": 0.3333333333333333,
+        "subcats_above_fold": 5,
+        "ild": 0.5108,
+        "n_explore": 2,
+        "n_exploit": 8,
+        "mean_propensity": 0.1,
+        "cold_rank": 10,
+        "lat_context_encode": 0.078,
+        "lat_bandit": 0.669,
+        "lat_sasrec": 3.274,
+        "lat_retrieve": 0.38,
+        "lat_rerank": 4.377,
+        "lat_total": 9.951,
+        "stage": 4,
+        "target": "Serums",
+        "action": "add_to_cart",
+        "picked_item": 2502,
+        "picked_name": "LumiGlow Vitamin C Serum",
+        "picked_source": "feed",
+        "reward": 0.5,
+        "bandit_updates": 10541
+       },
+       {
+        "stage_name": "hybrid_sasrec_bandit",
+        "t": 5,
+        "alpha": 0.1225,
+        "sub_match": 0.5,
+        "cat_match": 1.0,
+        "first_match_rank": 1,
+        "above_fold_match": 0.5,
+        "subcats_above_fold": 4,
+        "ild": 0.5074,
+        "n_explore": 1,
+        "n_exploit": 9,
+        "mean_propensity": 0.09999,
+        "cold_rank": 10,
+        "lat_context_encode": 0.154,
+        "lat_bandit": 1.117,
+        "lat_sasrec": 3.881,
+        "lat_retrieve": 0.376,
+        "lat_rerank": 6.413,
+        "lat_total": 12.795,
+        "stage": 5,
+        "target": "Serums",
+        "action": "(end)",
+        "picked_item": null,
+        "picked_name": "",
+        "picked_source": "",
+        "reward": 0.0,
+        "bandit_updates": 10541
+       }
+      ],
+      "overall": {
+       "n_stages": 6,
+       "n_actions": 5,
+       "outcome": "add_to_cart",
+       "total_shaped_reward": 0.9,
+       "margin_won": 0.0,
+       "match_metric": "cat_match",
+       "sub_match_t0": 0.2,
+       "sub_match_final": 0.5,
+       "match_t0": 0.8,
+       "match_final": 1.0,
+       "match_lift": 0.2,
+       "handoff_stage": 1,
+       "first_intent_in_fold": 0,
+       "min_subcats_above_fold": 4,
+       "explore_share_t0": 0.5,
+       "explore_share_final": 0.1,
+       "alpha_t0": 0.3,
+       "alpha_final": 0.1225,
+       "latency_mean_ms": 14.12,
+       "latency_max_ms": 20.72,
+       "latency_sum_ms": 84.73,
+       "feed_pick_rate": 1.0,
+       "shift_recovery_actions": null,
+       "cold_first_stage": 0,
+       "cold_best_rank": 1,
+       "cold_converted": true,
+       "random_baseline_match": 0.125
+      }
+     }
+    ],
+    "aggregate": {
+     "total_shaped_reward": 1.0,
+     "match_t0": 0.5,
+     "match_final": 0.75,
+     "match_lift": 0.25,
+     "latency_mean_ms": 14.83,
+     "min_subcats_above_fold": 4.5
+    }
+   }
+  ],
+  "overall": {
+   "n_flows": 5,
+   "n_examples": 10,
+   "mean_match_lift": 0.44,
+   "mean_latency_ms": 10.96,
+   "max_latency_ms": 97.7,
+   "purchases": 2,
+   "min_subcats_above_fold": 4,
+   "all_under_30ms_mean": true
+  }
+ },
+ "mc": {
+  "hybrid": {
+   "label": "Hybrid (SASRec + bandit)",
+   "flows": {
+    "F1": {
+     "mean_intent_share": 0.575,
+     "final_intent_share": 1.0,
+     "feed_pick_rate": 1.0,
+     "subcats_above_fold": 5.25,
+     "ild": 0.694,
+     "latency_ms": 7.69,
+     "lift": 0.85,
+     "first_intent_in_fold": 0.5,
+     "cold_surfaced": null
+    },
+    "F2": {
+     "mean_intent_share": 0.53,
+     "final_intent_share": 0.55,
+     "feed_pick_rate": 0.625,
+     "subcats_above_fold": 5.3,
+     "ild": 0.772,
+     "latency_ms": 8.895,
+     "lift": 0.15,
+     "first_intent_in_fold": 1.5,
+     "cold_surfaced": null
+    },
+    "F3": {
+     "mean_intent_share": 0.463,
+     "final_intent_share": 0.6,
+     "feed_pick_rate": 0.835,
+     "subcats_above_fold": 4.933,
+     "ild": 0.819,
+     "latency_ms": 8.55,
+     "lift": 0.45,
+     "first_intent_in_fold": 0.5,
+     "cold_surfaced": null
+    },
+    "F4": {
+     "mean_intent_share": 0.375,
+     "final_intent_share": 0.6,
+     "feed_pick_rate": 0.5,
+     "subcats_above_fold": 5.438,
+     "ild": 0.786,
+     "latency_ms": 14.82,
+     "lift": 0.5,
+     "first_intent_in_fold": 1.5,
+     "cold_surfaced": null
+    },
+    "F5": {
+     "mean_intent_share": 0.642,
+     "final_intent_share": 0.75,
+     "feed_pick_rate": 0.7,
+     "subcats_above_fold": 5.417,
+     "ild": 0.751,
+     "latency_ms": 14.83,
+     "lift": 0.25,
+     "first_intent_in_fold": 0.0,
+     "cold_surfaced": 2
+    }
+   },
+   "overall": {
+    "mean_intent_share": 0.517,
+    "final_intent_share": 0.7,
+    "feed_pick_rate": 0.732,
+    "subcats_above_fold": 5.268,
+    "ild": 0.764,
+    "latency_ms": 10.957,
+    "lift": 0.44
+   },
+   "ranking": {
+    "hybrid_slate_HR@10": 0.044543429844097995,
+    "hybrid_slate_NDCG@10": 0.022301945737056527,
+    "catalog_coverage": 0.39488409272581937,
+    "intra_list_diversity": 0.6978015545216328,
+    "mean_subcats_above_fold": 5.1002227171492205,
+    "pct_slates_ge3_subcats": 1.0
+   },
+   "latency": {
+    "t0": {
+     "p50": 7.337,
+     "p95": 8.50695,
+     "p99": 10.062999999999999
+    },
+    "t2": {
+     "p50": 10.501999999999999,
+     "p95": 13.041899999999996,
+     "p99": 14.642419999999989
+    }
+   },
+   "ope_t0": {
+    "bounce_dr": 0.7372202207301862,
+    "cvr_dr": 0.02939323247742418,
+    "bounce_snips": 0.7473582162391028,
+    "cvr_snips": 0.02697529798446999,
+    "sim_true_bounce": 0.7332123497327739,
+    "ess": 268.52612496308564,
+    "policy_name": "LinUCB bandit (t=0)",
+    "note": "hybrid serves the LinUCB slate at t=0"
+   }
+  },
+  "random": {
+   "label": "Random",
+   "flows": {
+    "F1": {
+     "mean_intent_share": 0.1,
+     "final_intent_share": 0.15,
+     "feed_pick_rate": 0.5,
+     "subcats_above_fold": 5.5,
+     "ild": 0.969,
+     "latency_ms": 1.075,
+     "lift": 0.1,
+     "first_intent_in_fold": 0.5,
+     "cold_surfaced": null
+    },
+    "F2": {
+     "mean_intent_share": 0.13,
+     "final_intent_share": 0.15,
+     "feed_pick_rate": 0.25,
+     "subcats_above_fold": 5.9,
+     "ild": 0.961,
+     "latency_ms": 1.145,
+     "lift": 0.0,
+     "first_intent_in_fold": 2.0,
+     "cold_surfaced": null
+    },
+    "F3": {
+     "mean_intent_share": 0.093,
+     "final_intent_share": 0.2,
+     "feed_pick_rate": 0.0,
+     "subcats_above_fold": 5.633,
+     "ild": 0.958,
+     "latency_ms": 1.03,
+     "lift": 0.15,
+     "first_intent_in_fold": null,
+     "cold_surfaced": null
+    },
+    "F4": {
+     "mean_intent_share": 0.119,
+     "final_intent_share": 0.05,
+     "feed_pick_rate": 0.145,
+     "subcats_above_fold": 5.688,
+     "ild": 0.966,
+     "latency_ms": 1.35,
+     "lift": -0.05,
+     "first_intent_in_fold": 5.0,
+     "cold_surfaced": null
+    },
+    "F5": {
+     "mean_intent_share": 0.083,
+     "final_intent_share": 0.0,
+     "feed_pick_rate": 0.2,
+     "subcats_above_fold": 5.583,
+     "ild": 0.947,
+     "latency_ms": 0.975,
+     "lift": -0.05,
+     "first_intent_in_fold": 2.0,
+     "cold_surfaced": 0
+    }
+   },
+   "overall": {
+    "mean_intent_share": 0.105,
+    "final_intent_share": 0.11,
+    "feed_pick_rate": 0.219,
+    "subcats_above_fold": 5.661,
+    "ild": 0.96,
+    "latency_ms": 1.115,
+    "lift": 0.03
+   },
+   "ranking": {
+    "hybrid_slate_HR@10": 0.0022271714922048997,
+    "hybrid_slate_NDCG@10": 0.000959190552501989,
+    "catalog_coverage": 0.8361310951239008,
+    "intra_list_diversity": 0.9588228760158565,
+    "mean_subcats_above_fold": 5.665924276169265,
+    "pct_slates_ge3_subcats": 1.0
+   },
+   "latency": {
+    "t0": {
+     "p50": 0.8285,
+     "p95": 0.9325999999999991,
+     "p99": 1.0262599999999997
+    },
+    "t2": {
+     "p50": 0.855,
+     "p95": 1.1534999999999997,
+     "p99": 2.472429999999999
+    }
+   },
+   "ope_t0": {
+    "bounce_dr": 0.8701155179193644,
+    "cvr_dr": 0.012413933645249781,
+    "bounce_snips": 0.8693191395730818,
+    "cvr_snips": 0.01283685737527779,
+    "sim_true_bounce": 0.8670733333333334,
+    "ess": 1265.5569952951923,
+    "policy_name": "Uniform random"
+   },
+   "cum_regret_6000": 3039.1020000001927
+  },
+  "popularity": {
+   "label": "Popularity",
+   "flows": {
+    "F1": {
+     "mean_intent_share": 0.0,
+     "final_intent_share": 0.0,
+     "feed_pick_rate": 0.0,
+     "subcats_above_fold": 6.0,
+     "ild": 1.005,
+     "latency_ms": 1.065,
+     "lift": 0.0,
+     "first_intent_in_fold": null,
+     "cold_surfaced": null
+    },
+    "F2": {
+     "mean_intent_share": 0.1,
+     "final_intent_share": 0.1,
+     "feed_pick_rate": 0.0,
+     "subcats_above_fold": 6.0,
+     "ild": 1.005,
+     "latency_ms": 1.02,
+     "lift": 0.0,
+     "first_intent_in_fold": null,
+     "cold_surfaced": null
+    },
+    "F3": {
+     "mean_intent_share": 0.15,
+     "final_intent_share": 0.15,
+     "feed_pick_rate": 0.0,
+     "subcats_above_fold": 6.0,
+     "ild": 1.005,
+     "latency_ms": 1.08,
+     "lift": 0.0,
+     "first_intent_in_fold": null,
+     "cold_surfaced": null
+    },
+    "F4": {
+     "mean_intent_share": 0.106,
+     "final_intent_share": 0.1,
+     "feed_pick_rate": 0.07,
+     "subcats_above_fold": 6.0,
+     "ild": 0.991,
+     "latency_ms": 1.055,
+     "lift": 0.0,
+     "first_intent_in_fold": 1.5,
+     "cold_surfaced": null
+    },
+    "F5": {
+     "mean_intent_share": 0.1,
+     "final_intent_share": 0.1,
+     "feed_pick_rate": 0.0,
+     "subcats_above_fold": 6.0,
+     "ild": 1.005,
+     "latency_ms": 1.08,
+     "lift": 0.0,
+     "first_intent_in_fold": null,
+     "cold_surfaced": 0
+    }
+   },
+   "overall": {
+    "mean_intent_share": 0.091,
+    "final_intent_share": 0.09,
+    "feed_pick_rate": 0.014,
+    "subcats_above_fold": 6.0,
+    "ild": 1.002,
+    "latency_ms": 1.06,
+    "lift": 0.0
+   },
+   "ranking": {
+    "hybrid_slate_HR@10": 0.0,
+    "hybrid_slate_NDCG@10": 0.0,
+    "catalog_coverage": 0.004396482813749001,
+    "intra_list_diversity": 1.0049546383537005,
+    "mean_subcats_above_fold": 6.0,
+    "pct_slates_ge3_subcats": 1.0
+   },
+   "latency": {
+    "t0": {
+     "p50": 0.7565,
+     "p95": 0.8092,
+     "p99": 0.91908
+    },
+    "t2": {
+     "p50": 0.846,
+     "p95": 2.4305,
+     "p99": 2.61655
+    }
+   },
+   "ope_t0": {
+    "bounce_dr": 0.8117519095094301,
+    "cvr_dr": 0.009340788878952023,
+    "bounce_snips": 0.8052396050910728,
+    "cvr_snips": 0.008975002858307603,
+    "sim_true_bounce": 0.7709915455489766,
+    "ess": 302.1468132038355,
+    "policy_name": "Global best arm (non-contextual)"
+   }
+  },
+  "bandit_only": {
+   "label": "LinUCB bandit",
+   "flows": {
+    "F1": {
+     "mean_intent_share": 0.175,
+     "final_intent_share": 0.2,
+     "feed_pick_rate": 1.0,
+     "subcats_above_fold": 5.25,
+     "ild": 0.806,
+     "latency_ms": 8.515,
+     "lift": 0.05,
+     "first_intent_in_fold": 0.0,
+     "cold_surfaced": null
+    },
+    "F2": {
+     "mean_intent_share": 0.46,
+     "final_intent_share": 0.5,
+     "feed_pick_rate": 0.5,
+     "subcats_above_fold": 4.7,
+     "ild": 0.76,
+     "latency_ms": 7.705,
+     "lift": 0.1,
+     "first_intent_in_fold": 0.0,
+     "cold_surfaced": null
+    },
+    "F3": {
+     "mean_intent_share": 0.15,
+     "final_intent_share": 0.15,
+     "feed_pick_rate": 0.25,
+     "subcats_above_fold": 3.8,
+     "ild": 0.761,
+     "latency_ms": 7.79,
+     "lift": 0.0,
+     "first_intent_in_fold": 0.0,
+     "cold_surfaced": null
+    },
+    "F4": {
+     "mean_intent_share": 0.287,
+     "final_intent_share": 0.45,
+     "feed_pick_rate": 0.215,
+     "subcats_above_fold": 4.062,
+     "ild": 0.675,
+     "latency_ms": 8.07,
+     "lift": 0.35,
+     "first_intent_in_fold": 4.0,
+     "cold_surfaced": null
+    },
+    "F5": {
+     "mean_intent_share": 0.625,
+     "final_intent_share": 0.8,
+     "feed_pick_rate": 0.6,
+     "subcats_above_fold": 4.583,
+     "ild": 0.765,
+     "latency_ms": 7.345,
+     "lift": 0.3,
+     "first_intent_in_fold": 0.0,
+     "cold_surfaced": 0
+    }
+   },
+   "overall": {
+    "mean_intent_share": 0.34,
+    "final_intent_share": 0.42,
+    "feed_pick_rate": 0.513,
+    "subcats_above_fold": 4.479,
+    "ild": 0.754,
+    "latency_ms": 7.885,
+    "lift": 0.16
+   },
+   "ranking": {
+    "hybrid_slate_HR@10": 0.008908685968819599,
+    "hybrid_slate_NDCG@10": 0.005069491685962956,
+    "catalog_coverage": 0.07234212629896083,
+    "intra_list_diversity": 0.7066629332529676,
+    "mean_subcats_above_fold": 4.2694877505567925,
+    "pct_slates_ge3_subcats": 1.0
+   },
+   "latency": {
+    "t0": {
+     "p50": 7.4055,
+     "p95": 9.613299999999999,
+     "p99": 15.50141999999999
+    },
+    "t2": {
+     "p50": 7.5495,
+     "p95": 9.6662,
+     "p99": 12.460999999999975
+    }
+   },
+   "ope_t0": {
+    "bounce_dr": 0.7372202207301862,
+    "cvr_dr": 0.02939323247742418,
+    "bounce_snips": 0.7473582162391028,
+    "cvr_snips": 0.02697529798446999,
+    "sim_true_bounce": 0.7332123497327739,
+    "ess": 268.52612496308564,
+    "policy_name": "LinUCB bandit (t=0)"
+   },
+   "cum_regret_6000": 2131.6239999999234
+  },
+  "thompson": {
+   "label": "Thompson sampling",
+   "flows": {
+    "F1": {
+     "mean_intent_share": 0.025,
+     "final_intent_share": 0.0,
+     "feed_pick_rate": 0.5,
+     "subcats_above_fold": 3.5,
+     "ild": 0.64,
+     "latency_ms": 17.965,
+     "lift": -0.05,
+     "first_intent_in_fold": null,
+     "cold_surfaced": null
+    },
+    "F2": {
+     "mean_intent_share": 0.39,
+     "final_intent_share": 0.4,
+     "feed_pick_rate": 0.375,
+     "subcats_above_fold": 4.4,
+     "ild": 0.748,
+     "latency_ms": 10.215,
+     "lift": -0.05,
+     "first_intent_in_fold": 0.0,
+     "cold_surfaced": null
+    },
+    "F3": {
+     "mean_intent_share": 0.11,
+     "final_intent_share": 0.15,
+     "feed_pick_rate": 0.25,
+     "subcats_above_fold": 3.767,
+     "ild": 0.793,
+     "latency_ms": 9.895,
+     "lift": 0.15,
+     "first_intent_in_fold": 1.0,
+     "cold_surfaced": null
+    },
+    "F4": {
+     "mean_intent_share": 0.306,
+     "final_intent_share": 0.7,
+     "feed_pick_rate": 0.14,
+     "subcats_above_fold": 4.125,
+     "ild": 0.731,
+     "latency_ms": 9.705,
+     "lift": 0.5,
+     "first_intent_in_fold": 6.0,
+     "cold_surfaced": null
+    },
+    "F5": {
+     "mean_intent_share": 0.517,
+     "final_intent_share": 0.75,
+     "feed_pick_rate": 0.6,
+     "subcats_above_fold": 4.25,
+     "ild": 0.735,
+     "latency_ms": 9.74,
+     "lift": 0.4,
+     "first_intent_in_fold": 1.0,
+     "cold_surfaced": 2
+    }
+   },
+   "overall": {
+    "mean_intent_share": 0.27,
+    "final_intent_share": 0.4,
+    "feed_pick_rate": 0.373,
+    "subcats_above_fold": 4.008,
+    "ild": 0.729,
+    "latency_ms": 11.504,
+    "lift": 0.19
+   },
+   "ranking": {
+    "hybrid_slate_HR@10": 0.008908685968819599,
+    "hybrid_slate_NDCG@10": 0.0028499673550628607,
+    "catalog_coverage": 0.08832933653077538,
+    "intra_list_diversity": 0.7363422535575578,
+    "mean_subcats_above_fold": 4.151447661469933,
+    "pct_slates_ge3_subcats": 1.0
+   },
+   "latency": {
+    "t0": {
+     "p50": 9.5435,
+     "p95": 12.6496,
+     "p99": 18.48943
+    },
+    "t2": {
+     "p50": 9.595500000000001,
+     "p95": 13.03585,
+     "p99": 13.466289999999997
+    }
+   },
+   "ope_t0": {
+    "bounce_dr": 0.7716452758745741,
+    "cvr_dr": 0.028899385675152125,
+    "bounce_snips": 0.774188642137317,
+    "cvr_snips": 0.027155463350307878,
+    "sim_true_bounce": 0.7595176800000001,
+    "ess": 365.03337214323795,
+    "policy_name": "Thompson sampling (t=0)"
+   },
+   "cum_regret_6000": 2752.882000000085
+  },
+  "sasrec_only": {
+   "label": "SASRec only",
+   "flows": {
+    "F1": {
+     "mean_intent_share": 0.5,
+     "final_intent_share": 1.0,
+     "feed_pick_rate": 0.0,
+     "subcats_above_fold": 4.5,
+     "ild": 0.748,
+     "latency_ms": 2.775,
+     "lift": 1.0,
+     "first_intent_in_fold": 1.0,
+     "cold_surfaced": null
+    },
+    "F2": {
+     "mean_intent_share": 0.47,
+     "final_intent_share": 0.55,
+     "feed_pick_rate": 0.5,
+     "subcats_above_fold": 4.3,
+     "ild": 0.699,
+     "latency_ms": 4.36,
+     "lift": 0.45,
+     "first_intent_in_fold": 2.0,
+     "cold_surfaced": null
+    },
+    "F3": {
+     "mean_intent_share": 0.64,
+     "final_intent_share": 0.8,
+     "feed_pick_rate": 0.71,
+     "subcats_above_fold": 4.1,
+     "ild": 0.734,
+     "latency_ms": 3.85,
+     "lift": 0.65,
+     "first_intent_in_fold": 1.0,
+     "cold_surfaced": null
+    },
+    "F4": {
+     "mean_intent_share": 0.331,
+     "final_intent_share": 0.45,
+     "feed_pick_rate": 0.5,
+     "subcats_above_fold": 4.312,
+     "ild": 0.695,
+     "latency_ms": 4.465,
+     "lift": 0.35,
+     "first_intent_in_fold": 1.0,
+     "cold_surfaced": null
+    },
+    "F5": {
+     "mean_intent_share": 0.55,
+     "final_intent_share": 0.8,
+     "feed_pick_rate": 0.3,
+     "subcats_above_fold": 4.0,
+     "ild": 0.669,
+     "latency_ms": 4.53,
+     "lift": 0.7,
+     "first_intent_in_fold": 2.0,
+     "cold_surfaced": 1
+    }
+   },
+   "overall": {
+    "mean_intent_share": 0.498,
+    "final_intent_share": 0.72,
+    "feed_pick_rate": 0.402,
+    "subcats_above_fold": 4.242,
+    "ild": 0.709,
+    "latency_ms": 3.996,
+    "lift": 0.63
+   },
+   "ranking": {
+    "hybrid_slate_HR@10": 0.062360801781737196,
+    "hybrid_slate_NDCG@10": 0.03063973972418239,
+    "catalog_coverage": 0.3752997601918465,
+    "intra_list_diversity": 0.5623669206166851,
+    "mean_subcats_above_fold": 3.4766146993318485,
+    "pct_slates_ge3_subcats": 0.8262806236080178
+   },
+   "latency": {
+    "t0": {
+     "p50": 0.756,
+     "p95": 1.863,
+     "p99": 2.10206
+    },
+    "t2": {
+     "p50": 5.1434999999999995,
+     "p95": 6.68555,
+     "p99": 7.925539999999995
+    }
+   },
+   "ope_t0": {
+    "note": "not applicable: SASRec needs history; at t=0 it falls back to popularity"
+   }
+  },
+  "_logging_policy": {
+   "bounce_rate": 0.8004444444444444,
+   "cvr": 0.016888888888888887,
+   "mean_reward": -0.7543395555555557,
+   "simulated_true_bounce_rate": 0.8025155555555555
+  },
+  "_next_item": {
+   "sasrec_next_item_HR@10": 0.06904231625835189,
+   "sasrec_next_item_NDCG@10": 0.035845928574457994
+  }
+ },
+ "stage_series": {
+  "F1|Google / Windows / 10am": {
+   "bandit_only": [
+    0.1,
+    0.1
+   ],
+   "hybrid": [
+    0.1,
+    1.0
+   ],
+   "popularity": [
+    0.0,
+    0.0
+   ],
+   "random": [
+    0.1,
+    0.0
+   ],
+   "sasrec_only": [
+    0.0,
+    1.0
+   ],
+   "thompson": [
+    0.0,
+    0.0
+   ]
+  },
+  "F1|TikTok / iOS / 9pm": {
+   "bandit_only": [
+    0.2,
+    0.3
+   ],
+   "hybrid": [
+    0.2,
+    1.0
+   ],
+   "popularity": [
+    0.0,
+    0.0
+   ],
+   "random": [
+    0.0,
+    0.3
+   ],
+   "sasrec_only": [
+    0.0,
+    1.0
+   ],
+   "thompson": [
+    0.1,
+    0.0
+   ]
+  },
+  "F2|Serums (Instagram / iOS)": {
+   "bandit_only": [
+    0.8,
+    0.9,
+    0.9,
+    1.0,
+    1.0
+   ],
+   "hybrid": [
+    0.8,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "popularity": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "random": [
+    0.2,
+    0.0,
+    0.2,
+    0.0,
+    0.1
+   ],
+   "sasrec_only": [
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "thompson": [
+    0.9,
+    0.6,
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  "F2|Trail shoes (Google / Windows)": {
+   "bandit_only": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hybrid": [
+    0.0,
+    0.1,
+    0.0,
+    0.3,
+    0.1
+   ],
+   "popularity": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "random": [
+    0.1,
+    0.2,
+    0.2,
+    0.1,
+    0.2
+   ],
+   "sasrec_only": [
+    0.2,
+    0.1,
+    0.0,
+    0.3,
+    0.1
+   ],
+   "thompson": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "F3|Earbuds: purchase": {
+   "bandit_only": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "hybrid": [
+    0.3,
+    0.5,
+    0.7,
+    0.7,
+    0.6
+   ],
+   "popularity": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "random": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.2
+   ],
+   "sasrec_only": [
+    0.1,
+    0.9,
+    0.9,
+    0.7,
+    0.8
+   ],
+   "thompson": [
+    0.0,
+    0.4,
+    0.0,
+    0.4,
+    0.3
+   ]
+  },
+  "F3|Yoga mats: cart abandon": {
+   "bandit_only": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hybrid": [
+    0.0,
+    0.5,
+    0.6
+   ],
+   "popularity": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "random": [
+    0.0,
+    0.0,
+    0.2
+   ],
+   "sasrec_only": [
+    0.2,
+    0.8,
+    0.8
+   ],
+   "thompson": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "F4|Lipstick -> Tents": {
+   "bandit_only": [
+    0.2,
+    0.2,
+    0.3,
+    0.6,
+    0.8,
+    0.8,
+    0.8,
+    0.8
+   ],
+   "hybrid": [
+    0.2,
+    1.0,
+    1.0,
+    0.0,
+    0.4,
+    0.2,
+    0.6,
+    0.4
+   ],
+   "popularity": [
+    0.0,
+    0.0,
+    0.0,
+    0.2,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "random": [
+    0.1,
+    0.0,
+    0.3,
+    0.0,
+    0.2,
+    0.2,
+    0.1,
+    0.1
+   ],
+   "sasrec_only": [
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.2,
+    0.0,
+    0.1,
+    0.3
+   ],
+   "thompson": [
+    0.4,
+    0.2,
+    0.0,
+    0.7,
+    0.8,
+    0.1,
+    0.2,
+    1.0
+   ]
+  },
+  "F4|Road Shoes -> Smartwatches": {
+   "bandit_only": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1
+   ],
+   "hybrid": [
+    0.0,
+    0.0,
+    0.2,
+    0.0,
+    0.4,
+    0.4,
+    0.4,
+    0.8
+   ],
+   "popularity": [
+    0.2,
+    0.2,
+    0.2,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+   ],
+   "random": [
+    0.1,
+    0.3,
+    0.1,
+    0.2,
+    0.0,
+    0.1,
+    0.1,
+    0.0
+   ],
+   "sasrec_only": [
+    0.2,
+    0.0,
+    0.1,
+    0.0,
+    0.2,
+    0.6,
+    1.0,
+    0.6
+   ],
+   "thompson": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.4,
+    0.0,
+    0.7,
+    0.4
+   ]
+  },
+  "F5|New trail runner": {
+   "bandit_only": [
+    0.2,
+    0.2,
+    0.2,
+    0.4,
+    0.4,
+    0.6
+   ],
+   "hybrid": [
+    0.2,
+    0.2,
+    0.1,
+    0.4,
+    0.5,
+    0.5
+   ],
+   "popularity": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "random": [
+    0.0,
+    0.0,
+    0.2,
+    0.1,
+    0.3,
+    0.0
+   ],
+   "sasrec_only": [
+    0.2,
+    0.1,
+    0.0,
+    0.3,
+    0.4,
+    0.6
+   ],
+   "thompson": [
+    0.1,
+    0.1,
+    0.7,
+    0.1,
+    0.2,
+    0.5
+   ]
+  },
+  "F5|New vitamin-C serum": {
+   "bandit_only": [
+    0.8,
+    0.9,
+    0.9,
+    0.9,
+    1.0,
+    1.0
+   ],
+   "hybrid": [
+    0.8,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "popularity": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "random": [
+    0.1,
+    0.2,
+    0.0,
+    0.0,
+    0.1,
+    0.0
+   ],
+   "sasrec_only": [
+    0.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "thompson": [
+    0.6,
+    0.6,
+    0.6,
+    0.9,
+    0.8,
+    1.0
+   ]
+  }
+ },
+ "config": {
+  "seed": 42,
+  "device": {
+   "prefer_cuda": true,
+   "gpu_id": 0,
+   "bf16": true
+  },
+  "paths": {
+   "outputs": "outputs"
+  },
+  "llm": {
+   "base_url": "http://127.0.0.1:1234/v1",
+   "model": "qwen3-vl-30b-a3b-instruct",
+   "timeout_s": 20,
+   "enabled": true
+  },
+  "data": {
+   "n_items": 2500,
+   "n_sessions": 15000,
+   "emb_dim": 64,
+   "max_events": 8
+  },
+  "sasrec": {
+   "dim": 64,
+   "heads": 2,
+   "layers": 2,
+   "max_len": 20,
+   "dropout": 0.1,
+   "epochs": 60,
+   "batch_size": 128,
+   "lr": 0.002,
+   "n_neg": 128
+  },
+  "bandit": {
+   "n_clusters": 24,
+   "ctx_dim": 32,
+   "alpha0": 0.3,
+   "ridge": 3.0,
+   "ts_scale": 0.5
+  },
+  "reward": {
+   "bounce": -1.0,
+   "engaged_click": 0.1,
+   "add_to_cart": 0.5,
+   "purchase_margin_mult": 2.0
+  },
+  "retrieval": {
+   "candidates": 50,
+   "top_k": 10,
+   "above_fold": 6,
+   "min_subcats": 3,
+   "mmr_lambda": 0.7,
+   "bonus_weight": 1.0,
+   "temperature": 0.2,
+   "cold_boost": 1.2,
+   "cold_exposure_cap": 30
+  },
+  "api": {
+   "host": "127.0.0.1",
+   "port": 5055
+  },
+  "ui": {
+   "port": 8511
+  }
+ }
+}

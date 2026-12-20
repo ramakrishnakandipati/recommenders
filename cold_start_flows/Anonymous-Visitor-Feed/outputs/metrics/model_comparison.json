@@ -1,0 +1,598 @@
+{
+  "hybrid": {
+    "label": "Hybrid (SASRec + bandit)",
+    "flows": {
+      "F1": {
+        "mean_intent_share": 0.575,
+        "final_intent_share": 1.0,
+        "feed_pick_rate": 1.0,
+        "subcats_above_fold": 5.25,
+        "ild": 0.694,
+        "latency_ms": 7.69,
+        "lift": 0.85,
+        "first_intent_in_fold": 0.5,
+        "cold_surfaced": null
+      },
+      "F2": {
+        "mean_intent_share": 0.53,
+        "final_intent_share": 0.55,
+        "feed_pick_rate": 0.625,
+        "subcats_above_fold": 5.3,
+        "ild": 0.772,
+        "latency_ms": 8.895,
+        "lift": 0.15,
+        "first_intent_in_fold": 1.5,
+        "cold_surfaced": null
+      },
+      "F3": {
+        "mean_intent_share": 0.463,
+        "final_intent_share": 0.6,
+        "feed_pick_rate": 0.835,
+        "subcats_above_fold": 4.933,
+        "ild": 0.819,
+        "latency_ms": 8.55,
+        "lift": 0.45,
+        "first_intent_in_fold": 0.5,
+        "cold_surfaced": null
+      },
+      "F4": {
+        "mean_intent_share": 0.375,
+        "final_intent_share": 0.6,
+        "feed_pick_rate": 0.5,
+        "subcats_above_fold": 5.438,
+        "ild": 0.786,
+        "latency_ms": 14.82,
+        "lift": 0.5,
+        "first_intent_in_fold": 1.5,
+        "cold_surfaced": null
+      },
+      "F5": {
+        "mean_intent_share": 0.642,
+        "final_intent_share": 0.75,
+        "feed_pick_rate": 0.7,
+        "subcats_above_fold": 5.417,
+        "ild": 0.751,
+        "latency_ms": 14.83,
+        "lift": 0.25,
+        "first_intent_in_fold": 0.0,
+        "cold_surfaced": 2
+      }
+    },
+    "overall": {
+      "mean_intent_share": 0.517,
+      "final_intent_share": 0.7,
+      "feed_pick_rate": 0.732,
+      "subcats_above_fold": 5.268,
+      "ild": 0.764,
+      "latency_ms": 10.957,
+      "lift": 0.44
+    },
+    "ranking": {
+      "hybrid_slate_HR@10": 0.044543429844097995,
+      "hybrid_slate_NDCG@10": 0.022301945737056527,
+      "catalog_coverage": 0.39488409272581937,
+      "intra_list_diversity": 0.6978015545216328,
+      "mean_subcats_above_fold": 5.1002227171492205,
+      "pct_slates_ge3_subcats": 1.0
+    },
+    "latency": {
+      "t0": {
+        "p50": 7.337,
+        "p95": 8.50695,
+        "p99": 10.062999999999999
+      },
+      "t2": {
+        "p50": 10.501999999999999,
+        "p95": 13.041899999999996,
+        "p99": 14.642419999999989
+      }
+    },
+    "ope_t0": {
+      "bounce_dr": 0.7372202207301862,
+      "cvr_dr": 0.02939323247742418,
+      "bounce_snips": 0.7473582162391028,
+      "cvr_snips": 0.02697529798446999,
+      "sim_true_bounce": 0.7332123497327739,
+      "ess": 268.52612496308564,
+      "policy_name": "LinUCB bandit (t=0)",
+      "note": "hybrid serves the LinUCB slate at t=0"
+    }
+  },
+  "random": {
+    "label": "Random",
+    "flows": {
+      "F1": {
+        "mean_intent_share": 0.1,
+        "final_intent_share": 0.15,
+        "feed_pick_rate": 0.5,
+        "subcats_above_fold": 5.5,
+        "ild": 0.969,
+        "latency_ms": 1.075,
+        "lift": 0.1,
+        "first_intent_in_fold": 0.5,
+        "cold_surfaced": null
+      },
+      "F2": {
+        "mean_intent_share": 0.13,
+        "final_intent_share": 0.15,
+        "feed_pick_rate": 0.25,
+        "subcats_above_fold": 5.9,
+        "ild": 0.961,
+        "latency_ms": 1.145,
+        "lift": 0.0,
+        "first_intent_in_fold": 2.0,
+        "cold_surfaced": null
+      },
+      "F3": {
+        "mean_intent_share": 0.093,
+        "final_intent_share": 0.2,
+        "feed_pick_rate": 0.0,
+        "subcats_above_fold": 5.633,
+        "ild": 0.958,
+        "latency_ms": 1.03,
+        "lift": 0.15,
+        "first_intent_in_fold": null,
+        "cold_surfaced": null
+      },
+      "F4": {
+        "mean_intent_share": 0.119,
+        "final_intent_share": 0.05,
+        "feed_pick_rate": 0.145,
+        "subcats_above_fold": 5.688,
+        "ild": 0.966,
+        "latency_ms": 1.35,
+        "lift": -0.05,
+        "first_intent_in_fold": 5.0,
+        "cold_surfaced": null
+      },
+      "F5": {
+        "mean_intent_share": 0.083,
+        "final_intent_share": 0.0,
+        "feed_pick_rate": 0.2,
+        "subcats_above_fold": 5.583,
+        "ild": 0.947,
+        "latency_ms": 0.975,
+        "lift": -0.05,
+        "first_intent_in_fold": 2.0,
+        "cold_surfaced": 0
+      }
+    },
+    "overall": {
+      "mean_intent_share": 0.105,
+      "final_intent_share": 0.11,
+      "feed_pick_rate": 0.219,
+      "subcats_above_fold": 5.661,
+      "ild": 0.96,
+      "latency_ms": 1.115,
+      "lift": 0.03
+    },
+    "ranking": {
+      "hybrid_slate_HR@10": 0.0022271714922048997,
+      "hybrid_slate_NDCG@10": 0.000959190552501989,
+      "catalog_coverage": 0.8361310951239008,
+      "intra_list_diversity": 0.9588228760158565,
+      "mean_subcats_above_fold": 5.665924276169265,
+      "pct_slates_ge3_subcats": 1.0
+    },
+    "latency": {
+      "t0": {
+        "p50": 0.8285,
+        "p95": 0.9325999999999991,
+        "p99": 1.0262599999999997
+      },
+      "t2": {
+        "p50": 0.855,
+        "p95": 1.1534999999999997,
+        "p99": 2.472429999999999
+      }
+    },
+    "ope_t0": {
+      "bounce_dr": 0.8701155179193644,
+      "cvr_dr": 0.012413933645249781,
+      "bounce_snips": 0.8693191395730818,
+      "cvr_snips": 0.01283685737527779,
+      "sim_true_bounce": 0.8670733333333334,
+      "ess": 1265.5569952951923,
+      "policy_name": "Uniform random"
+    },
+    "cum_regret_6000": 3039.1020000001927
+  },
+  "popularity": {
+    "label": "Popularity",
+    "flows": {
+      "F1": {
+        "mean_intent_share": 0.0,
+        "final_intent_share": 0.0,
+        "feed_pick_rate": 0.0,
+        "subcats_above_fold": 6.0,
+        "ild": 1.005,
+        "latency_ms": 1.065,
+        "lift": 0.0,
+        "first_intent_in_fold": null,
+        "cold_surfaced": null
+      },
+      "F2": {
+        "mean_intent_share": 0.1,
+        "final_intent_share": 0.1,
+        "feed_pick_rate": 0.0,
+        "subcats_above_fold": 6.0,
+        "ild": 1.005,
+        "latency_ms": 1.02,
+        "lift": 0.0,
+        "first_intent_in_fold": null,
+        "cold_surfaced": null
+      },
+      "F3": {
+        "mean_intent_share": 0.15,
+        "final_intent_share": 0.15,
+        "feed_pick_rate": 0.0,
+        "subcats_above_fold": 6.0,
+        "ild": 1.005,
+        "latency_ms": 1.08,
+        "lift": 0.0,
+        "first_intent_in_fold": null,
+        "cold_surfaced": null
+      },
+      "F4": {
+        "mean_intent_share": 0.106,
+        "final_intent_share": 0.1,
+        "feed_pick_rate": 0.07,
+        "subcats_above_fold": 6.0,
+        "ild": 0.991,
+        "latency_ms": 1.055,
+        "lift": 0.0,
+        "first_intent_in_fold": 1.5,
+        "cold_surfaced": null
+      },
+      "F5": {
+        "mean_intent_share": 0.1,
+        "final_intent_share": 0.1,
+        "feed_pick_rate": 0.0,
+        "subcats_above_fold": 6.0,
+        "ild": 1.005,
+        "latency_ms": 1.08,
+        "lift": 0.0,
+        "first_intent_in_fold": null,
+        "cold_surfaced": 0
+      }
+    },
+    "overall": {
+      "mean_intent_share": 0.091,
+      "final_intent_share": 0.09,
+      "feed_pick_rate": 0.014,
+      "subcats_above_fold": 6.0,
+      "ild": 1.002,
+      "latency_ms": 1.06,
+      "lift": 0.0
+    },
+    "ranking": {
+      "hybrid_slate_HR@10": 0.0,
+      "hybrid_slate_NDCG@10": 0.0,
+      "catalog_coverage": 0.004396482813749001,
+      "intra_list_diversity": 1.0049546383537005,
+      "mean_subcats_above_fold": 6.0,
+      "pct_slates_ge3_subcats": 1.0
+    },
+    "latency": {
+      "t0": {
+        "p50": 0.7565,
+        "p95": 0.8092,
+        "p99": 0.91908
+      },
+      "t2": {
+        "p50": 0.846,
+        "p95": 2.4305,
+        "p99": 2.61655
+      }
+    },
+    "ope_t0": {
+      "bounce_dr": 0.8117519095094301,
+      "cvr_dr": 0.009340788878952023,
+      "bounce_snips": 0.8052396050910728,
+      "cvr_snips": 0.008975002858307603,
+      "sim_true_bounce": 0.7709915455489766,
+      "ess": 302.1468132038355,
+      "policy_name": "Global best arm (non-contextual)"
+    }
+  },
+  "bandit_only": {
+    "label": "LinUCB bandit",
+    "flows": {
+      "F1": {
+        "mean_intent_share": 0.175,
+        "final_intent_share": 0.2,
+        "feed_pick_rate": 1.0,
+        "subcats_above_fold": 5.25,
+        "ild": 0.806,
+        "latency_ms": 8.515,
+        "lift": 0.05,
+        "first_intent_in_fold": 0.0,
+        "cold_surfaced": null
+      },
+      "F2": {
+        "mean_intent_share": 0.46,
+        "final_intent_share": 0.5,
+        "feed_pick_rate": 0.5,
+        "subcats_above_fold": 4.7,
+        "ild": 0.76,
+        "latency_ms": 7.705,
+        "lift": 0.1,
+        "first_intent_in_fold": 0.0,
+        "cold_surfaced": null
+      },
+      "F3": {
+        "mean_intent_share": 0.15,
+        "final_intent_share": 0.15,
+        "feed_pick_rate": 0.25,
+        "subcats_above_fold": 3.8,
+        "ild": 0.761,
+        "latency_ms": 7.79,
+        "lift": 0.0,
+        "first_intent_in_fold": 0.0,
+        "cold_surfaced": null
+      },
+      "F4": {
+        "mean_intent_share": 0.287,
+        "final_intent_share": 0.45,
+        "feed_pick_rate": 0.215,
+        "subcats_above_fold": 4.062,
+        "ild": 0.675,
+        "latency_ms": 8.07,
+        "lift": 0.35,
+        "first_intent_in_fold": 4.0,
+        "cold_surfaced": null
+      },
+      "F5": {
+        "mean_intent_share": 0.625,
+        "final_intent_share": 0.8,
+        "feed_pick_rate": 0.6,
+        "subcats_above_fold": 4.583,
+        "ild": 0.765,
+        "latency_ms": 7.345,
+        "lift": 0.3,
+        "first_intent_in_fold": 0.0,
+        "cold_surfaced": 0
+      }
+    },
+    "overall": {
+      "mean_intent_share": 0.34,
+      "final_intent_share": 0.42,
+      "feed_pick_rate": 0.513,
+      "subcats_above_fold": 4.479,
+      "ild": 0.754,
+      "latency_ms": 7.885,
+      "lift": 0.16
+    },
+    "ranking": {
+      "hybrid_slate_HR@10": 0.008908685968819599,
+      "hybrid_slate_NDCG@10": 0.005069491685962956,
+      "catalog_coverage": 0.07234212629896083,
+      "intra_list_diversity": 0.7066629332529676,
+      "mean_subcats_above_fold": 4.2694877505567925,
+      "pct_slates_ge3_subcats": 1.0
+    },
+    "latency": {
+      "t0": {
+        "p50": 7.4055,
+        "p95": 9.613299999999999,
+        "p99": 15.50141999999999
+      },
+      "t2": {
+        "p50": 7.5495,
+        "p95": 9.6662,
+        "p99": 12.460999999999975
+      }
+    },
+    "ope_t0": {
+      "bounce_dr": 0.7372202207301862,
+      "cvr_dr": 0.02939323247742418,
+      "bounce_snips": 0.7473582162391028,
+      "cvr_snips": 0.02697529798446999,
+      "sim_true_bounce": 0.7332123497327739,
+      "ess": 268.52612496308564,
+      "policy_name": "LinUCB bandit (t=0)"
+    },
+    "cum_regret_6000": 2131.6239999999234
+  },
+  "thompson": {
+    "label": "Thompson sampling",
+    "flows": {
+      "F1": {
+        "mean_intent_share": 0.025,
+        "final_intent_share": 0.0,
+        "feed_pick_rate": 0.5,
+        "subcats_above_fold": 3.5,
+        "ild": 0.64,
+        "latency_ms": 17.965,
+        "lift": -0.05,
+        "first_intent_in_fold": null,
+        "cold_surfaced": null
+      },
+      "F2": {
+        "mean_intent_share": 0.39,
+        "final_intent_share": 0.4,
+        "feed_pick_rate": 0.375,
+        "subcats_above_fold": 4.4,
+        "ild": 0.748,
+        "latency_ms": 10.215,
+        "lift": -0.05,
+        "first_intent_in_fold": 0.0,
+        "cold_surfaced": null
+      },
+      "F3": {
+        "mean_intent_share": 0.11,
+        "final_intent_share": 0.15,
+        "feed_pick_rate": 0.25,
+        "subcats_above_fold": 3.767,
+        "ild": 0.793,
+        "latency_ms": 9.895,
+        "lift": 0.15,
+        "first_intent_in_fold": 1.0,
+        "cold_surfaced": null
+      },
+      "F4": {
+        "mean_intent_share": 0.306,
+        "final_intent_share": 0.7,
+        "feed_pick_rate": 0.14,
+        "subcats_above_fold": 4.125,
+        "ild": 0.731,
+        "latency_ms": 9.705,
+        "lift": 0.5,
+        "first_intent_in_fold": 6.0,
+        "cold_surfaced": null
+      },
+      "F5": {
+        "mean_intent_share": 0.517,
+        "final_intent_share": 0.75,
+        "feed_pick_rate": 0.6,
+        "subcats_above_fold": 4.25,
+        "ild": 0.735,
+        "latency_ms": 9.74,
+        "lift": 0.4,
+        "first_intent_in_fold": 1.0,
+        "cold_surfaced": 2
+      }
+    },
+    "overall": {
+      "mean_intent_share": 0.27,
+      "final_intent_share": 0.4,
+      "feed_pick_rate": 0.373,
+      "subcats_above_fold": 4.008,
+      "ild": 0.729,
+      "latency_ms": 11.504,
+      "lift": 0.19
+    },
+    "ranking": {
+      "hybrid_slate_HR@10": 0.008908685968819599,
+      "hybrid_slate_NDCG@10": 0.0028499673550628607,
+      "catalog_coverage": 0.08832933653077538,
+      "intra_list_diversity": 0.7363422535575578,
+      "mean_subcats_above_fold": 4.151447661469933,
+      "pct_slates_ge3_subcats": 1.0
+    },
+    "latency": {
+      "t0": {
+        "p50": 9.5435,
+        "p95": 12.6496,
+        "p99": 18.48943
+      },
+      "t2": {
+        "p50": 9.595500000000001,
+        "p95": 13.03585,
+        "p99": 13.466289999999997
+      }
+    },
+    "ope_t0": {
+      "bounce_dr": 0.7716452758745741,
+      "cvr_dr": 0.028899385675152125,
+      "bounce_snips": 0.774188642137317,
+      "cvr_snips": 0.027155463350307878,
+      "sim_true_bounce": 0.7595176800000001,
+      "ess": 365.03337214323795,
+      "policy_name": "Thompson sampling (t=0)"
+    },
+    "cum_regret_6000": 2752.882000000085
+  },
+  "sasrec_only": {
+    "label": "SASRec only",
+    "flows": {
+      "F1": {
+        "mean_intent_share": 0.5,
+        "final_intent_share": 1.0,
+        "feed_pick_rate": 0.0,
+        "subcats_above_fold": 4.5,
+        "ild": 0.748,
+        "latency_ms": 2.775,
+        "lift": 1.0,
+        "first_intent_in_fold": 1.0,
+        "cold_surfaced": null
+      },
+      "F2": {
+        "mean_intent_share": 0.47,
+        "final_intent_share": 0.55,
+        "feed_pick_rate": 0.5,
+        "subcats_above_fold": 4.3,
+        "ild": 0.699,
+        "latency_ms": 4.36,
+        "lift": 0.45,
+        "first_intent_in_fold": 2.0,
+        "cold_surfaced": null
+      },
+      "F3": {
+        "mean_intent_share": 0.64,
+        "final_intent_share": 0.8,
+        "feed_pick_rate": 0.71,
+        "subcats_above_fold": 4.1,
+        "ild": 0.734,
+        "latency_ms": 3.85,
+        "lift": 0.65,
+        "first_intent_in_fold": 1.0,
+        "cold_surfaced": null
+      },
+      "F4": {
+        "mean_intent_share": 0.331,
+        "final_intent_share": 0.45,
+        "feed_pick_rate": 0.5,
+        "subcats_above_fold": 4.312,
+        "ild": 0.695,
+        "latency_ms": 4.465,
+        "lift": 0.35,
+        "first_intent_in_fold": 1.0,
+        "cold_surfaced": null
+      },
+      "F5": {
+        "mean_intent_share": 0.55,
+        "final_intent_share": 0.8,
+        "feed_pick_rate": 0.3,
+        "subcats_above_fold": 4.0,
+        "ild": 0.669,
+        "latency_ms": 4.53,
+        "lift": 0.7,
+        "first_intent_in_fold": 2.0,
+        "cold_surfaced": 1
+      }
+    },
+    "overall": {
+      "mean_intent_share": 0.498,
+      "final_intent_share": 0.72,
+      "feed_pick_rate": 0.402,
+      "subcats_above_fold": 4.242,
+      "ild": 0.709,
+      "latency_ms": 3.996,
+      "lift": 0.63
+    },
+    "ranking": {
+      "hybrid_slate_HR@10": 0.062360801781737196,
+      "hybrid_slate_NDCG@10": 0.03063973972418239,
+      "catalog_coverage": 0.3752997601918465,
+      "intra_list_diversity": 0.5623669206166851,
+      "mean_subcats_above_fold": 3.4766146993318485,
+      "pct_slates_ge3_subcats": 0.8262806236080178
+    },
+    "latency": {
+      "t0": {
+        "p50": 0.756,
+        "p95": 1.863,
+        "p99": 2.10206
+      },
+      "t2": {
+        "p50": 5.1434999999999995,
+        "p95": 6.68555,
+        "p99": 7.925539999999995
+      }
+    },
+    "ope_t0": {
+      "note": "not applicable: SASRec needs history; at t=0 it falls back to popularity"
+    }
+  },
+  "_logging_policy": {
+    "bounce_rate": 0.8004444444444444,
+    "cvr": 0.016888888888888887,
+    "mean_reward": -0.7543395555555557,
+    "simulated_true_bounce_rate": 0.8025155555555555
+  },
+  "_next_item": {
+    "sasrec_next_item_HR@10": 0.06904231625835189,
+    "sasrec_next_item_NDCG@10": 0.035845928574457994
+  }
+}

@@ -89,8 +89,9 @@ def _stage_metrics(pipe, rec, tsub, tcat, cold_id=None):
                 **{"lat_" + k: v for k, v in lat.items()})
 
 
-def run_example(pipe, flow: Dict, ex: Dict, sid: Optional[str] = None) -> Dict:
-    sid = sid or "flow-%s-%s" % (flow["id"], abs(hash(ex["name"])) % 10**6)
+def run_example(pipe, flow: Dict, ex: Dict, sid: Optional[str] = None, policy: str = "hybrid") -> Dict:
+    import hashlib
+    sid = sid or "flow-%s-%s-%s" % (flow["id"], policy, hashlib.md5(ex["name"].encode()).hexdigest()[:6])
     ctx = dict(ex["context"]); cat_of = pipe.catalog.drop_duplicates("sub_category").set_index("sub_category")["category"].to_dict()
     steps = ex["steps"]; stages: List[Dict] = []; total_reward = 0.0; margin_won = 0.0; outcome = "engaged_click"; ingest = None; cold_id = None
     likely_cat = likely_category(ctx, pipe.cfg.seed) if ex.get("likely_intent") else None
@@ -107,7 +108,7 @@ def run_example(pipe, flow: Dict, ex: Dict, sid: Optional[str] = None) -> Dict:
     for i in range(len(steps) + 1):
         nxt = steps[i] if i < len(steps) else steps[-1]
         tsub = nxt.get("intent_sub"); tcat = cat_of.get(tsub) if tsub else likely_cat
-        rec = pipe.recommend(sid, ctx, None, 10, record=False)
+        rec = pipe.recommend(sid, ctx, None, 10, record=False, policy=policy)
         m = _stage_metrics(pipe, rec, tsub, tcat, cold_id); m["stage"] = i; m["target"] = tsub or tcat
         if i < len(steps):
             st = steps[i]; picked = None; src = "feed"
@@ -160,12 +161,12 @@ def run_example(pipe, flow: Dict, ex: Dict, sid: Optional[str] = None) -> Dict:
     return dict(flow_id=flow["id"], example=ex["name"], context=ctx, ingest=ingest, stages=stages, overall=overall)
 
 
-def run_all(pipe, only: Optional[List[str]] = None) -> Dict:
+def run_all(pipe, only: Optional[List[str]] = None, policy: str = "hybrid") -> Dict:
     snap = _snapshot(pipe.bandit); out = {"flows": []}
     try:
         for f in FLOWS:
             if only and f["id"] not in only: continue
-            exs = [run_example(pipe, f, ex) for ex in f["examples"]]
+            exs = [run_example(pipe, f, ex, policy=policy) for ex in f["examples"]]
             num = {k: float(np.mean([e["overall"][k] for e in exs])) for k in ("total_shaped_reward", "match_t0", "match_final", "match_lift", "latency_mean_ms", "min_subcats_above_fold")}
             out["flows"].append(dict(id=f["id"], title=f["title"], description=f["description"], examples=exs, aggregate={k: round(v, 3) for k, v in num.items()}))
     finally:

@@ -94,12 +94,16 @@ class Pipeline:
     # ---- main API --------------------------------------------------------------
     @torch.no_grad()
     def recommend(self, session_id: str, context: Dict, events: Optional[List[Dict]] = None, top_k: int = 10,
-                  overrides: Optional[Dict] = None, explore: str = "ucb", record: bool = True) -> Dict:
+                  overrides: Optional[Dict] = None, explore: str = "ucb", record: bool = True, policy: str = "hybrid") -> Dict:
+        """policy: hybrid (default, production) | bandit_only | thompson | sasrec_only | popularity | random (comparison baselines)."""
         ov = overrides or {}; lat: Dict[str, float] = {}; T0 = time.perf_counter()
         sess = self._session(session_id, context)
         if events is not None:
             sess["events"] = list(events); sess["t"] = len(events)
         evs = sess["events"]; t = len(evs); rc = self.cfg.retrieval; self.dm.sync()
+        if policy in ("random", "popularity", "sasrec_only"):
+            return self._plain_policy(session_id, sess, policy, top_k, T0, record)
+        if policy == "thompson": explore = "thompson"
         t1 = time.perf_counter(); x = torch.as_tensor(encode_context(context), device=self.dev); lat["context_encode"] = (time.perf_counter() - t1) * 1e3
         alpha0 = ov.get("alpha0"); decay_k = t  # exploration decays with in-session step
         alpha = (alpha0 if alpha0 is not None else self.bandit.alpha0) / np.sqrt(decay_k + 1)
@@ -109,7 +113,7 @@ class Pipeline:
         mu_a = mu[0].cpu().numpy(); var_a = var[0].cpu().numpy(); self.dm.sync(); lat["bandit"] = (time.perf_counter() - t1) * 1e3
         seen = {int(e["item_id"]) for e in evs}
         sas = None; attn = None
-        if t == 0 or not self.trained:
+        if t == 0 or not self.trained or policy in ("bandit_only", "thompson"):
             stage = "zero_click_bandit"
             t1 = time.perf_counter()
             score_arm = mu_a + alpha * np.sqrt(var_a)
@@ -128,7 +132,7 @@ class Pipeline:
             lat["retrieve"] = (time.perf_counter() - t1) * 1e3
         t1 = time.perf_counter()
         extra = None; cold_match: List[int] = []
-        if self.cold:   # zero-history SKUs: inject if they match the live intent and give them a decaying exposure bonus
+        if self.cold and policy == "hybrid":   # zero-history SKUs: inject if they match the live intent and give them a decaying exposure bonus
             recent = {self.subcats[self.row_of[int(e["item_id"])]] for e in evs[-3:] if int(e["item_id"]) in self.row_of}
             top_arm_set = set(np.argsort(-(mu_a + alpha * np.sqrt(var_a)))[:6].tolist())
             for cid in self.cold:
@@ -146,7 +150,7 @@ class Pipeline:
                                   lam=ov.get("mmr_lambda"), bonus_weight=ov.get("bonus_weight"), temperature=ov.get("temperature"), extra=extra)
         # exposure floor: a matching zero-history SKU below its impression cap is guaranteed the last slot (rank = top_k)
         cap = rc.get("cold_exposure_cap", 30)
-        eligible = [r_ for r_ in cold_match if self.cold.get(int(self.ids[r_]), cap) < cap and r_ not in {o["row"] for o in res["items"]}]
+        eligible = [] if policy != "hybrid" else [r_ for r_ in cold_match if self.cold.get(int(self.ids[r_]), cap) < cap and r_ not in {o["row"] for o in res["items"]}]
         if eligible and len(res["items"]) > rc["above_fold"]:
             r_ = min(eligible, key=lambda q: self.cold[int(self.ids[q])]); last = res["items"][-1]
             res["items"][-1] = dict(row=int(r_), rank=last["rank"], score=last["score"], exploit_score=last["exploit_score"], ucb_bonus=float(rc.get("cold_boost", 1.2)),
@@ -171,6 +175,31 @@ class Pipeline:
         return dict(session_id=session_id, stage=stage, t=t, top_k=top_k, alpha=float(alpha), items=items[:top_k],
                     exploration={"explore": res["n_explore"], "exploit": res["n_exploit"]},
                     subcats_above_fold=res["n_subcats_above_fold"], latency_ms={k: round(v, 3) for k, v in lat.items()})
+
+    @torch.no_grad()
+    def _plain_policy(self, session_id: str, sess: Dict, policy: str, top_k: int, T0: float, record: bool) -> Dict:
+        """Comparison baselines that use none of the hybrid machinery (no MMR, no guardrail, no bandit)."""
+        evs = sess["events"]; t = len(evs); seen = {int(e["item_id"]) for e in evs}; lat: Dict[str, float] = {"context_encode": 0.0, "bandit": 0.0, "sasrec": 0.0, "rerank": 0.0}
+        t1 = time.perf_counter(); avail = np.array([r for r in range(len(self.ids)) if int(self.ids[r]) not in seen])
+        if policy == "random":
+            rows = np.random.default_rng(int(hashlib.md5((session_id + str(t)).encode()).hexdigest()[:8], 16)).choice(avail, top_k, replace=False)
+        elif policy == "popularity" or t == 0:        # SASRec has nothing to encode at t=0 -> falls back to popularity
+            rows = avail[np.argsort(-self.pop[avail])][:top_k]
+        else:
+            t2 = time.perf_counter(); u = self.user_vector(evs); self.dm.sync(); lat["sasrec"] = (time.perf_counter() - t2) * 1e3
+            sc, ids = self.index.search(u, top_k + len(seen)); rows = np.array([self.row_of[int(i)] for i in ids[0] if int(i) not in seen][:top_k])
+        lat["retrieve"] = (time.perf_counter() - t1) * 1e3 - lat["sasrec"]
+        items = []
+        for rank, r in enumerate(rows, 1):
+            row = self.catalog.iloc[r]
+            items.append(dict(item_id=int(row.item_id), name=row["name"], category=row.category, collection=row.collection, sub_category=row.sub_category,
+                              arm=int(row.arm), price=float(row.price), margin=float(row.margin), rank=rank, score=0.0, propensity=round(1.0 / top_k, 5),
+                              mode="explore" if policy == "random" else "exploit", ucb_bonus=0.0))
+        fold = self.cfg.retrieval["above_fold"]; lat["total"] = (time.perf_counter() - T0) * 1e3
+        if record: self.telemetry.append({"ts": time.time(), "stage": policy, **{k: round(v, 3) for k, v in lat.items()}})
+        n_ex = sum(i["mode"] == "explore" for i in items)
+        return dict(session_id=session_id, stage=policy, t=t, top_k=top_k, alpha=0.0, items=items, exploration={"explore": n_ex, "exploit": len(items) - n_ex},
+                    subcats_above_fold=len({i["sub_category"] for i in items[:fold]}), latency_ms={k: round(v, 3) for k, v in lat.items()})
 
     def attention(self, session_id: str):
         sess = self.store.get(session_id) or {"events": []}

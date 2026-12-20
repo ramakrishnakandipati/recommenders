@@ -175,3 +175,11 @@ def test_flows_five_by_two_with_stage_and_overall_metrics(client):
     assert f3[0]["overall"]["outcome"] == "first_session_purchase" and f3[1]["overall"]["total_shaped_reward"] < f3[0]["overall"]["total_shaped_reward"]
     assert all(e["overall"]["cold_first_stage"] is not None for e in res["flows"][4]["examples"])   # cold SKUs surface
     assert res["overall"]["n_examples"] == 10
+
+
+def test_policy_parameter_returns_full_slates(client):
+    pipe = client.application.pipe
+    ctx = {"utm_source": "tiktok", "utm_campaign": "influencer_drop", "referrer": "tiktok.com", "device_os": "ios", "geo_region": "us-west", "hour_of_day": 21}
+    for pol in ["random", "popularity", "bandit_only", "thompson", "sasrec_only", "hybrid"]:
+        r = pipe.recommend("pol_" + pol, ctx, [], top_k=10, policy=pol)
+        assert len(r["items"]) == 10 and len({i["item_id"] for i in r["items"]}) == 10, pol

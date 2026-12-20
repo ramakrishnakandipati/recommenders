@@ -44,24 +44,45 @@ Five flows x two examples. A scripted anonymous visitor acts on the live feed (c
 
 | Flow | Example | Outcome | Intent share t0 -> final | Shaped reward | 1st intent item above fold (stage) | Feed picks | Explore t0 -> end | alpha t0 -> end | Latency mean / max ms |
 |---|---|---|---|---|---|---|---|---|---|
-| F1 | TikTok / iOS / 9pm | engaged_click | 0.20 -> 1.00 (+0.80) | +0.10 | 0 | 1.0 | 0.2 -> 0.0 | 0.30 -> 0.21 | 8.3 / 9.8 |
-| F1 | Google / Windows / 10am | engaged_click | 0.10 -> 1.00 (+0.90) | +0.10 | 1 | 1.0 | 0.2 -> 0.1 | 0.30 -> 0.21 | 8.8 / 10.8 |
-| F2 | Trail shoes (Google / Windows) | add_to_cart | 0.00 -> 0.10 (+0.10) | +0.80 | 3 | 0.25 | 0.3 -> 0.1 | 0.30 -> 0.13 | 8.2 / 9.0 |
-| F2 | Serums (Instagram / iOS) | add_to_cart | 0.80 -> 1.00 (+0.20) | +0.80 | 0 | 1.0 | 0.3 -> 0.0 | 0.30 -> 0.13 | 8.1 / 8.7 |
-| F3 | Earbuds: purchase | first_session_purchase | 0.30 -> 0.60 (+0.30) | +1.40 | 0 | 1.0 | 0.1 -> 0.0 | 0.30 -> 0.13 | 9.5 / 12.8 |
-| F3 | Yoga mats: cart abandon | cart_abandon_bounce | 0.00 -> 0.60 (+0.60) | -0.40 | 1 | 0.67 | 0.5 -> 0.0 | 0.30 -> 0.17 | 10.2 / 11.7 |
-| F4 | Road Shoes -> Smartwatches | engaged_click | 0.00 -> 0.80 (+0.80) | +0.70 | 2 | 0.43 | 0.3 -> 0.1 | 0.30 -> 0.11 | 9.6 / 11.8 |
-| F4 | Lipstick -> Tents | engaged_click | 0.20 -> 0.40 (+0.20) | +0.70 | 1 | 0.57 | 0.4 -> 0.1 | 0.30 -> 0.11 | 10.0 / 11.1 |
-| F5 | New trail runner | first_session_purchase | 0.20 -> 0.50 (+0.30) | +1.10 | 0 | 0.4 | 0.4 -> 0.1 | 0.30 -> 0.12 | 10.1 / 12.4 |
-| F5 | New vitamin-C serum | add_to_cart | 0.80 -> 1.00 (+0.20) | +0.90 | 0 | 1.0 | 0.5 -> 0.1 | 0.30 -> 0.12 | 9.8 / 11.9 |
+| F1 | TikTok / iOS / 9pm | engaged_click | 0.20 -> 1.00 (+0.80) | +0.10 | 0 | 1.00 | 0.2 -> 0.0 | 0.30 -> 0.21 | 7.9 / 8.9 |
+| F1 | Google / Windows / 10am | engaged_click | 0.10 -> 1.00 (+0.90) | +0.10 | 1 | 1.00 | 0.2 -> 0.1 | 0.30 -> 0.21 | 7.5 / 8.5 |
+| F2 | Trail shoes (Google / Windows) | add_to_cart | 0.00 -> 0.10 (+0.10) | +0.80 | 3 | 0.25 | 0.3 -> 0.1 | 0.30 -> 0.13 | 9.0 / 10.7 |
+| F2 | Serums (Instagram / iOS) | add_to_cart | 0.80 -> 1.00 (+0.20) | +0.80 | 0 | 1.00 | 0.3 -> 0.0 | 0.30 -> 0.13 | 8.8 / 9.6 |
+| F3 | Earbuds: purchase | first_session_purchase | 0.30 -> 0.60 (+0.30) | +1.40 | 0 | 1.00 | 0.1 -> 0.0 | 0.30 -> 0.13 | 8.6 / 9.5 |
+| F3 | Yoga mats: cart abandon | cart_abandon_bounce | 0.00 -> 0.60 (+0.60) | -0.40 | 1 | 0.67 | 0.5 -> 0.0 | 0.30 -> 0.17 | 8.5 / 9.5 |
+| F4 | Road Shoes -> Smartwatches | engaged_click | 0.00 -> 0.80 (+0.80) | +0.70 | 2 | 0.43 | 0.3 -> 0.1 | 0.30 -> 0.11 | 9.3 / 12.3 |
+| F4 | Lipstick -> Tents | engaged_click | 0.20 -> 0.40 (+0.20) | +0.70 | 1 | 0.57 | 0.4 -> 0.1 | 0.30 -> 0.11 | 20.3 / 97.7 |
+| F5 | New trail runner | first_session_purchase | 0.20 -> 0.50 (+0.30) | +1.10 | 0 | 0.40 | 0.4 -> 0.1 | 0.30 -> 0.12 | 15.5 / 27.0 |
+| F5 | New vitamin-C serum | add_to_cart | 0.80 -> 1.00 (+0.20) | +0.90 | 0 | 1.00 | 0.5 -> 0.1 | 0.30 -> 0.12 | 14.1 / 20.7 |
 
-**Across all 10 journeys:** mean intent-category share lift **+44 pp**, 2 first-session purchases, mean stage latency **9.2 ms** (max 12.8 ms), at least **4** sub-categories above the fold in every stage.
+**Across all 10 journeys:** mean intent-category share lift **+44 pp**, 2 first-session purchases, mean stage latency **11.0 ms** (max 97.7 ms), at least **4** sub-categories above the fold in every stage.
 
 Flows: **F1** zero-click landing (t=0 bandit) - **F2** intent lock-in (hand-off to SASRec at stage 1) - **F3** cart -> purchase and reward shaping (B abandons the cart: total reward -0.40) - **F4** mid-session intent shift (new intent reaches >=40% of the feed 1/1 action(s) after the shift) - **F5** cold-start SKU ingestion -> surfacing -> conversion (the LLM-tagged SKU is in the feed from stage 0/0, best rank 2 / 1, and the visitor converts in both examples).
 
 Honest reading: category-level lock-in is strong (F1: one click takes the intent category from 10-20% of the feed to 100%). Sub-category share stays low (about 0.1-0.5) because the MMR guardrail deliberately spreads the feed, and the small SASRec is weak on rarer sub-categories. The weakest journey is **F2 trail shoes**: the intent category only reaches 0.10 of the feed and the visitor had to navigate via search in 3 of 4 steps (feed-pick rate 0.25)).
 
 ![flows intent match](outputs/visualizations/flows_intent_match.png)
+
+## Model comparison across the flows (`python -m src.model_comparison`)
+
+The same 10 journeys are replayed with six ranking policies via `Pipeline.recommend(..., policy=...)`: `random`, `popularity`, `bandit_only` (LinUCB), `thompson`, `sasrec_only`, `hybrid` (production). Only the ranking changes; visitor behaviour, bandit restore and metrics are identical. Output: `outputs/metrics/model_comparison.json`, `model_comparison_overall.csv`, `model_comparison_stage_metrics.csv`.
+
+| Policy | Mean intent share | Final intent share | Feed-pick rate | Sub-cats above fold | HR@10 (slate) | Slates >=3 sub-cats | p99 ms (2 events) |
+|---|---|---|---|---|---|---|---|
+| Random | 0.10 | 0.11 | 0.22 | 5.66 | 0.2% | 100% | 2.5 |
+| Popularity | 0.09 | 0.09 | 0.01 | 6.00 | 0.0% | 100% | 2.6 |
+| LinUCB bandit | 0.34 | 0.42 | 0.51 | 4.48 | 0.9% | 100% | 12.5 |
+| Thompson sampling | 0.27 | 0.40 | 0.37 | 4.01 | 0.9% | 100% | 13.5 |
+| SASRec only | 0.50 | 0.72 | 0.40 | 4.24 | 6.2% | 83% | 7.9 |
+| Hybrid (SASRec + bandit) | 0.52 | 0.70 | 0.73 | 5.27 | 4.5% | 100% | 14.6 |
+
+Reading: the hybrid is best on what the visitor feels (intent share, feed-pick rate) and is the only policy with a diversity guarantee and a cold-SKU exposure path; SASRec-only is best on raw next-item HR@10 but breaks the 3-sub-category rule in ~17% of slates; LinUCB/Thompson cannot follow in-session intent. All data is synthetic, so treat the comparison as relative.
+
+![model comparison](outputs/visualizations/model_comparison_flows.png)
+
+## Presentation
+
+`presentation/Anonymous_Visitor_Feed_Presentation.pptx` (91 slides): table of contents, end-to-end flow documentation, all models, model comparison across flows, overall / flow-level / stage-level metrics, the Streamlit screenshots as a story, appendix (config, data, OPE math, latency, per-journey stage tables) and a glossary of abbreviations and domain terms. Rebuild: `cd presentation && npm install && python prepare_data.py && node build_deck.js` (numbers come from `outputs/metrics`).
 
 ## Layout
 

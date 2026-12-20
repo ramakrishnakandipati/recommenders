@@ -153,7 +153,7 @@ def run_regret(cfg, pipe):
     return res
 
 
-def run_ranking(cfg, pipe, n_sess=1200):
+def run_ranking(cfg, pipe, n_sess=1200, policy="hybrid"):
     from .train import build_sequences, eval_next_item
     sess = pd.read_parquet(cfg.sub("data") / "sessions.parquet"); te = sess[sess.split == "test"]
     L = cfg.sasrec["max_len"]; I, A, D = build_sequences(te, L)
@@ -167,7 +167,7 @@ def run_ranking(cfg, pipe, n_sess=1200):
     for sid, ev, r in multi:
         evs = [dict(item_id=e[0], action=e[1], ts=e[2]) for e in ev[:-1]]
         ctx = dict(utm_source=r.utm_source, utm_campaign=r.utm_campaign, referrer=r.referrer, device_os=r.device_os, geo_region=r.geo_region, hour_of_day=r.hour_of_day)
-        out = pipe.recommend("eval_" + sid, ctx, evs, 10, record=False)
+        out = pipe.recommend("eval_" + sid, ctx, evs, 10, record=False, policy=policy)
         ids = [i["item_id"] for i in out["items"]]; items_seen.update(ids); sub6.append(out["subcats_above_fold"])
         if ev[-1][0] in ids: hits += 1; ndcg += 1 / np.log2(ids.index(ev[-1][0]) + 2)
         E = pipe.content[[pipe.row_of[i] for i in ids]]; S = E @ E.T; ilds.append(float(1 - (S.sum() - len(ids)) / (len(ids) * (len(ids) - 1))))
