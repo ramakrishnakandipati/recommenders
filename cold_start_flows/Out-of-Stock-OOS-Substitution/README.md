@@ -172,23 +172,23 @@ sequenceDiagram
     participant I as FAISS index
     participant G as Graph
     participant F as FeatureStore
-    participant X as XGBoost (CPU copy)
+    participant X as XGBoost CPU copy
     participant V as Qwen3-VL
     C->>A: sku_id, node, k, tau, safety_stock_min, price cap
-    A->>R: retrieve(sku, node)
+    A->>R: retrieve for sku and node
     R->>I: content top-300 (0.4 ms)
     R->>G: transition row and N_i (0.1 ms)
-    R->>R: alpha = N / (N + tau); fuse; normalise
-    R->>F: same leaf, hard facets, stock at node, price cap (0.8 ms)
+    R->>R: compute alpha, fuse and normalise scores
+    R->>F: check leaf, facets, node stock and price cap (0.8 ms)
     F-->>R: eligible set plus a reason for every rejection
     R->>X: 11 features per candidate (1.2 ms)
     X-->>R: P(accept)
     R-->>A: top-K, scores, badges, stage timings
-    opt rationale=true
+    opt rationale requested
       A->>V: one batched call, facts only (about 1.3 s)
       V-->>A: sentences, or fallback templates
     end
-    A-->>C: JSON with source = vlm or rule_fallback
+    A-->>C: JSON, rationale source is vlm or rule_fallback
 ```
 
 1. The API validates the request (400 on bad input) and gets the shared `Service`.
@@ -212,11 +212,11 @@ sequenceDiagram
     UI->>API: title, specs, image (path or base64)
     API->>VLM: image + title, return JSON facets
     VLM-->>API: facets (or regex fallback if offline)
-    API->>API: facts in title and specs override visual guesses
+    API->>API: title and spec facts override visual guesses
     API->>ENC: embed image + text
     ENC-->>API: 512-d vector
     API->>IDX: add_sku (searchable at once, in memory)
-    API->>RT: retrieve, N = 0 so alpha = 0
+    API->>RT: retrieve with N = 0, so alpha = 0
     RT-->>API: guardrailed, XGBoost-ranked substitutes
     API-->>UI: facets, timings (VLM, CLIP, index), substitutes
 ```
