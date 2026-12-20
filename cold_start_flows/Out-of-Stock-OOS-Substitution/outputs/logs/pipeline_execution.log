@@ -1,25 +1,32 @@
-2026-12-19 21:54:55,185 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "env"}
-2026-12-19 21:54:57,246 | INFO    | oos.pipeline | {"event": "environment", "python": "3.9.7", "torch": "2.8.0+cu128", "cuda_available": true, "device": "cuda", "torch_cuda_build": "12.8", "gpu": "NVIDIA GeForce RTX 3090", "vram_total_mb": 24576, "compute_capability": "8.6", "faiss": {"version": "1.13.0", "gpu_api": false, "gpus": 0}, "xgboost": "2.1.4", "vlm": {"base_url": "http://127.0.0.1:1234/v1", "model": "qwen3-vl-30b-a3b-instruct", "enabled": true, "status": "online", "model_listed": true, "mode": "vlm", "latency_ms": 58.9}}
-2026-12-19 21:54:57,251 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "env", "seconds": 2.1}
-2026-12-19 21:54:57,251 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "data"}
-2026-12-19 21:54:57,772 | INFO    | oos.pipeline | catalog 1500 SKUs, inventory 7500 rows
-2026-12-19 21:55:09,437 | INFO    | oos.pipeline | {"event": "data_generated", "n_skus": 1500, "n_events": 50000, "cold_skus": 300, "cold_skus_with_zero_graph_switches": 300, "events_by_split": {"graph": 23893, "test": 10622, "rank_train": 10460, "rank_val": 5025}, "accept_rate": 0.3924, "click_rate": 0.6046, "stock_status": {"healthy": 5357, "oos": 1705, "low": 438}, "median_graph_N_warm": 5.0, "seconds": 12.2}
-2026-12-19 21:55:09,439 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "data", "seconds": 12.2}
-2026-12-19 21:55:09,439 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "embeddings"}
-2026-12-19 21:55:16,518 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "embeddings", "seconds": 7.1}
-2026-12-19 21:55:16,518 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "graph"}
-2026-12-19 21:55:16,692 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "graph", "seconds": 0.2}
-2026-12-19 21:55:16,692 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "viz"}
-2026-12-19 21:55:21,294 | WARNING | oos.pipeline | UMAP unavailable (`np.infty` was removed in the NumPy 2.0 release. Use `np.inf` instead.) -> t-SNE
-2026-12-19 21:55:28,573 | INFO    | oos.pipeline | feature visualizations written (projection=t-SNE)
-2026-12-19 21:55:28,573 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "viz", "seconds": 11.9}
-2026-12-19 21:55:28,573 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "ranker"}
-2026-12-19 21:55:34,258 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "ranker", "seconds": 5.7}
-2026-12-19 21:55:34,258 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "eval"}
-2026-12-19 21:55:37,741 | INFO    | oos.pipeline | {"event": "offline_eval_done", "Graph-only": {"recall@1": 0.2838, "recall@5": 0.577, "ndcg@5": 0.4374, "mrr": 0.4157, "aep@5": 0.8612}, "Content-only": {"recall@1": 0.0473, "recall@5": 0.1858, "ndcg@5": 0.1122, "mrr": 0.129, "aep@5": 0.3853}, "Hybrid": {"recall@1": 0.2975, "recall@5": 0.6657, "ndcg@5": 0.4902, "mrr": 0.4602, "aep@5": 1.0}, "Hybrid+XGBoost": {"recall@1": 0.3204, "recall@5": 0.6891, "ndcg@5": 0.5137, "mrr": 0.4826, "aep@5": 1.0}}
-2026-12-19 21:55:48,006 | INFO    | oos.pipeline | {"event": "latency_benchmark", "total": {"p50": 3.764, "p95": 19.957, "p99": 21.783, "mean": 8.675, "n": 300}, "vlm": {"p50": 1237.062, "p95": 2331.732, "p99": 2537.098, "mean": 1509.429, "n": 5}}
-2026-12-19 21:55:48,008 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "eval", "seconds": 13.7}
-2026-12-19 21:55:48,008 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "feedback"}
-2026-12-19 21:55:51,552 | INFO    | oos.pipeline | {"event": "feedback_seeded", "events": 582}
-2026-12-19 21:55:51,555 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "feedback", "seconds": 3.5}
-2026-12-19 21:55:51,612 | INFO    | oos.pipeline | {"event": "pipeline_done", "seconds": 56.4}
+2026-12-19 23:46:45,242 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "env"}
+2026-12-19 23:46:47,503 | INFO    | oos.pipeline | {"event": "environment", "python": "3.9.7", "torch": "2.8.0+cu128", "cuda_available": true, "device": "cuda", "torch_cuda_build": "12.8", "gpu": "NVIDIA GeForce RTX 3090", "vram_total_mb": 24576, "compute_capability": "8.6", "faiss": {"version": "1.13.0", "gpu_api": false, "gpus": 0}, "xgboost": "2.1.4", "vlm": {"base_url": "http://127.0.0.1:1234/v1", "model": "qwen3-vl-30b-a3b-instruct", "enabled": true, "status": "online", "model_listed": true, "mode": "vlm", "latency_ms": 59.4}}
+2026-12-19 23:46:47,506 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "env", "seconds": 2.3}
+2026-12-19 23:46:47,506 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "data"}
+2026-12-19 23:46:48,069 | INFO    | oos.pipeline | catalog 1500 SKUs, inventory 7500 rows
+2026-12-19 23:47:00,366 | INFO    | oos.pipeline | {"event": "data_generated", "n_skus": 1500, "n_events": 50000, "cold_skus": 300, "cold_skus_with_zero_graph_switches": 300, "events_by_split": {"graph": 23893, "test": 10622, "rank_train": 10460, "rank_val": 5025}, "accept_rate": 0.3924, "click_rate": 0.6046, "stock_status": {"healthy": 5357, "oos": 1705, "low": 438}, "median_graph_N_warm": 5.0, "seconds": 12.8}
+2026-12-19 23:47:00,369 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "data", "seconds": 12.9}
+2026-12-19 23:47:00,369 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "embeddings"}
+2026-12-19 23:47:08,569 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "embeddings", "seconds": 8.2}
+2026-12-19 23:47:08,569 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "graph"}
+2026-12-19 23:47:08,792 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "graph", "seconds": 0.2}
+2026-12-19 23:47:08,792 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "viz"}
+2026-12-19 23:47:13,703 | WARNING | oos.pipeline | UMAP unavailable (`np.infty` was removed in the NumPy 2.0 release. Use `np.inf` instead.) -> t-SNE
+2026-12-19 23:47:21,365 | INFO    | oos.pipeline | feature visualizations written (projection=t-SNE)
+2026-12-19 23:47:21,365 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "viz", "seconds": 12.6}
+2026-12-19 23:47:21,365 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "ranker"}
+2026-12-19 23:47:27,346 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "ranker", "seconds": 6.0}
+2026-12-19 23:47:27,347 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "eval"}
+2026-12-19 23:47:30,774 | INFO    | oos.pipeline | {"event": "offline_eval_done", "Graph-only": {"recall@1": 0.2838, "recall@5": 0.577, "ndcg@5": 0.4374, "mrr": 0.4157, "aep@5": 0.8612}, "Content-only": {"recall@1": 0.0473, "recall@5": 0.1858, "ndcg@5": 0.1122, "mrr": 0.129, "aep@5": 0.3853}, "Hybrid": {"recall@1": 0.2975, "recall@5": 0.6657, "ndcg@5": 0.4902, "mrr": 0.4602, "aep@5": 1.0}, "Hybrid+XGBoost": {"recall@1": 0.3204, "recall@5": 0.6891, "ndcg@5": 0.5137, "mrr": 0.4826, "aep@5": 1.0}}
+2026-12-19 23:47:41,417 | INFO    | oos.pipeline | {"event": "latency_benchmark", "total": {"p50": 3.662, "p95": 20.877, "p99": 22.782, "mean": 9.188, "n": 300}, "vlm": {"p50": 1291.78, "p95": 2497.953, "p99": 2733.603, "mean": 1551.033, "n": 5}}
+2026-12-19 23:47:41,419 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "eval", "seconds": 14.1}
+2026-12-19 23:47:41,419 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "flows"}
+2026-12-19 23:47:52,727 | INFO    | oos.pipeline | {"event": "flow_report_done", "seconds": 11.0, "flows": {"warm_high": 6975, "warm_blend": 2315, "cold_start": 1332, "stock_pressure": 2709, "facet_conflict": 5535}}
+2026-12-19 23:47:52,738 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "flows", "seconds": 11.3}
+2026-12-19 23:47:52,738 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "feedback"}
+2026-12-19 23:47:56,738 | INFO    | oos.pipeline | {"event": "feedback_seeded", "events": 582}
+2026-12-19 23:47:56,741 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "feedback", "seconds": 4.0}
+2026-12-19 23:47:56,801 | INFO    | oos.pipeline | {"event": "pipeline_done", "seconds": 71.6}
+2026-12-19 23:49:35,995 | INFO    | oos.pipeline | {"event": "stage_start", "stage": "flows"}
+2026-12-19 23:49:49,837 | INFO    | oos.pipeline | {"event": "flow_report_done", "seconds": 10.7, "flows": {"warm_high": 6975, "warm_blend": 2315, "cold_start": 1332, "stock_pressure": 2709, "facet_conflict": 5535}}
+2026-12-19 23:49:49,862 | INFO    | oos.pipeline | {"event": "stage_done", "stage": "flows", "seconds": 13.9}
+2026-12-19 23:49:49,862 | INFO    | oos.pipeline | {"event": "pipeline_done", "seconds": 13.9}

@@ -77,6 +77,12 @@ def stage_eval() -> None:
     latency_benchmark(rt)
 
 
+def stage_flows() -> None:
+    from src.evaluation.flow_report import build_flow_report
+    from src.models.runtime import load_retriever
+    build_flow_report(load_retriever())
+
+
 def stage_feedback() -> None:
     """Seed feedback_events.jsonl with replay-simulated shopper events (flagged simulated=true)."""
     from src.models.runtime import load_retriever
@@ -105,7 +111,7 @@ def stage_feedback() -> None:
 
 
 STAGES = [("env", stage_env), ("data", stage_data), ("embeddings", stage_embeddings), ("graph", stage_graph),
-          ("viz", stage_viz), ("ranker", stage_ranker), ("eval", stage_eval), ("feedback", stage_feedback)]
+          ("viz", stage_viz), ("ranker", stage_ranker), ("eval", stage_eval), ("flows", stage_flows), ("feedback", stage_feedback)]
 
 
 def main() -> int:

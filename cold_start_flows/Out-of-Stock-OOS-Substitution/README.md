@@ -10,7 +10,7 @@ fallback so CI never depends on it).
 > comes from a hidden latent model. The numbers below show that the *pipeline works and the components behave as designed*, not what lift
 > you would see in production. See [Limitations](#limitations-and-honest-caveats).
 
-Everything here was produced by one command: `FRESH=1 ./run_e2e.sh` (exit 0 — 32 tests, 6 screenshots, 32 artifacts + 1,500 images validated).
+Everything here was produced by one command: `FRESH=1 ./run_e2e.sh` (exit 0 — 33 tests, 7 screenshots, 35 artifacts + 1,500 images validated).
 
 ## Results at a glance
 
@@ -48,6 +48,81 @@ How to read these honestly:
 * **Replay CTR / cart-recovery @3** = share of test events in which the SKU the shopper actually clicked (or that recovered the cart) is inside the top-3 list.
   A self-normalised IPS estimator using logged propensities is also in `offline_eval_summary.json`, but it needs ≥ 30 supporting events per cell and is noisy for low-overlap policies, so it is not used for the headline.
 * The ranker (`test` AUC 0.861, AUCPR 0.127 vs 0.0125 base rate; ECE 0.0005) predicts P(this candidate is the one chosen *and* recovered | eligible pool) — a small number by construction (≈1 positive per ~80 eligible candidates), well calibrated, and used for ranking, not as a shopper-facing percentage.
+
+## End-to-end flows
+
+`python scripts/run_pipeline.py --only flows` (also part of the full pipeline) writes `outputs/metrics/flow_report.json` and
+`outputs/plots/end_to_end_flow_metrics.png`; Tab 6 of the workbench renders them. A **flow** is a population of held-out OOS events that stress one
+behaviour of the system. Each flow has two worked examples (different categories, picked deterministically: most recovered cart-saves first),
+a seven-stage metric table for the whole flow and for each example, the final top-5 with badges, the unguarded content-only top-3
+for contrast, and the rank every policy gave the shopper's real switches.
+
+| Flow | Population (held-out events) | Routing |
+|---|---|---|
+| 1 · Warm, strong evidence | N ≥ 25 — 6,975 events, 2,636 positives | α ≥ 0.62, graph-led |
+| 2 · Warm, thin evidence | 1 ≤ N < 25 — 2,315 events, 980 positives | α 0.06–0.62, graph + content blended |
+| 3 · Cold-start | N = 0 — 1,332 events, 566 positives | α = 0, 100 % multimodal content |
+| 4 · Stock pressure | top quartile of "share of facet-compatible alternatives out of stock at the node" (≥ 43 %) — 2,709 events, 1,008 positives | stock guardrail removes the bulk |
+| 5 · Look-alikes that are not equivalent | unguarded content-only AEP@5 ≤ 0.2 — 5,535 events, 2,107 positives | hard facets must catch them |
+
+Populations overlap (a cold-start event can also be under stock pressure).
+
+**Overall metrics per flow** (Recall@5 by policy; Hybrid+XGBoost quality alongside):
+
+| Flow | Graph | Content | Hybrid | **Hybrid+XGB** | R@1 | NDCG@5 | MRR | AEP@5 | CTR@3 | Cart-rec.@3 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 · Warm, strong | 0.691 | 0.171 | 0.688 | **0.697** | 0.335 | 0.526 | 0.495 | 1.00 | 0.314 | 0.217 |
+| 2 · Warm, thin | 0.586 | 0.199 | 0.652 | **0.685** | 0.317 | 0.508 | 0.476 | 1.00 | 0.317 | 0.233 |
+| 3 · Cold-start | 0.030 | 0.233 | 0.587 | **0.661** | 0.260 | 0.468 | 0.435 | 1.00 | 0.287 | 0.218 |
+| 4 · Stock pressure | 0.619 | 0.172 | 0.736 | **0.766** | 0.379 | 0.586 | 0.548 | 1.00 | 0.363 | 0.243 |
+| 5 · Not equivalent | 0.654 | 0.061 | 0.765 | **0.775** | 0.366 | 0.584 | 0.542 | 1.00 | 0.356 | 0.248 |
+
+**Stage-by-stage metrics** (median set size · share of recovered targets still present · share of the set satisfying the source's hard facets):
+
+| Stage | 1 Warm strong | 2 Warm thin | 3 Cold-start | 4 Stock pressure | 5 Not equivalent |
+|---|---|---|---|---|---|
+| 1 · Pool (FAISS top-300 ∪ graph neighbours) | 299 · 100 % · 21 % | 299 · 100 % · 18 % | 299 · 100 % · 16 % | 299 · 100 % · 16 % | 299 · 100 % · 12 % |
+| 2 · Same leaf + hard facets | 68 · 100 % · 100 % | 34 · 100 % · 100 % | 31 · 100 % · 100 % | 66 · 100 % · 100 % | 29 · 100 % · 100 % |
+| 3 · Node stock ≥ 2 | 40 · 100 % | 21 · 100 % | 19 · 100 % | 34 · 100 % | 17 · 100 % |
+| 4 · Price-rise cap = eligible set | 33 · 99.2 % | 17 · 98.4 % | 17 · 98.2 % | 21 · 97.8 % | 14 · 98.8 % |
+| 5 · α-fusion ranking, Recall@5 | 0.688 | 0.652 | 0.587 | 0.736 | 0.765 |
+| 6 · XGBoost re-rank, Recall@5 | 0.697 | 0.685 | 0.661 | 0.766 | 0.775 |
+| 7 · Presented top-5, AEP@5 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 |
+
+![flow metrics](outputs/plots/end_to_end_flow_metrics.png)
+
+### Worked examples (2 per flow)
+
+| Flow | Example | Node | N<sub>i</sub> | α | Pool → eligible | Events (positives) | Recall@5 Hybrid → XGB |
+|---|---|---|---|---|---|---|---|
+| 1 | `sku_1324` Nest & Co Sport Forest Insulated Tumbler | STORE_FL_01 | 4,137 | 0.996 | 299 → 50 | 1,673 (558) | 0.548 → 0.548 |
+| 1 | `sku_0853` Zapp Value White USB-C GaN Charger | STORE_FL_02 | 954 | 0.985 | 299 → 55 | 396 (196) | 0.347 → 0.372 |
+| 2 | `sku_0287` Glacier Fizz Sport Navy Light Roast Coffee | STORE_FL_03 | 16 | 0.516 | 299 → 44 | 16 (12) | 0.917 → 0.917 |
+| 2 | `sku_1023` Zapp Value Forest USB-C GaN Charger | STORE_FL_02 | 23 | 0.605 | 299 → 49 | 12 (9) | 0.333 → 0.333 |
+| 3 | `sku_0550` Ridgeline Value Teal Trail Running Shoes | STORE_FL_02 | 0 | 0.000 | 299 → 10 | 17 (15) | 0.867 → 0.800 |
+| 3 | `sku_1448` HouseBrand Value Grey Air Fryer Liners | STORE_FL_01 | 0 | 0.000 | 299 → 10 | 14 (12) | 1.000 → 1.000 |
+| 4 | `sku_1276` KitchenKind Eco Teal Insulated Tumbler | STORE_FL_02 | 2,037 | 0.993 | 299 → 33 | 713 (230) | 0.722 → 0.722 |
+| 4 | `sku_0678` Ridgeline Sport Forest Waterproof Jacket | STORE_FL_02 | 396 | 0.964 | 299 → 5 | 141 (50) | 1.000 → 1.000 |
+| 5 | `sku_1324` Nest & Co Sport Forest Insulated Tumbler (same SKU as flow 1, different event subset) | STORE_FL_01 | 4,137 | 0.996 | 299 → 50 | 1,673 (558) | 0.548 → 0.548 |
+| 5 | `sku_1111` Nimbus Tech Premium Black Laptop Sleeve | STORE_FL_02 | 525 | 0.972 | 299 → 15 | 223 (128) | 0.898 → 0.875 |
+
+Walk-through of cold-start example 1 (`sku_0550`, trail running shoes, no history): FAISS returns 299 neighbours across categories → 110 are
+other categories, 49 fail `waterproof_rating_lower`, 118 fail `size_mismatch`, 9 are below safety stock at the node, 3 exceed the price cap → **10 eligible**.
+Unguarded content-only would rank `sku_0600` and `sku_0661` (cosine 0.993 / 0.989) second and third — both break a hard attribute.
+The XGBoost top-5 puts the shopper's real recovery SKU first (P(accept) 0.203). The tab's **Explain with Qwen3-VL** button then calls the live API for grounded rationales
+(e.g. "Same size & fit • $1.50 less • In stock at Store #02"), labelled **Qwen3-VL** or **rule fallback**.
+
+How to read this honestly:
+
+* **Retention is ~100 % at the first three stages by construction**: in this synthetic data every observed switch target was sampled from the facet-compatible, in-stock set,
+  so the guardrails cannot lose it. What the stages do show is the *set-size collapse* (299 → 10–33 candidates) and the *equivalence-precision jump* (12–21 % → 100 %).
+  Real logs would also contain non-equivalent switches the guardrails would reject; measure that on production data before trusting 100 %.
+* The price cap is the only stage that costs targets (0.8–2.2 % of positives, e.g. the 97.8 % in the stock-pressure flow).
+* **Warm, strong evidence is the weakest flow for the hybrid**: Hybrid (0.688) is no better than Graph-only (0.691), and XGBoost lifts it only to 0.697 (+0.6 pt over Graph-only). Behaviour already carries the signal.
+  Gains grow as evidence thins (flow 2: +10 pts over graph-only) and are largest with none (flow 3).
+* In flow 5, Content-only's AEP@5 is 0.12 and Graph-only's 0.82, versus 1.00 for both guarded policies: this is the case guardrails exist for.
+* Per-example numbers come from few events (9–16 positives in several examples) and are illustrative, not statistically meaningful; the flow-level table is the benchmark.
+  XGBoost does not win every example (flow 3 example 1 and flow 5 example 2 are slightly lower than the fusion score).
 
 ## Architecture
 
@@ -107,12 +182,12 @@ chmod +x run_e2e.sh && ./run_e2e.sh      # FRESH=1 wipes outputs/ first; USE_VLM
 ```
 
 `run_e2e.sh` (1) creates `outputs/` and checks Python/CUDA, (2) runs the pipeline, (3) runs pytest, (4) starts Flask `:5000` and Streamlit `:8501` in the background and waits for readiness,
-(5) runs Playwright against Swagger and all five tabs, (6) audits every expected artifact, and always stops only the servers it started. Typical wall time on an RTX 3090: ~3 min.
+(5) runs Playwright against Swagger and all six tabs, (6) audits every expected artifact, and always stops only the servers it started. Typical wall time on an RTX 3090: ~3 min.
 
 Manual use:
 
 ```bash
-python scripts/run_pipeline.py                 # or --only graph ranker eval
+python scripts/run_pipeline.py                 # or --only graph ranker eval flows
 python -m src.api.app                          # http://127.0.0.1:5000/apidocs/
 python -m streamlit run src/ui/streamlit_app.py
 python -m pytest tests/test_pipeline.py        # VLM is forced off in tests
@@ -204,10 +279,12 @@ Validation errors return `400 {"error": ...}`; `image_path` is restricted to ima
 | 3 · Cold-Start VLM Inspector | pick a zero-history SKU or upload an image → Qwen facets → GPU embed → live index → α = 0 recommendations, with VLM/CLIP/index timings |
 | 4 · Offline Evaluation | metric tables, all 10 plots, slice explorer over `offline_eval_slices.csv` |
 | 5 · Telemetry & API Explorer | VRAM, latency percentiles, log tail viewer, live API payload tester |
+| 6 · End-to-End Flows | 5 flows × 2 worked examples, metrics at every pipeline stage and overall (see [End-to-end flows](#end-to-end-flows)); **Explain with Qwen3-VL** calls the live API |
 
 ![tab1](outputs/screenshots/tab1_shopper_pdp_recovery.png)
 ![tab2](outputs/screenshots/tab2_hybrid_alpha_tuner.png)
 ![tab3](outputs/screenshots/tab3_cold_start_vlm_inspector.png)
+![tab6](outputs/screenshots/tab6_end_to_end_flows.png)
 
 <details><summary>Tab 4 and Tab 5 screenshots</summary>
 
@@ -239,10 +316,10 @@ outputs/
 ├── feature_visualizations/   category_stockout_heatmap · embedding_umap_clusters · alpha_decay_routing_curve ·
 │                             covisitation_network_sample · pairwise_feature_distributions        (all 300 DPI)
 ├── plots/           xgb_training_learning_curve · shap_feature_importance · recall_ndcg_at_k_comparison ·
-│                    cold_vs_warm_slice_lift · calibration_reliability_curve
+│                    cold_vs_warm_slice_lift · calibration_reliability_curve · end_to_end_flow_metrics
 ├── metrics/         training_history.json (graph + XGBoost rounds) · offline_eval_summary.json · offline_eval_slices.csv ·
-│                    latency_benchmark.json · feedback_events.jsonl · environment.json
-├── screenshots/     swagger_api_docs · tab1 … tab5 (Playwright)
+│                    latency_benchmark.json · flow_report.json · feedback_events.jsonl · environment.json
+├── screenshots/     swagger_api_docs · tab1 … tab6 (Playwright)
 └── logs/            pipeline_execution.log · training_audit.log · flask_api.log · vlm_inference.log (+ flask_/streamlit_server.log)
 ```
 
@@ -267,14 +344,14 @@ outputs/
 
 ```text
 config/settings.py            pydantic settings; creates outputs/ hierarchy on import
-scripts/run_pipeline.py       env check → data → CLIP+FAISS → graph → visualizations → XGBoost → evaluation → feedback seed
+scripts/run_pipeline.py       env check → data → CLIP+FAISS → graph → visualizations → XGBoost → evaluation → flow report → feedback seed
 src/data/                     synthetic_catalog · feature_store (inventory, unit price, facet validator, badges) · feature_visualizer
 src/models/                   covisitation_graph · multimodal_encoder (+VectorIndex) · hybrid_retriever · substitution_ranker · runtime
 src/llm/qwen_vl_client.py     OpenAI-compatible VLM client + circuit breaker + rule fallback
-src/evaluation/               offline_metrics (+ latency benchmark)
+src/evaluation/               offline_metrics (+ latency benchmark) · flow_report (5 flows × 2 examples, stage metrics)
 src/api/                      service (logic) · app (Flask + Flasgger)
-src/ui/streamlit_app.py       5-tab workbench
+src/ui/streamlit_app.py       6-tab workbench
 src/utils/                    logging_utils · plot_style · io_utils · artifacts (expected-file manifest)
-tests/                        test_pipeline.py (32 tests) · verify_e2e_ui.py (Playwright)
+tests/                        test_pipeline.py (33 tests) · verify_e2e_ui.py (Playwright)
 run_e2e.sh · run_e2e.ps1      end-to-end automation
 ```

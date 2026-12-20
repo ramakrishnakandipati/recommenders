@@ -13,7 +13,7 @@
     "N_p90": 18.0,
     "N_max": 4137,
     "ppmi_positive_frac": 0.9731,
-    "seconds": 0.17
+    "seconds": 0.2
   },
   "xgboost": {
     "summary": {
@@ -55,7 +55,7 @@
         "brier": 0.01152293966388727,
         "base_rate": 0.012498677708208561
       },
-      "seconds": 4.7,
+      "seconds": 5.0,
       "cuda_device": "NVIDIA GeForce RTX 3090",
       "shap_mean_abs": {
         "s_graph": 0.43817389011383057,

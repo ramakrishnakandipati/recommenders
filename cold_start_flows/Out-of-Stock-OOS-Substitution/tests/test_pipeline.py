@@ -336,6 +336,33 @@ def test_swagger_ui_and_spec(client):
     assert {"/health", "/api/v1/substitute", "/api/v1/cold-start/enrich", "/api/v1/feedback"} <= set(spec["paths"])
 
 
+def test_flow_report_has_five_flows_two_examples_and_stage_metrics():
+    r = json.loads(settings.p("metrics", "flow_report.json").read_text(encoding="utf-8"))
+    assert list(r["flows"]) == ["warm_high", "warm_blend", "cold_start", "stock_pressure", "facet_conflict"]
+    for k, f in r["flows"].items():
+        o = f["overall"]
+        assert o["n_events"] > 100 and o["n_positive"] > 50, k
+        assert [s["stage"] for s in o["stages"]] == ["pool", "facets", "stock", "price"]
+        sizes = [s["median_size"] for s in o["stages"]]
+        assert sizes == sorted(sizes, reverse=True), "each guardrail can only shrink the candidate set: " + k
+        assert all(0.9 <= s["target_retention"] <= 1.0 for s in o["stages"]), k
+        for p in ("Graph-only", "Content-only", "Hybrid", "Hybrid+XGBoost"):
+            assert 0.0 <= o["policies"][p]["recall@5"] <= 1.0
+        assert o["policies"]["Hybrid"]["aep@5"] == 1.0 and o["policies"]["Hybrid+XGBoost"]["aep@5"] == 1.0
+        assert len(f["examples"]) >= 2 and len({e["source"] for e in f["examples"]}) >= 2, k
+        for e in f["examples"]:
+            t = e["trace"]
+            assert 1 <= len(t["final_top"]) <= 5 and t["n_eligible"] >= len(t["final_top"])
+            assert all(c["stock_qty"] >= settings.safety_stock_min for c in t["final_top"])
+            assert e["metrics"]["stages"][0]["median_size"] >= e["metrics"]["stages"][-1]["median_size"]
+    for e in r["flows"]["cold_start"]["examples"]:
+        assert e["trace"]["N_i"] == 0 and e["trace"]["alpha"] == 0.0
+    for e in r["flows"]["warm_high"]["examples"]:
+        assert e["trace"]["alpha"] >= 0.6
+    assert r["flows"]["cold_start"]["overall"]["policies"]["Graph-only"]["recall@5"] < \
+        r["flows"]["cold_start"]["overall"]["policies"]["Hybrid+XGBoost"]["recall@5"]
+
+
 def test_zz_logs_populated_after_api_and_vlm_activity():
     """Runs last: request/VLM logs only exist once the API tests above have made calls."""
     assert verify(["logs"]) == []

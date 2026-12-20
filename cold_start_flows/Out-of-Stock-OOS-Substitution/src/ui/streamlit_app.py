@@ -1,4 +1,4 @@
-"""5-tab Streamlit workbench for the OOS Substitution Engine (written for streamlit 1.12-compatible APIs)."""
+"""6-tab Streamlit workbench for the OOS Substitution Engine (written for streamlit 1.12-compatible APIs)."""
 from __future__ import annotations
 
 import base64
@@ -152,7 +152,7 @@ with st.sidebar:
         st.caption("%d impressions · %d clicks · %d recoveries" % (kp["impressions"], kp["clicks"], kp["cart_recoveries"]))
 
 tabs = st.tabs(["1 · Shopper OOS PDP & Cart Recovery", "2 · Hybrid α & Guardrail Tuner", "3 · Cold-Start VLM Inspector",
-                "4 · Offline Evaluation & Diagnostics", "5 · Telemetry, Logs & API Explorer"])
+                "4 · Offline Evaluation & Diagnostics", "5 · Telemetry, Logs & API Explorer", "6 · End-to-End Flows"])
 
 # ================================================================== TAB 1
 with tabs[0]:
@@ -401,3 +401,124 @@ with tabs[4]:
                                     "badges": c["badges"]} for c in data["candidates"]],
                     "rejection_counts": data.get("rejection_counts")}
         st.json(data)
+
+
+# ================================================================== TAB 6
+POL = ["Graph-only", "Content-only", "Hybrid", "Hybrid+XGBoost"]
+
+
+def pct(x: Any) -> str:
+    return "n/a" if x is None or (isinstance(x, float) and np.isnan(x)) else "%.1f%%" % (100 * x)
+
+
+def stage_frame(m: Dict[str, Any]) -> pd.DataFrame:
+    rows = []
+    for s in m["stages"]:
+        rows.append({"Stage": s["label"], "Median set size": "%.0f" % s["median_size"], "Target retained": pct(s["target_retention"]),
+                     "Equivalence precision": pct(s["equivalence_precision"]), "Ranking metrics": "-"})
+    for name, pol in (("5 · α-fusion ranking (Hybrid)", "Hybrid"), ("6 · XGBoost re-rank", "Hybrid+XGBoost")):
+        q = m["policies"][pol]
+        rows.append({"Stage": name, "Median set size": "-", "Target retained": "-", "Equivalence precision": "-",
+                     "Ranking metrics": "R@1 %.3f · R@5 %.3f · NDCG@5 %.3f · MRR %.3f" % (q["recall@1"], q["recall@5"], q["ndcg@5"], q["mrr"])})
+    q = m["policies"]["Hybrid+XGBoost"]
+    rows.append({"Stage": "7 · Presented top-K", "Median set size": "5", "Target retained": "-", "Equivalence precision": pct(q["aep@5"]),
+                 "Ranking metrics": "CTR@3 %s · cart-recovery@3 %s" % (pct(q["ctr_replay@3"]), pct(q["cart_recovery_replay@3"]))})
+    return pd.DataFrame(rows).set_index("Stage")
+
+
+def policy_frame(m: Dict[str, Any]) -> pd.DataFrame:
+    cols = ["recall@1", "recall@5", "ndcg@5", "mrr", "aep@5", "ctr_replay@3", "cart_recovery_replay@3"]
+    return pd.DataFrame({p: {c: m["policies"][p][c] for c in cols} for p in POL}).T
+
+
+with tabs[5]:
+    st.subheader("End-to-end flows: five shopper situations, two worked examples each")
+    fr_path = settings.p("metrics", "flow_report.json")
+    if not fr_path.exists():
+        st.warning("flow_report.json not found - run `python scripts/run_pipeline.py --only flows`.")
+    else:
+        fr = json.loads(fr_path.read_text(encoding="utf-8"))
+        st.caption(fr["protocol"]["note"] + " Stock-pressure threshold: ≥ %.0f%% of facet-compatible alternatives out of stock." %
+                   (100 * fr["protocol"]["stock_pressure_threshold"]))
+        st.markdown("**Overall Recall@5 per flow and policy (held-out events)**")
+        ov_rows, q_rows = [], []
+        for fk, fv in fr["flows"].items():
+            o = fv["overall"]; x = o["policies"]["Hybrid+XGBoost"]
+            best = max(o["policies"]["Graph-only"]["recall@5"], o["policies"]["Content-only"]["recall@5"])
+            name = fv["title"].split(" · ")[1]
+            ov_rows.append({"Flow": name, "Events": o["n_events"], "Positives": o["n_positive"],
+                            "Graph": o["policies"]["Graph-only"]["recall@5"], "Content": o["policies"]["Content-only"]["recall@5"],
+                            "Hybrid": o["policies"]["Hybrid"]["recall@5"], "Hybrid+XGB": x["recall@5"],
+                            "vs best baseline": "%+.0f%%" % (100 * (x["recall@5"] / best - 1))})
+            q_rows.append({"Flow": name, "Recall@1": x["recall@1"], "NDCG@5": x["ndcg@5"], "MRR": x["mrr"], "AEP@5": x["aep@5"],
+                           "CTR@3 (replay)": x["ctr_replay@3"], "Cart recovery@3 (replay)": x["cart_recovery_replay@3"]})
+        st.dataframe(pd.DataFrame(ov_rows).set_index("Flow").style.format({c: "{:.3f}" for c in ("Graph", "Content", "Hybrid", "Hybrid+XGB")}))
+        st.markdown("**Hybrid + XGBoost end-to-end quality per flow**")
+        st.dataframe(pd.DataFrame(q_rows).set_index("Flow").style.format("{:.3f}"))
+        fp = settings.p("plots", "end_to_end_flow_metrics.png")
+        if fp.exists():
+            show(str(fp), use_column_width=True)
+        flow_key = st.selectbox("Flow", list(fr["flows"]), format_func=lambda k: fr["flows"][k]["title"], key="t6_flow")
+        fv = fr["flows"][flow_key]
+        st.markdown("### %s" % fv["title"])
+        st.info("**Routing rule:** %s  \n%s" % (fv["rule"], fv["what"]))
+        st.markdown("**Stage-by-stage metrics, whole flow** (%d events, %d positives)" % (fv["overall"]["n_events"], fv["overall"]["n_positive"]))
+        st.table(stage_frame(fv["overall"]))
+        st.markdown("**Policy comparison, whole flow**")
+        st.dataframe(policy_frame(fv["overall"]).style.format("{:.3f}"))
+        for ei, ex in enumerate(fv["examples"], 1):
+            t = ex["trace"]
+            st.markdown("---")
+            st.markdown("#### Example %d · %s" % (ei, esc(t["title"])))
+            rec = rt.store.row(t["source"]) if rt.store.has(t["source"]) else None
+            h1, h2 = st.columns([1, 3])
+            with h1:
+                if rec is not None and Path(img(rec)).exists():
+                    show(img(rec), use_column_width=True)
+                st.markdown('<span class="oos">OUT OF STOCK</span> at %s' % t["node"], unsafe_allow_html=True)
+            with h2:
+                st.markdown(esc("**%s** (`%s`) · %s · list price **$%.2f**" % (t["title"], t["source"], t["leaf"].replace("_", " "), t["price"])))
+                rej = {k: v for k, v in t["rejection_counts"].items()}
+                st.markdown("**Guardrail rejections:** " + (", ".join("`%s` ×%d" % (k, v) for k, v in rej.items()) or "none"))
+            a, b, c_, d_ = st.columns(4)
+            a.metric("History N_i", t["N_i"]); b.metric("α = N/(N+τ)", "%.3f" % t["alpha"])
+            c_.metric("Pool → eligible", "%d → %d" % (t["pool_size"], t["n_eligible"])); d_.metric("Retrieval latency", "%.1f ms" % t["latency_ms"]["total_ms"])
+            st.caption("Stage metrics for this SKU's %d held-out events (%d recovered):" % (ex["metrics"]["n_events"], ex["metrics"]["n_positive"]))
+            st.table(stage_frame(ex["metrics"]))
+            st.markdown("**Recommended in-stock replacements** (✅ = the SKU this shopper cohort actually recovered the cart with)")
+            fin = t["final_top"]
+            cols = st.columns(max(1, len(fin)))
+            for col, cnd in zip(cols, fin):
+                with col:
+                    r2 = rt.store.row(cnd["sku_id"]) if rt.store.has(cnd["sku_id"]) else None
+                    if r2 is not None and Path(img(r2)).exists():
+                        show(img(r2), use_column_width=True)
+                    st.markdown('<div class="card-title">#%d %s%s</div>' % (cnd["rank"], cnd["title"], " ✅" if cnd["is_observed_recovery"] else ""),
+                                unsafe_allow_html=True)
+                    st.markdown(esc("**$%.2f** · %d in stock" % (cnd["price"], cnd["stock_qty"])))
+                    st.markdown(chips(cnd["badges"]), unsafe_allow_html=True)
+                    st.caption("P(accept) %.3f · hybrid %.2f · graph %.2f" % (cnd["scores"]["p_accept"] or 0, cnd["scores"]["s_hybrid"], cnd["scores"]["s_graph"]))
+            if st.button("Explain with Qwen3-VL", key="t6_qwen_%s_%d" % (flow_key, ei)):
+                ok, d, ms = api("POST", "/api/v1/substitute", {"sku_id": t["source"], "node": t["node"], "k": 3, "rationale": True})
+                st.session_state["t6_r_%s_%d" % (flow_key, ei)] = (ok, d, ms)
+            rr = st.session_state.get("t6_r_%s_%d" % (flow_key, ei))
+            if rr:
+                if rr[0]:
+                    for cnd in rr[1]["candidates"]:
+                        ra = cnd.get("rationale") or {}
+                        st.markdown("%s &nbsp;**#%d** %s" % (tag(ra.get("source", "fallback")), cnd["rank"], esc(ra.get("text", ""))), unsafe_allow_html=True)
+                    st.caption("API round-trip %.0f ms" % rr[2])
+                else:
+                    st.error(str(rr[1])[:200])
+            l1, l2 = st.columns(2)
+            with l1:
+                st.markdown("**Unguarded content-only top-3** (what shoppers would see without guardrails)")
+                st.dataframe(pd.DataFrame([{"SKU": c["sku_id"], "Title": c["title"], "cosine": c["cos"], "equivalent?": "yes" if c["equivalent"] else "NO"}
+                                           for c in t["unguarded_content_top3"]]).set_index("SKU"))
+            with l2:
+                st.markdown("**Observed switches (held-out) and the rank each policy gave them**")
+                if t["observed_switches"]:
+                    short = {"Graph-only": "Graph", "Content-only": "Content", "Hybrid": "Hybrid", "Hybrid+XGBoost": "XGB"}
+                    st.table(pd.DataFrame([{"Switched to": o["switched_sku"], "Recov.": o["cart_recovered"],
+                                            **{short[k]: v for k, v in o["rank_by_policy"].items()}} for o in t["observed_switches"]]).set_index("Switched to"))
+                st.caption("rank 0 = not retrieved by that policy; lower is better.")

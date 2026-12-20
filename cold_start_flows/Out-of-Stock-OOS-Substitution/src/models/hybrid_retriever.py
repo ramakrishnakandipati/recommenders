@@ -102,7 +102,7 @@ class HybridRetriever:
 
         t = time.perf_counter()
         out: Dict[str, Any] = {"src": src, "src_idx": si, "node": node, "N": n_i, "alpha": alpha, "tau": tau,
-                               "surv": surv, "rejected": rejected, "rejection_counts": counts, "pool_size": int(len(pool)),
+                               "surv": surv, "pool": pool, "rejected": rejected, "rejection_counts": counts, "pool_size": int(len(pool)),
                                "latency": lat, "cold_start": n_i == 0}
         if len(surv) == 0:
             out.update(X=np.zeros((0, len(FEATURE_COLS))), hybrid=np.zeros(0), graph=np.zeros(0), content=np.zeros(0))

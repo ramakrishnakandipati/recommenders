@@ -13,11 +13,12 @@ EXPECTED: Dict[str, List[str]] = {
     "viz": ["category_stockout_heatmap.png", "embedding_umap_clusters.png", "alpha_decay_routing_curve.png",
             "covisitation_network_sample.png", "pairwise_feature_distributions.png"],
     "plots": ["xgb_training_learning_curve.png", "shap_feature_importance.png", "recall_ndcg_at_k_comparison.png",
-              "cold_vs_warm_slice_lift.png", "calibration_reliability_curve.png"],
+              "cold_vs_warm_slice_lift.png", "calibration_reliability_curve.png", "end_to_end_flow_metrics.png"],
     "metrics": ["training_history.json", "offline_eval_summary.json", "offline_eval_slices.csv", "latency_benchmark.json",
-                "feedback_events.jsonl"],
+                "feedback_events.jsonl", "flow_report.json"],
     "screenshots": ["swagger_api_docs.png", "tab1_shopper_pdp_recovery.png", "tab2_hybrid_alpha_tuner.png",
-                    "tab3_cold_start_vlm_inspector.png", "tab4_offline_eval_diagnostics.png", "tab5_system_telemetry_api.png"],
+                    "tab3_cold_start_vlm_inspector.png", "tab4_offline_eval_diagnostics.png", "tab5_system_telemetry_api.png",
+                    "tab6_end_to_end_flows.png"],
     "logs": ["pipeline_execution.log", "training_audit.log", "flask_api.log", "vlm_inference.log"],
 }
 

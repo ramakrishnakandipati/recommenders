@@ -1,4 +1,4 @@
-"""Playwright visual verification: captures Swagger UI and all 5 Streamlit tabs into outputs/screenshots/.
+"""Playwright visual verification: captures Swagger UI and all 6 Streamlit tabs into outputs/screenshots/.
 
 Usage: python tests/verify_e2e_ui.py   (API + Streamlit must already be running; run_e2e.sh starts them)."""
 from __future__ import annotations
@@ -132,12 +132,29 @@ def main() -> int:
         page.wait_for_timeout(1500)
         no_exception(page, "tab5")
         fit_and_shoot(page, "tab5_system_telemetry_api.png")
+
+        # Tab 6: end-to-end flows (cold-start flow selected; ask Qwen to explain example 1)
+        open_tab(page, 5)
+        wait_text(page, "End-to-end flows")
+        try:
+            page.locator('div[data-baseweb="select"]:visible').first.click()
+            page.get_by_role("option", name=re.compile("Flow 3")).first.click()
+            page.wait_for_timeout(2500)
+            wait_text(page, "Example 2")
+            page.get_by_role("button", name="Explain with Qwen3-VL").first.click()
+            wait_text(page, "API round-trip", 120_000)
+        except PWTimeout:
+            FAILS.append("tab6 flow selection / Qwen explain did not complete")
+        wait_images(page)
+        page.wait_for_timeout(1500)
+        no_exception(page, "tab6")
+        fit_and_shoot(page, "tab6_end_to_end_flows.png", max_h=12000)
         browser.close()
 
     if FAILS:
         print("\nUI VERIFICATION FAILED:\n - " + "\n - ".join(FAILS))
         return 1
-    print("\nUI verification passed: 6 screenshots written to", OUT)
+    print("\nUI verification passed: 7 screenshots written to", OUT)
     return 0
 
 
