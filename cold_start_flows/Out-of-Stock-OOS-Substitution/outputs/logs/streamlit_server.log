@@ -1,0 +1,11 @@
+2026-12-19 21:56:12.502 INFO    numexpr.utils: Note: NumExpr detected 24 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-12-19 21:56:12.502 INFO    numexpr.utils: NumExpr defaulting to 16 threads.
+
+  You can now view your Streamlit app in your browser.
+
+  Network URL: http://192.168.1.92:8501
+  External URL: http://104.15.7.243:8501
+
+2026-12-19 21:56:21.799 Loading faiss with AVX2 support.
+2026-12-19 21:56:21.813 Successfully loaded faiss with AVX2 support.
+2026-12-19 21:56:25.520 Examining the path of torch.classes raised: Tried to instantiate class '__path__._path', but it does not exist! Ensure that it is registered via torch::class_

@@ -1,0 +1,33 @@
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [19/Dec/2026 21:56:12] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:14] "GET /apidocs/ HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:14] "GET /flasgger_static/swagger-ui.css HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:14] "GET /flasgger_static/swagger-ui-standalone-preset.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:14] "GET /flasgger_static/swagger-ui-bundle.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:14] "GET /flasgger_static/lib/jquery.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:17] "GET /apispec.json HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:21] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:21] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:24] "POST /api/v1/substitute HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:24] "POST /api/v1/feedback HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:24] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:25] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:25] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:25] "POST /api/v1/feedback HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:25] "POST /api/v1/feedback HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:25] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:32] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:32] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:32] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:38] "POST /api/v1/cold-start/enrich HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:47] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:47] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:47] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:48] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:48] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:48] "GET /api/v1/kpis HTTP/1.1" 200 -
+127.0.0.1 - - [19/Dec/2026 21:56:49] "POST /api/v1/substitute HTTP/1.1" 200 -

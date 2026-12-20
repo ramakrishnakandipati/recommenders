@@ -1,0 +1,32 @@
+{
+  "n_skus": 1500,
+  "n_events": 50000,
+  "cold_skus": 300,
+  "cold_skus_with_zero_graph_switches": 300,
+  "events_by_split": {
+    "graph": 23893,
+    "test": 10622,
+    "rank_train": 10460,
+    "rank_val": 5025
+  },
+  "accept_rate": 0.3924,
+  "click_rate": 0.6046,
+  "stock_status": {
+    "healthy": 5357,
+    "oos": 1705,
+    "low": 438
+  },
+  "leaf_counts": {
+    "trail_running_shoes": 190,
+    "usb_c_gan_charger": 190,
+    "waterproof_jackets": 180,
+    "milk": 160,
+    "sparkling_water": 160,
+    "coffee": 160,
+    "insulated_tumbler": 160,
+    "laptop_sleeve": 150,
+    "air_fryer_liner": 150
+  },
+  "median_graph_N_warm": 5.0,
+  "seconds": 12.2
+}
