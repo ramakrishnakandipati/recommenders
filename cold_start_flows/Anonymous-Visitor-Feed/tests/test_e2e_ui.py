@@ -74,5 +74,12 @@ def test_ui_flow_and_screenshots(servers):
         pg.screenshot(path=str(SHOTS / "05_tab4_ope_kpi.png"), full_page=True)
         tabs.nth(4).click(); pg.wait_for_selector("text=Artifacts browser"); pg.wait_for_timeout(2000)
         pg.screenshot(path=str(SHOTS / "06_tab5_telemetry_artifacts.png"), full_page=True)
+        pg.set_viewport_size({"width": 1500, "height": 2300})
+        tabs.nth(5).click(); pg.wait_for_selector("text=End-to-end flows"); pg.get_by_role("button", name="Run all flows live now").click()
+        pg.wait_for_selector("text=Overall metrics (all journeys)", timeout=240000); pg.wait_for_timeout(2500)
+        pg.screenshot(path=str(SHOTS / "07_tab6_flows_overview.png"), full_page=True)
+        for n, name in enumerate(["F1", "F2", "F3", "F4", "F5"], 1):
+            pg.get_by_text(name + " \u00b7", exact=False).first.click(); pg.wait_for_selector("text=Flow aggregate"); pg.wait_for_timeout(2500)
+            pg.screenshot(path=str(SHOTS / ("%02d_tab6_flow_%s.png" % (7 + n, name.lower()))), full_page=True)
         b.close()
-    shots = sorted(SHOTS.glob("0*.png")); assert len(shots) >= 7 and all(s.stat().st_size > 20000 for s in shots)
+    shots = sorted(SHOTS.glob("*.png")); assert len(shots) >= 13 and all(s.stat().st_size > 20000 for s in shots)

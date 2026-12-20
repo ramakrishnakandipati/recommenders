@@ -1,0 +1,156 @@
+2026-12-19 20:05:16.157 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F1-686594 item=121 arm=12 action=click reward=0.100
+2026-12-19 20:05:16.174 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F1-658113 item=999 arm=19 action=click reward=0.100
+2026-12-19 20:05:16.196 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-513307 item=2312 arm=3 action=click reward=0.100
+2026-12-19 20:05:16.208 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-513307 item=1256 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.219 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-513307 item=2168 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.230 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-513307 item=440 arm=3 action=add_to_cart reward=0.500
+2026-12-19 20:05:16.248 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-721642 item=121 arm=12 action=click reward=0.100
+2026-12-19 20:05:16.259 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-721642 item=841 arm=12 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.269 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-721642 item=2089 arm=12 action=click reward=0.100
+2026-12-19 20:05:16.281 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-721642 item=2425 arm=12 action=add_to_cart reward=0.500
+2026-12-19 20:05:16.299 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-947256 item=1357 arm=6 action=click reward=0.100
+2026-12-19 20:05:16.310 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-947256 item=1981 arm=6 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.320 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-947256 item=733 arm=6 action=add_to_cart reward=0.500
+2026-12-19 20:05:16.329 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-947256 item=1213 arm=6 action=purchase reward=0.696
+2026-12-19 20:05:16.348 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-844570 item=2290 arm=16 action=click reward=0.100
+2026-12-19 20:05:16.358 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-844570 item=2434 arm=16 action=add_to_cart reward=0.500
+2026-12-19 20:05:16.370 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-844570 item=418 arm=16 action=bounce reward=-1.000
+2026-12-19 20:05:16.379 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-709836 item=343 arm=3 action=click reward=0.100
+2026-12-19 20:05:16.391 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-709836 item=1783 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.401 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-709836 item=1255 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.412 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-709836 item=1023 arm=7 action=filter_click reward=0.100
+2026-12-19 20:05:16.423 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-709836 item=447 arm=7 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.435 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-709836 item=1407 arm=7 action=click reward=0.100
+2026-12-19 20:05:16.446 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-709836 item=639 arm=7 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.467 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-210252 item=2139 arm=13 action=click reward=0.100
+2026-12-19 20:05:16.479 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-210252 item=1947 arm=13 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.489 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-210252 item=459 arm=13 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.501 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-210252 item=751 arm=15 action=filter_click reward=0.100
+2026-12-19 20:05:16.512 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-210252 item=175 arm=15 action=dwell_10s reward=0.100
+2026-12-19 20:05:16.523 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-210252 item=1759 arm=15 action=click reward=0.100
+2026-12-19 20:05:16.533 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-210252 item=991 arm=15 action=dwell_10s reward=0.100
+2026-12-19 20:05:18.334 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-416969 item=2312 arm=3 action=click reward=0.100
+2026-12-19 20:05:18.345 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-416969 item=1256 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:18.356 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-416969 item=2168 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:18.369 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-416969 item=2501 arm=3 action=click reward=0.100
+2026-12-19 20:05:18.381 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-416969 item=2501 arm=3 action=purchase reward=0.700
+2026-12-19 20:05:19.098 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-521394 item=73 arm=12 action=click reward=0.100
+2026-12-19 20:05:19.111 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-521394 item=169 arm=12 action=dwell_10s reward=0.100
+2026-12-19 20:05:19.126 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-521394 item=889 arm=12 action=dwell_10s reward=0.100
+2026-12-19 20:05:19.139 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-521394 item=2502 arm=12 action=click reward=0.100
+2026-12-19 20:05:19.150 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-521394 item=2502 arm=12 action=add_to_cart reward=0.500
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:204 - flows overall: {'n_flows': 5, 'n_examples': 10, 'mean_match_lift': 0.25, 'mean_latency_ms': 9.04, 'max_latency_ms': 14.82, 'purchases': 2, 'min_subcats_above_fold': 4, 'all_under_30ms_mean': True}
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F1 | TikTok / iOS / 9pm               | engaged_click          | match 0.20 -> 1.00 | reward 0.10 | handoff@1 | 7.7 ms
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F1 | Google / Windows / 10am          | engaged_click          | match 0.10 -> 1.00 | reward 0.10 | handoff@1 | 8.1 ms
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F2 | Trail shoes (Google / Windows)   | add_to_cart            | match 0.00 -> 0.00 | reward 0.80 | handoff@1 | 8.8 ms
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F2 | Serums (Instagram / iOS)         | add_to_cart            | match 0.30 -> 0.30 | reward 0.80 | handoff@1 | 8.9 ms
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F3 | Earbuds: purchase                | first_session_purchase | match 0.10 -> 0.20 | reward 1.40 | handoff@1 | 8.6 ms
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F3 | Yoga mats: cart abandon          | cart_abandon_bounce    | match 0.00 -> 0.20 | reward -0.40 | handoff@1 | 8.5 ms
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F4 | Road Shoes -> Smartwatches       | engaged_click          | match 0.00 -> 0.10 | reward 0.70 | handoff@1 | 9.2 ms
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F4 | Lipstick -> Tents                | engaged_click          | match 0.00 -> 0.10 | reward 0.70 | handoff@1 | 9.2 ms
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F5 | New trail runner                 | first_session_purchase | match 0.10 -> 0.20 | reward 1.10 | handoff@1 | 9.7 ms
+2026-12-19 20:05:19.838 -05:00 | INFO     | __main__:main:207 - F5 | New vitamin-C serum              | add_to_cart            | match 0.20 -> 0.40 | reward 0.90 | handoff@1 | 11.6 ms
+2026-12-19 20:05:40.934 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F1-872172 item=121 arm=12 action=click reward=0.100
+2026-12-19 20:05:40.954 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F1-344297 item=999 arm=19 action=click reward=0.100
+2026-12-19 20:05:40.974 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-650825 item=2312 arm=3 action=click reward=0.100
+2026-12-19 20:05:40.987 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-650825 item=1256 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:40.998 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-650825 item=2168 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.009 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-650825 item=440 arm=3 action=add_to_cart reward=0.500
+2026-12-19 20:05:41.028 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-775580 item=121 arm=12 action=click reward=0.100
+2026-12-19 20:05:41.039 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-775580 item=841 arm=12 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.050 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-775580 item=2089 arm=12 action=click reward=0.100
+2026-12-19 20:05:41.061 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F2-775580 item=2425 arm=12 action=add_to_cart reward=0.500
+2026-12-19 20:05:41.080 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-397985 item=1357 arm=6 action=click reward=0.100
+2026-12-19 20:05:41.091 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-397985 item=1981 arm=6 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.101 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-397985 item=733 arm=6 action=add_to_cart reward=0.500
+2026-12-19 20:05:41.112 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-397985 item=1213 arm=6 action=purchase reward=0.696
+2026-12-19 20:05:41.132 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-293252 item=2290 arm=16 action=click reward=0.100
+2026-12-19 20:05:41.143 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-293252 item=2434 arm=16 action=add_to_cart reward=0.500
+2026-12-19 20:05:41.154 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F3-293252 item=418 arm=16 action=bounce reward=-1.000
+2026-12-19 20:05:41.163 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-591468 item=343 arm=3 action=click reward=0.100
+2026-12-19 20:05:41.173 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-591468 item=1783 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.185 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-591468 item=1255 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.196 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-591468 item=1023 arm=7 action=filter_click reward=0.100
+2026-12-19 20:05:41.206 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-591468 item=447 arm=7 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.218 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-591468 item=1407 arm=7 action=click reward=0.100
+2026-12-19 20:05:41.229 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-591468 item=639 arm=7 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.248 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-797466 item=2139 arm=13 action=click reward=0.100
+2026-12-19 20:05:41.259 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-797466 item=1947 arm=13 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.269 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-797466 item=459 arm=13 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.281 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-797466 item=751 arm=15 action=filter_click reward=0.100
+2026-12-19 20:05:41.291 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-797466 item=175 arm=15 action=dwell_10s reward=0.100
+2026-12-19 20:05:41.302 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-797466 item=1759 arm=15 action=click reward=0.100
+2026-12-19 20:05:41.313 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F4-797466 item=991 arm=15 action=dwell_10s reward=0.100
+2026-12-19 20:05:43.149 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-987481 item=2312 arm=3 action=click reward=0.100
+2026-12-19 20:05:43.163 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-987481 item=1256 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:43.174 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-987481 item=2168 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:05:43.188 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-987481 item=2501 arm=3 action=click reward=0.100
+2026-12-19 20:05:43.199 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-987481 item=2501 arm=3 action=purchase reward=0.700
+2026-12-19 20:05:43.753 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-933575 item=73 arm=12 action=click reward=0.100
+2026-12-19 20:05:43.766 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-933575 item=169 arm=12 action=dwell_10s reward=0.100
+2026-12-19 20:05:43.778 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-933575 item=889 arm=12 action=dwell_10s reward=0.100
+2026-12-19 20:05:43.788 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-933575 item=2502 arm=12 action=click reward=0.100
+2026-12-19 20:05:43.798 -05:00 | INFO     | src.pipeline:feedback:188 - bandit_update session=flow-F5-933575 item=2502 arm=12 action=add_to_cart reward=0.500
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:205 - flows overall: {'n_flows': 5, 'n_examples': 10, 'mean_match_lift': 0.43, 'mean_latency_ms': 9.1, 'max_latency_ms': 13.85, 'purchases': 2, 'min_subcats_above_fold': 4, 'all_under_30ms_mean': True}
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F1 | TikTok / iOS / 9pm               | engaged_click          | match 0.20 -> 1.00 | reward 0.10 | handoff@1 | 8.4 ms
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F1 | Google / Windows / 10am          | engaged_click          | match 0.10 -> 1.00 | reward 0.10 | handoff@1 | 8.1 ms
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F2 | Trail shoes (Google / Windows)   | add_to_cart            | match 0.00 -> 0.10 | reward 0.80 | handoff@1 | 9.1 ms
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F2 | Serums (Instagram / iOS)         | add_to_cart            | match 0.80 -> 1.00 | reward 0.80 | handoff@1 | 9.2 ms
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F3 | Earbuds: purchase                | first_session_purchase | match 0.30 -> 0.60 | reward 1.40 | handoff@1 | 9.0 ms
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F3 | Yoga mats: cart abandon          | cart_abandon_bounce    | match 0.00 -> 0.60 | reward -0.40 | handoff@1 | 8.6 ms
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F4 | Road Shoes -> Smartwatches       | engaged_click          | match 0.00 -> 0.80 | reward 0.70 | handoff@1 | 9.1 ms
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F4 | Lipstick -> Tents                | engaged_click          | match 0.20 -> 0.40 | reward 0.70 | handoff@1 | 9.0 ms
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F5 | New trail runner                 | first_session_purchase | match 0.20 -> 0.40 | reward 1.10 | handoff@1 | 10.8 ms
+2026-12-19 20:05:44.543 -05:00 | INFO     | __main__:main:208 - F5 | New vitamin-C serum              | add_to_cart            | match 0.80 -> 1.00 | reward 0.90 | handoff@1 | 9.7 ms
+2026-12-19 20:14:44.531 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F1-890470 item=121 arm=12 action=click reward=0.100
+2026-12-19 20:14:44.550 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F1-914798 item=999 arm=19 action=click reward=0.100
+2026-12-19 20:14:44.571 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F2-357722 item=2312 arm=3 action=click reward=0.100
+2026-12-19 20:14:44.582 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F2-357722 item=1256 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.591 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F2-357722 item=2168 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.601 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F2-357722 item=440 arm=3 action=add_to_cart reward=0.500
+2026-12-19 20:14:44.618 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F2-501408 item=121 arm=12 action=click reward=0.100
+2026-12-19 20:14:44.628 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F2-501408 item=841 arm=12 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.637 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F2-501408 item=2089 arm=12 action=click reward=0.100
+2026-12-19 20:14:44.647 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F2-501408 item=2425 arm=12 action=add_to_cart reward=0.500
+2026-12-19 20:14:44.665 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F3-474210 item=1357 arm=6 action=click reward=0.100
+2026-12-19 20:14:44.675 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F3-474210 item=1981 arm=6 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.686 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F3-474210 item=733 arm=6 action=add_to_cart reward=0.500
+2026-12-19 20:14:44.696 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F3-474210 item=1213 arm=6 action=purchase reward=0.696
+2026-12-19 20:14:44.719 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F3-683248 item=2290 arm=16 action=click reward=0.100
+2026-12-19 20:14:44.731 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F3-683248 item=2434 arm=16 action=add_to_cart reward=0.500
+2026-12-19 20:14:44.745 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F3-683248 item=418 arm=16 action=bounce reward=-1.000
+2026-12-19 20:14:44.755 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-125822 item=343 arm=3 action=click reward=0.100
+2026-12-19 20:14:44.768 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-125822 item=1783 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.778 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-125822 item=1255 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.789 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-125822 item=1023 arm=7 action=filter_click reward=0.100
+2026-12-19 20:14:44.801 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-125822 item=447 arm=7 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.812 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-125822 item=1407 arm=7 action=click reward=0.100
+2026-12-19 20:14:44.822 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-125822 item=639 arm=7 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.843 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-936972 item=2139 arm=13 action=click reward=0.100
+2026-12-19 20:14:44.855 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-936972 item=1947 arm=13 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.867 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-936972 item=459 arm=13 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.879 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-936972 item=751 arm=15 action=filter_click reward=0.100
+2026-12-19 20:14:44.890 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-936972 item=175 arm=15 action=dwell_10s reward=0.100
+2026-12-19 20:14:44.903 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-936972 item=1759 arm=15 action=click reward=0.100
+2026-12-19 20:14:44.914 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F4-936972 item=991 arm=15 action=dwell_10s reward=0.100
+2026-12-19 20:14:46.858 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-955253 item=2312 arm=3 action=click reward=0.100
+2026-12-19 20:14:46.869 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-955253 item=1256 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:14:46.883 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-955253 item=2168 arm=3 action=dwell_10s reward=0.100
+2026-12-19 20:14:46.896 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-955253 item=2501 arm=3 action=click reward=0.100
+2026-12-19 20:14:46.908 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-955253 item=2501 arm=3 action=purchase reward=0.700
+2026-12-19 20:14:47.479 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-352584 item=73 arm=12 action=click reward=0.100
+2026-12-19 20:14:47.493 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-352584 item=169 arm=12 action=dwell_10s reward=0.100
+2026-12-19 20:14:47.504 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-352584 item=889 arm=12 action=dwell_10s reward=0.100
+2026-12-19 20:14:47.514 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-352584 item=2502 arm=12 action=click reward=0.100
+2026-12-19 20:14:47.526 -05:00 | INFO     | src.pipeline:feedback:197 - bandit_update session=flow-F5-352584 item=2502 arm=12 action=add_to_cart reward=0.500
+2026-12-19 20:14:48.238 -05:00 | INFO     | __main__:main:205 - flows overall: {'n_flows': 5, 'n_examples': 10, 'mean_match_lift': 0.44, 'mean_latency_ms': 9.25, 'max_latency_ms': 12.78, 'purchases': 2, 'min_subcats_above_fold': 4, 'all_under_30ms_mean': True}
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F1 | TikTok / iOS / 9pm               | engaged_click          | match 0.20 -> 1.00 | reward 0.10 | handoff@1 | 8.3 ms
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F1 | Google / Windows / 10am          | engaged_click          | match 0.10 -> 1.00 | reward 0.10 | handoff@1 | 8.8 ms
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F2 | Trail shoes (Google / Windows)   | add_to_cart            | match 0.00 -> 0.10 | reward 0.80 | handoff@1 | 8.2 ms
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F2 | Serums (Instagram / iOS)         | add_to_cart            | match 0.80 -> 1.00 | reward 0.80 | handoff@1 | 8.1 ms
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F3 | Earbuds: purchase                | first_session_purchase | match 0.30 -> 0.60 | reward 1.40 | handoff@1 | 9.5 ms
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F3 | Yoga mats: cart abandon          | cart_abandon_bounce    | match 0.00 -> 0.60 | reward -0.40 | handoff@1 | 10.2 ms
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F4 | Road Shoes -> Smartwatches       | engaged_click          | match 0.00 -> 0.80 | reward 0.70 | handoff@1 | 9.6 ms
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F4 | Lipstick -> Tents                | engaged_click          | match 0.20 -> 0.40 | reward 0.70 | handoff@1 | 10.0 ms
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F5 | New trail runner                 | first_session_purchase | match 0.20 -> 0.50 | reward 1.10 | handoff@1 | 10.1 ms
+2026-12-19 20:14:48.239 -05:00 | INFO     | __main__:main:208 - F5 | New vitamin-C serum              | add_to_cart            | match 0.80 -> 1.00 | reward 0.90 | handoff@1 | 9.8 ms

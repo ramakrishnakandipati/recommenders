@@ -17,3 +17,7 @@
 2026-12-19 19:57:20.780 -05:00 | INFO     | __main__:main:239 - regret {'LinUCB (alpha decay)': 2131.6239999999234, 'Thompson': 2765.7960000000844, 'Random': 3039.1020000001927}
 2026-12-19 19:57:27.098 -05:00 | INFO     | __main__:main:240 - latency {'zero_click_bandit': {'p50': 7.144, 'p95': 8.477200000000002, 'p99': 10.583759999999955}, 'hybrid_sasrec_bandit': {'p50': 10.118500000000001, 'p95': 14.048700000000004, 'p99': 17.299249999999983}}
 2026-12-19 19:57:36.783 -05:00 | INFO     | __main__:main:245 - evaluation complete
+2026-12-19 20:11:49.817 -05:00 | INFO     | __main__:main:238 - ranking {'sasrec_next_item_HR@10': 0.06904231625835189, 'sasrec_next_item_NDCG@10': 0.035845928574457994, 'popularity_HR@10': 0.0, 'hybrid_slate_HR@10': 0.0467706013363029, 'hybrid_slate_NDCG@10': np.float64(0.024607700256649788), 'catalog_coverage': 0.3956, 'intra_list_diversity': 0.6986064775483911, 'mean_subcats_above_fold': 5.097995545657016, 'pct_slates_ge3_subcats': 1.0, 'n_eval_sessions': 449}
+2026-12-19 20:12:01.445 -05:00 | INFO     | __main__:main:239 - regret {'LinUCB (alpha decay)': 2131.6239999999234, 'Thompson': 2752.882000000085, 'Random': 3039.1020000001927}
+2026-12-19 20:12:07.376 -05:00 | INFO     | __main__:main:240 - latency {'zero_click_bandit': {'p50': 7.01, 'p95': 7.930150000000001, 'p99': 8.620739999999998}, 'hybrid_sasrec_bandit': {'p50': 9.968, 'p95': 12.6083, 'p99': 13.607049999999996}}
+2026-12-19 20:12:16.964 -05:00 | INFO     | __main__:main:245 - evaluation complete

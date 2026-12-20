@@ -2,3 +2,4 @@
 2026-12-19 19:45:13.019 -05:00 | INFO     | __main__:main:166 - data generated: {'n_items': 2500, 'n_sessions': 15000, 'bounce_rate': 0.8016666666666666, 'atc_rate': 0.0634, 'cvr': 0.015133333333333334, 'mean_propensity': 0.10029542193426394}
 2026-12-19 19:55:27.053 -05:00 | INFO     | __main__:main:166 - data generated: {'n_items': 2500, 'n_sessions': 15000, 'bounce_rate': 0.8016666666666666, 'atc_rate': 0.0634, 'cvr': 0.015133333333333334, 'mean_propensity': 0.10029542193426394}
 2026-12-19 19:56:40.378 -05:00 | INFO     | __main__:main:166 - data generated: {'n_items': 2500, 'n_sessions': 15000, 'bounce_rate': 0.8016666666666666, 'atc_rate': 0.0634, 'cvr': 0.015133333333333334, 'mean_propensity': 0.10029542193426394}
+2026-12-19 20:11:25.886 -05:00 | INFO     | __main__:main:166 - data generated: {'n_items': 2500, 'n_sessions': 15000, 'bounce_rate': 0.8016666666666666, 'atc_rate': 0.0634, 'cvr': 0.015133333333333334, 'mean_propensity': 0.10029542193426394}

@@ -1,5 +1,5 @@
 {
-  "train_seconds": 15.4,
+  "train_seconds": 12.0,
   "best_val_ndcg10": 0.027829503094103404,
   "history": [
     {

@@ -13,11 +13,12 @@ feedback ─► shaped reward (bounce -1, click +0.1, ATC +0.5, purchase 2*margi
 
 ```bash
 pip install -r requirements.txt
-bash run_e2e.sh        # data -> GPU train -> eval/OPE -> pytest -> Playwright (launches Flask + Streamlit)
+bash run_e2e.sh        # data -> GPU train -> eval/OPE -> flows -> pytest -> Playwright (launches Flask + Streamlit)
+python -m src.flows    # only the 5x2 end-to-end flows (writes outputs/metrics/flows*.json/csv + plot)
 python api/app.py      # API + Swagger UI at http://127.0.0.1:5055/apidocs
 streamlit run ui/streamlit_app.py --server.port 8511
 ```
-Config lives in `config.yaml` (`src/config.py` loads it). All artifacts land in `outputs/{data,models,indices,visualizations,metrics,logs,screenshots}`.
+The Streamlit workbench has 6 tabs (the 5 specified + the end-to-end flows tab). Config lives in `config.yaml` (`src/config.py` loads it). All artifacts land in `outputs/{data,models,indices,visualizations,metrics,logs,screenshots}`.
 
 ## Results (RTX 3090, synthetic data: 2,500 SKUs, 15,000 sessions, seed 42)
 
@@ -37,16 +38,41 @@ LinUCB lowers bounce by about 6 pp and raises first-session CVR from 1.7% to abo
 
 **Latency** (GPU, 300 requests after warm-up, total pipeline ms): zero-click p50/p95/p99 = 7.1 / 8.5 / 10.6; hybrid = 10.1 / 14.0 / 17.3. Meets the <30 ms target.
 
+## End-to-end flows (Streamlit tab 6, `python -m src.flows`)
+
+Five flows x two examples. A scripted anonymous visitor acts on the live feed (click / dwell / add-to-cart / purchase / bounce, or navigates via search when the feed has no matching item). Every action goes through the real feedback path (session state + online GPU bandit update); the bandit state is restored afterwards so runs are reproducible. A **stage** is one feed served (stage 0 = zero-click, stage k = after k actions). Metrics are recorded at every stage (intent-category share and sub-category share of the 10-item feed, first matching rank, sub-categories above the fold, explore/exploit split, alpha(k), ILD, reward, per-component latency) and overall (outcome, shaped reward, intent-share lift, hand-off stage, feed-pick rate, shift recovery, cold-SKU rank, latency). Per-stage data: `outputs/metrics/flows.json` and `flows_stage_metrics.csv`; overall: `flows_overall_metrics.csv`.
+
+| Flow | Example | Outcome | Intent share t0 -> final | Shaped reward | 1st intent item above fold (stage) | Feed picks | Explore t0 -> end | alpha t0 -> end | Latency mean / max ms |
+|---|---|---|---|---|---|---|---|---|---|
+| F1 | TikTok / iOS / 9pm | engaged_click | 0.20 -> 1.00 (+0.80) | +0.10 | 0 | 1.0 | 0.2 -> 0.0 | 0.30 -> 0.21 | 8.3 / 9.8 |
+| F1 | Google / Windows / 10am | engaged_click | 0.10 -> 1.00 (+0.90) | +0.10 | 1 | 1.0 | 0.2 -> 0.1 | 0.30 -> 0.21 | 8.8 / 10.8 |
+| F2 | Trail shoes (Google / Windows) | add_to_cart | 0.00 -> 0.10 (+0.10) | +0.80 | 3 | 0.25 | 0.3 -> 0.1 | 0.30 -> 0.13 | 8.2 / 9.0 |
+| F2 | Serums (Instagram / iOS) | add_to_cart | 0.80 -> 1.00 (+0.20) | +0.80 | 0 | 1.0 | 0.3 -> 0.0 | 0.30 -> 0.13 | 8.1 / 8.7 |
+| F3 | Earbuds: purchase | first_session_purchase | 0.30 -> 0.60 (+0.30) | +1.40 | 0 | 1.0 | 0.1 -> 0.0 | 0.30 -> 0.13 | 9.5 / 12.8 |
+| F3 | Yoga mats: cart abandon | cart_abandon_bounce | 0.00 -> 0.60 (+0.60) | -0.40 | 1 | 0.67 | 0.5 -> 0.0 | 0.30 -> 0.17 | 10.2 / 11.7 |
+| F4 | Road Shoes -> Smartwatches | engaged_click | 0.00 -> 0.80 (+0.80) | +0.70 | 2 | 0.43 | 0.3 -> 0.1 | 0.30 -> 0.11 | 9.6 / 11.8 |
+| F4 | Lipstick -> Tents | engaged_click | 0.20 -> 0.40 (+0.20) | +0.70 | 1 | 0.57 | 0.4 -> 0.1 | 0.30 -> 0.11 | 10.0 / 11.1 |
+| F5 | New trail runner | first_session_purchase | 0.20 -> 0.50 (+0.30) | +1.10 | 0 | 0.4 | 0.4 -> 0.1 | 0.30 -> 0.12 | 10.1 / 12.4 |
+| F5 | New vitamin-C serum | add_to_cart | 0.80 -> 1.00 (+0.20) | +0.90 | 0 | 1.0 | 0.5 -> 0.1 | 0.30 -> 0.12 | 9.8 / 11.9 |
+
+**Across all 10 journeys:** mean intent-category share lift **+44 pp**, 2 first-session purchases, mean stage latency **9.2 ms** (max 12.8 ms), at least **4** sub-categories above the fold in every stage.
+
+Flows: **F1** zero-click landing (t=0 bandit) - **F2** intent lock-in (hand-off to SASRec at stage 1) - **F3** cart -> purchase and reward shaping (B abandons the cart: total reward -0.40) - **F4** mid-session intent shift (new intent reaches >=40% of the feed 1/1 action(s) after the shift) - **F5** cold-start SKU ingestion -> surfacing -> conversion (the LLM-tagged SKU is in the feed from stage 0/0, best rank 2 / 1, and the visitor converts in both examples).
+
+Honest reading: category-level lock-in is strong (F1: one click takes the intent category from 10-20% of the feed to 100%). Sub-category share stays low (about 0.1-0.5) because the MMR guardrail deliberately spreads the feed, and the small SASRec is weak on rarer sub-categories. The weakest journey is **F2 trail shoes**: the intent category only reaches 0.10 of the feed and the visitor had to navigate via search in 3 of 4 steps (feed-pick rate 0.25)).
+
+![flows intent match](outputs/visualizations/flows_intent_match.png)
+
 ## Layout
 
-`src/data_generator.py` (catalog, sessions, exact propensities) · `src/models/{sasrec,contextual_bandit}.py` · `src/retrieval/{faiss_index,reranker}.py` · `src/pipeline.py` (recommend / feedback / cold-start hot-add) · `src/train.py` · `src/evaluate.py` · `src/llm_enricher.py` · `src/session_store.py` · `api/app.py` · `ui/streamlit_app.py` · `tests/`.
+`src/data_generator.py` (catalog, sessions, exact propensities) · `src/models/{sasrec,contextual_bandit}.py` · `src/retrieval/{faiss_index,reranker}.py` · `src/pipeline.py` (recommend / feedback / cold-start hot-add) · `src/train.py` · `src/evaluate.py` · `src/flows.py` (end-to-end flows) · `src/llm_enricher.py` · `src/session_store.py` · `api/app.py` · `ui/streamlit_app.py` · `tests/`.
 
 API: `GET /health`, `POST /api/v1/feed/recommend`, `POST /api/v1/feed/feedback`, `POST /api/v1/catalog/cold-start`, `POST /api/v1/session/explain`, `GET /api/v1/metrics`.
 
 ## Design notes and caveats (please read)
 
 - **FAISS-GPU is not available on Windows via pip.** The index class uses `faiss.StandardGpuResources` when present; otherwise it searches with an exact torch-CUDA inner-product kernel and keeps a `faiss-cpu` copy for serialization. `/health` reports the active backend (`torch-cuda-exact` here), so nothing is mislabelled.
-- **Cold-start SKUs** have no learned embedding. Their table row is built from same-sub-category neighbours (scaled to the neighbours' norm). Their SASRec affinity is replaced by a neutral prior, and they get a UCB-style exposure bonus that decays with impressions (`retrieval.cold_boost`). They surface only for sessions whose recent intent matches (18/30 probe feeds on first exposure; 0 for non-matching intent).
+- **Cold-start SKUs** have no learned embedding. Their table row is built from same-sub-category neighbours (scaled to the neighbours' norm). Their SASRec affinity is replaced by a neutral prior, and they get a UCB-style exposure bonus that decays with impressions (`retrieval.cold_boost`). They are injected only for sessions whose recent intent matches (0 appearances for non-matching intent), get a decaying exposure bonus, and a matching zero-history SKU is **guaranteed the last feed slot until it has 30 impressions** (`retrieval.cold_exposure_cap`). Without that floor it surfaced in only about 3 of 4 test runs.
 - **"Explore" tag** means the item would not be in the slate if the bandit bonus were zero (same MMR + guardrail).
 - **OPE covers the t=0 arm decision** (collection-level actions with exact propensities). The t>=1 hybrid is evaluated with next-item ranking, not OPE.
 - Data is **synthetic**; lifts depend on the simulator's click model and are not production predictions. The behaviour policy mixes 45% uniform exploration to guarantee overlap for OPE; an earlier, near-deterministic logger made the bandit worse than random.
@@ -55,4 +81,21 @@ API: `GET /health`, `POST /api/v1/feed/recommend`, `POST /api/v1/feed/feedback`,
 
 ## Screenshots
 
-`outputs/screenshots/`: `00_swagger_ui.png`, `01..02_tab1_*`, `03_tab2_*`, `04_tab3_*`, `05_tab4_*`, `06_tab5_*` (captured by `tests/test_e2e_ui.py`). Plots are in `outputs/visualizations/` (PNG and interactive HTML).
+Captured by `tests/test_e2e_ui.py` (headless Chromium) into `outputs/screenshots/`.
+
+| | |
+|---|---|
+| ![swagger](outputs/screenshots/00_swagger_ui.png) Swagger UI | ![t0 feed](outputs/screenshots/01_tab1_t0_cold_start_feed.png) Tab 1: t=0 feed |
+| ![lock-in](outputs/screenshots/02_tab1_after_interactions_intent_lock_in.png) Tab 1: after interactions | ![lab](outputs/screenshots/03_tab2_explore_exploit_lab.png) Tab 2: explore/exploit lab |
+| ![cold](outputs/screenshots/04_tab3_cold_start_ingestion.png) Tab 3: cold-start SKU | ![ope](outputs/screenshots/05_tab4_ope_kpi.png) Tab 4: OPE / KPI |
+| ![telemetry](outputs/screenshots/06_tab5_telemetry_artifacts.png) Tab 5: telemetry | ![flows](outputs/screenshots/07_tab6_flows_overview.png) Tab 6: flows overview |
+
+Tab 6 per-flow detail (stage tables + trajectories): [F1](outputs/screenshots/08_tab6_flow_f1.png) · [F2](outputs/screenshots/09_tab6_flow_f2.png) · [F3](outputs/screenshots/10_tab6_flow_f3.png) · [F4](outputs/screenshots/11_tab6_flow_f4.png) · [F5](outputs/screenshots/12_tab6_flow_f5.png).
+
+Plots are in `outputs/visualizations/` (PNG + interactive HTML):
+
+![training](outputs/visualizations/sasrec_training_curves.png)
+![ope](outputs/visualizations/ope_policy_comparison.png)
+![regret](outputs/visualizations/bandit_regret_and_decay.png)
+![embeddings](outputs/visualizations/embedding_projections.png)
+![attention](outputs/visualizations/sasrec_attention_heatmap.png)

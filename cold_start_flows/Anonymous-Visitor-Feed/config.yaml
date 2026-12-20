@@ -15,6 +15,6 @@ bandit:
   ridge: 3.0
   ts_scale: 0.5
 reward: {bounce: -1.0, engaged_click: 0.1, add_to_cart: 0.5, purchase_margin_mult: 2.0}
-retrieval: {candidates: 50, top_k: 10, above_fold: 6, min_subcats: 3, mmr_lambda: 0.7, bonus_weight: 1.0, temperature: 0.2, cold_boost: 1.2}
+retrieval: {candidates: 50, top_k: 10, above_fold: 6, min_subcats: 3, mmr_lambda: 0.7, bonus_weight: 1.0, temperature: 0.2, cold_boost: 1.2, cold_exposure_cap: 30}
 api: {host: 127.0.0.1, port: 5055}
 ui: {port: 8511}

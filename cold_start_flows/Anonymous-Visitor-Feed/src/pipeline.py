@@ -15,7 +15,7 @@ from .session_store import SessionStore
 from .llm_enricher import LLMEnricher
 
 ACTION_REWARD_KEY = {"bounce": "bounce", "click": "engaged_click", "engaged_click": "engaged_click", "view": "engaged_click",
-                     "dwell_10s": "engaged_click", "add_to_cart": "add_to_cart", "quick_add": "add_to_cart",
+                     "dwell_10s": "engaged_click", "filter_click": "engaged_click", "add_to_cart": "add_to_cart", "quick_add": "add_to_cart",
                      "purchase": "purchase", "first_session_purchase": "purchase"}
 
 
@@ -127,13 +127,14 @@ class Pipeline:
             cand = np.array([self.row_of[i] for _, i in keep]); sas = np.array([s for s, _ in keep], dtype=np.float64)
             lat["retrieve"] = (time.perf_counter() - t1) * 1e3
         t1 = time.perf_counter()
-        extra = None
+        extra = None; cold_match: List[int] = []
         if self.cold:   # zero-history SKUs: inject if they match the live intent and give them a decaying exposure bonus
             recent = {self.subcats[self.row_of[int(e["item_id"])]] for e in evs[-3:] if int(e["item_id"]) in self.row_of}
             top_arm_set = set(np.argsort(-(mu_a + alpha * np.sqrt(var_a)))[:6].tolist())
             for cid in self.cold:
                 r_ = self.row_of[cid]
                 match = (self.subcats[r_] in recent) if t > 0 else (self.arms[r_] in top_arm_set)
+                if match: cold_match.append(r_)
                 if match and r_ not in set(cand.tolist()):
                     cand = np.append(cand, r_)
                     if sas is not None:   # no history -> SASRec affinity is meaningless; use a neutral prior (median of retrieved candidates)
@@ -143,6 +144,14 @@ class Pipeline:
         cm = mu_a[self.arms[cand]]; cv = var_a[self.arms[cand]]
         res = self.reranker.slate(cand, sas, cm, cv, float(alpha / self.cfg.bandit['alpha0']), self.content, self.subcats, self.margin, top_k,
                                   lam=ov.get("mmr_lambda"), bonus_weight=ov.get("bonus_weight"), temperature=ov.get("temperature"), extra=extra)
+        # exposure floor: a matching zero-history SKU below its impression cap is guaranteed the last slot (rank = top_k)
+        cap = rc.get("cold_exposure_cap", 30)
+        eligible = [r_ for r_ in cold_match if self.cold.get(int(self.ids[r_]), cap) < cap and r_ not in {o["row"] for o in res["items"]}]
+        if eligible and len(res["items"]) > rc["above_fold"]:
+            r_ = min(eligible, key=lambda q: self.cold[int(self.ids[q])]); last = res["items"][-1]
+            res["items"][-1] = dict(row=int(r_), rank=last["rank"], score=last["score"], exploit_score=last["exploit_score"], ucb_bonus=float(rc.get("cold_boost", 1.2)),
+                                    propensity=min(o["propensity"] for o in res["items"]), mode="explore")
+            res["n_explore"] = sum(o["mode"] == "explore" for o in res["items"]); res["n_exploit"] = len(res["items"]) - res["n_explore"]
         lat["rerank"] = (time.perf_counter() - t1) * 1e3
         items = []
         for o in res["items"]:

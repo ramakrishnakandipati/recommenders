@@ -54,7 +54,7 @@ def stack(i):
 
 
 tabs = st.tabs(["1 \u00b7 Live Visitor Simulator", "2 \u00b7 Explore/Exploit & Reward Lab", "3 \u00b7 Cold-Start SKU Ingestion",
-                "4 \u00b7 OPE & KPI Analytics", "5 \u00b7 Telemetry & Artifacts"])
+                "4 \u00b7 OPE & KPI Analytics", "5 \u00b7 Telemetry & Artifacts", "6 \u00b7 End-to-End Flows"])
 
 # ============ TAB 1 ============
 with tabs[0]:
@@ -229,3 +229,53 @@ with tabs[4]:
     if pp.suffix == ".png": st.image(str(pp))
     elif pp.suffix in (".json", ".csv", ".log", ".txt", ".html") and pp.stat().st_size < 400000: st.code(pp.read_text(errors="replace")[:6000], language="json" if pp.suffix == ".json" else None)
     else: st.caption("binary / large file (%d bytes)" % pp.stat().st_size)
+
+
+# ============ TAB 6 ============
+with tabs[5]:
+    from src import flows as F
+    st.subheader("End-to-end flows: 5 flows \u00d7 2 examples, metrics at every stage and overall")
+    st.caption("A scripted anonymous visitor acts on the live feed (click / dwell / add-to-cart / purchase / bounce). Every action runs the real feedback path "
+               "(session state + online GPU bandit update). Flows are what-if runs: the bandit state is restored afterwards.")
+    fp = cfg.sub("metrics") / "flows.json"
+    if st.button("Run all flows live now", key="runflows"):
+        with st.spinner("running 10 visitor journeys (incl. 2 LLM SKU ingestions)..."):
+            S["flows"] = F.run_all(pipe)
+    res = S.get("flows") or (json.loads(fp.read_text()) if fp.exists() else None)
+    if res is None: st.warning("Run `python -m src.flows` or press the button above.")
+    else:
+        o = res["overall"]; m1, m2, m3, m4, m5 = st.columns(5)
+        m1.metric("Journeys", "%d \u00d7 %d = %d" % (o["n_flows"], o["n_examples"] // o["n_flows"], o["n_examples"])); m2.metric("Mean intent-share lift", "+%.0f pp" % (100 * o["mean_match_lift"]))
+        m3.metric("Purchases", o["purchases"]); m4.metric("Mean stage latency", "%.1f ms" % o["mean_latency_ms"]); m5.metric("Min sub-cats above fold", o["min_subcats_above_fold"])
+        rows = []
+        for f in res["flows"]:
+            for e in f["examples"]:
+                x = e["overall"]; rows.append({"flow": f["id"], "example": e["example"], "outcome": x["outcome"], "intent share": "%.2f \u2192 %.2f" % (x["match_t0"], x["match_final"]),
+                                               "lift": x["match_lift"], "shaped reward": x["total_shaped_reward"], "hand-off": x["handoff_stage"], "1st in fold": x["first_intent_in_fold"],
+                                               "feed picks": x["feed_pick_rate"], "explore": "%.1f \u2192 %.1f" % (x["explore_share_t0"], x["explore_share_final"]),
+                                               "alpha": "%.2f \u2192 %.2f" % (x["alpha_t0"], x["alpha_final"]), "ms mean/max": "%.1f / %.1f" % (x["latency_mean_ms"], x["latency_max_ms"])})
+        st.markdown("##### Overall metrics (all journeys)"); st.dataframe(pd.DataFrame(rows), height=395)
+        ip = cfg.sub("visualizations") / "flows_intent_match.png"
+        if ip.exists():
+            import base64
+            st.markdown('<img style="width:100%%" src="data:image/png;base64,%s"/>' % base64.b64encode(ip.read_bytes()).decode(), unsafe_allow_html=True)
+        st.markdown("##### Flow detail")
+        pick = st.radio("Flow", ["%s \u00b7 %s" % (f["id"], f["title"]) for f in res["flows"]], key="flowpick", horizontal=True)
+        fl = next(f for f in res["flows"] if pick.startswith(f["id"]))
+        st.info(fl["description"]); st.markdown("**Flow aggregate** (mean of the examples)"); st.dataframe(pd.DataFrame([fl["aggregate"]]), height=75)
+        for e in fl["examples"]:
+            x = e["overall"]; st.markdown("###### %s \u2014 %s" % (fl["id"], e["example"])); st.caption("context: %s" % json.dumps(e["context"]))
+            if e.get("ingest"):
+                ig = e["ingest"]
+                st.caption(("SKU ingestion: item %d \u00b7 LLM-enriched: %s \u00b7 intent tags: %s \u00b7 index now %d items \u00b7 %.0f ms" % (ig["item_id"], ig["llm_used"], ig["enrichment"].get("intent_tags"), ig["faiss_total"], ig["ingest_ms"]))
+                           if not ig.get("reused") else "SKU %d was already ingested earlier in this server session (e.g. tab 3) \u2014 reused, exposure counter reset \u00b7 intent tags: %s \u00b7 index %d items" % (ig["item_id"], ig["enrichment"].get("intent_tags"), ig["faiss_total"]))
+            a1, a2, a3, a4, a5 = st.columns(5)
+            a1.metric("Outcome", {"engaged_click": "click", "first_session_purchase": "purchase", "add_to_cart": "add to cart", "cart_abandon_bounce": "cart bounce", "immediate_bounce": "bounce"}.get(x["outcome"], x["outcome"])); a2.metric("Intent share", "%.2f \u2192 %.2f" % (x["match_t0"], x["match_final"]), "%+.2f" % x["match_lift"])
+            a3.metric("Shaped reward", x["total_shaped_reward"]); a4.metric("Hand-off to SASRec", "stage %s" % x["handoff_stage"]); a5.metric("Mean latency", "%.1f ms" % x["latency_mean_ms"])
+            sd = pd.DataFrame(e["stages"]); cols = ["stage", "action", "picked_name", "picked_source", "stage_name", "target", "cat_match", "sub_match", "first_match_rank", "subcats_above_fold",
+                                                    "n_explore", "n_exploit", "alpha", "ild", "reward", "lat_total", "lat_bandit", "lat_sasrec", "lat_retrieve", "lat_rerank"]
+            if e.get("ingest"): cols.insert(8, "cold_rank")
+            st.dataframe(sd[cols], height=min(420, 60 + 36 * len(sd)))
+            fig = go.Figure(); fig.add_scatter(x=sd.stage, y=sd.cat_match, name="intent-category share", mode="lines+markers"); fig.add_scatter(x=sd.stage, y=sd.sub_match, name="intent sub-category share", mode="lines+markers")
+            fig.add_scatter(x=sd.stage, y=sd.n_explore / 10.0, name="explore share", mode="lines", line=dict(dash="dot")); fig.update_layout(height=230, margin=dict(t=10, b=10), xaxis_title="stage", yaxis_range=[0, 1.05])
+            st.plotly_chart(fig, use_container_width=True)

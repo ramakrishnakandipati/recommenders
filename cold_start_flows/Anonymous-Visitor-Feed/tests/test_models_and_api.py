@@ -158,3 +158,20 @@ def test_cold_start_item_surfaces_only_for_matching_intent(client):
     ser = cat[cat.sub_category == "Serums"].item_id.values[:3]
     r = client.post("/api/v1/feed/recommend", json=dict(session_id="cs2", context=CTX, events=[dict(item_id=int(i)) for i in ser])).get_json()
     assert not set(pipe.cold) & {i["item_id"] for i in r["items"]}
+
+
+def test_flows_five_by_two_with_stage_and_overall_metrics(client):
+    from src import flows
+    pipe = client.application.pipe; k0 = pipe.bandit.k; A0 = pipe.bandit.A.clone()
+    res = flows.run_all(pipe)
+    assert pipe.bandit.k == k0 and torch.equal(pipe.bandit.A, A0)                    # what-if runs restore the bandit
+    assert [f["id"] for f in res["flows"]] == ["F1", "F2", "F3", "F4", "F5"] and all(len(f["examples"]) >= 2 for f in res["flows"])
+    for f in res["flows"]:
+        for e in f["examples"]:
+            st = e["stages"]; o = e["overall"]
+            assert st[0]["stage_name"] == "zero_click_bandit" and all(s["subcats_above_fold"] >= 3 for s in st)
+            assert all(s["lat_total"] > 0 for s in st) and o["n_stages"] == len(st) and o["handoff_stage"] == 1
+    f3 = res["flows"][2]["examples"]
+    assert f3[0]["overall"]["outcome"] == "first_session_purchase" and f3[1]["overall"]["total_shaped_reward"] < f3[0]["overall"]["total_shaped_reward"]
+    assert all(e["overall"]["cold_first_stage"] is not None for e in res["flows"][4]["examples"])   # cold SKUs surface
+    assert res["overall"]["n_examples"] == 10

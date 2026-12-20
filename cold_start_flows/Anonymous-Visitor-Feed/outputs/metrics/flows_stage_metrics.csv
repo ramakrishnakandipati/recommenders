@@ -1,0 +1,51 @@
+flow,example,stage,stage_name,t,alpha,sub_match,cat_match,first_match_rank,above_fold_match,subcats_above_fold,ild,n_explore,n_exploit,mean_propensity,cold_rank,lat_context_encode,lat_bandit,lat_sasrec,lat_retrieve,lat_rerank,lat_total,target,action,picked_item,picked_name,picked_source,reward,bandit_updates
+F1,TikTok / iOS / 9pm,0,zero_click_bandit,0,0.3,,0.2,4.0,0.3333333333333333,5,0.7212,2,8,0.08283,,0.172,0.84,0.0,0.901,4.137,6.829,Beauty,click,121.0,Serums #120,feed,0.1,10501
+F1,TikTok / iOS / 9pm,1,hybrid_sasrec_bandit,1,0.2121,,1.0,1.0,1.0,5,0.5842,0,10,0.09999,,0.171,1.01,3.39,0.3,4.144,9.775,Beauty,(end),,,,0.0,10501
+F1,Google / Windows / 10am,0,zero_click_bandit,0,0.3,,0.1,9.0,0.0,6,0.8645,2,8,0.04312,,0.163,0.728,0.0,0.813,4.121,6.685,Toys & Games,click,999.0,Brick Sets #998,feed,0.1,10502
+F1,Google / Windows / 10am,1,hybrid_sasrec_bandit,1,0.2121,,1.0,1.0,1.0,5,0.6076,1,9,0.1,,0.085,0.686,4.871,0.35,4.134,10.854,Toys & Games,(end),,,,0.0,10502
+F2,Trail shoes (Google / Windows),0,zero_click_bandit,0,0.3,0.0,0.0,,0.0,6,0.8645,3,7,0.04308,,0.19,0.789,0.0,0.806,4.123,6.617,Trail Shoes,click,2312.0,Trail Shoes #2311,catalog,0.1,10503
+F2,Trail shoes (Google / Windows),1,hybrid_sasrec_bandit,1,0.2121,0.0,0.1,,0.0,6,0.9627,2,8,0.09957,,0.092,0.636,3.122,0.316,4.096,8.959,Trail Shoes,dwell_10s,1256.0,Trail Shoes #1255,catalog,0.1,10504
+F2,Trail shoes (Google / Windows),2,hybrid_sasrec_bandit,2,0.1732,0.0,0.0,,0.0,6,0.9349,0,10,0.1,,0.087,0.648,2.638,0.26,4.014,8.307,Trail Shoes,dwell_10s,2168.0,Trail Shoes #2167,catalog,0.1,10505
+F2,Trail shoes (Google / Windows),3,hybrid_sasrec_bandit,3,0.15,0.1,0.3,4.0,0.16666666666666666,6,0.9593,2,8,0.1,,0.073,0.584,2.797,0.288,4.021,8.427,Trail Shoes,add_to_cart,440.0,Trail Shoes #439,feed,0.5,10506
+F2,Trail shoes (Google / Windows),4,hybrid_sasrec_bandit,4,0.1342,0.0,0.1,,0.0,6,0.9598,1,9,0.09976,,0.075,0.626,2.639,0.27,4.062,8.674,Trail Shoes,(end),,,,0.0,10506
+F2,Serums (Instagram / iOS),0,zero_click_bandit,0,0.3,0.3,0.8,2.0,0.3333333333333333,5,0.7378,3,7,0.05095,,0.156,0.669,0.0,0.76,4.018,6.261,Serums,click,121.0,Serums #120,feed,0.1,10507
+F2,Serums (Instagram / iOS),1,hybrid_sasrec_bandit,1,0.2121,0.3,1.0,2.0,0.16666666666666666,5,0.5842,0,10,0.09999,,0.089,0.561,2.614,0.26,4.461,8.667,Serums,dwell_10s,841.0,Serums #840,feed,0.1,10508
+F2,Serums (Instagram / iOS),2,hybrid_sasrec_bandit,2,0.1732,0.3,1.0,1.0,0.3333333333333333,4,0.5383,1,9,0.09999,,0.08,0.59,2.661,0.274,4.083,8.384,Serums,click,2089.0,Serums #2088,feed,0.1,10509
+F2,Serums (Instagram / iOS),3,hybrid_sasrec_bandit,3,0.15,0.2,1.0,3.0,0.16666666666666666,5,0.6008,0,10,0.09983,,0.073,0.623,2.66,0.382,4.142,8.544,Serums,add_to_cart,2425.0,Serums #2424,feed,0.5,10510
+F2,Serums (Instagram / iOS),4,hybrid_sasrec_bandit,4,0.1342,0.3,1.0,1.0,0.5,4,0.5729,0,10,0.1,,0.089,0.621,2.712,0.28,4.157,8.592,Serums,(end),,,,0.0,10510
+F3,Earbuds: purchase,0,zero_click_bandit,0,0.3,0.1,0.3,6.0,0.16666666666666666,4,0.6006,1,9,0.08737,,0.17,1.122,0.0,0.832,4.388,7.249,Earbuds,click,1357.0,Earbuds #1356,feed,0.1,10511
+F3,Earbuds: purchase,1,hybrid_sasrec_bandit,1,0.2121,0.1,0.5,5.0,0.16666666666666666,6,0.9008,3,7,0.09899,,0.075,0.651,2.788,0.289,4.307,8.871,Earbuds,dwell_10s,1981.0,Earbuds #1980,feed,0.1,10512
+F3,Earbuds: purchase,2,hybrid_sasrec_bandit,2,0.1732,0.2,0.7,1.0,0.3333333333333333,5,0.8415,2,8,0.1,,0.083,0.612,3.152,0.306,4.184,9.103,Earbuds,add_to_cart,733.0,Earbuds #732,feed,0.5,10513
+F3,Earbuds: purchase,3,hybrid_sasrec_bandit,3,0.15,0.3,0.7,1.0,0.3333333333333333,5,0.7851,1,9,0.1,,0.09,0.65,3.138,0.322,4.408,9.375,Earbuds,purchase,1213.0,Earbuds #1212,feed,0.696,10514
+F3,Earbuds: purchase,4,hybrid_sasrec_bandit,4,0.1342,0.2,0.6,1.0,0.16666666666666666,6,0.8803,0,10,0.1,,0.124,1.859,5.414,0.451,4.223,12.784,Earbuds,(end),,,,0.0,10514
+F3,Yoga mats: cart abandon,0,zero_click_bandit,0,0.3,0.0,0.0,,0.0,4,0.8112,5,5,0.09993,,0.279,1.21,0.0,0.798,4.572,7.579,Yoga Mats,click,2290.0,Yoga Mats #2289,catalog,0.1,10515
+F3,Yoga mats: cart abandon,1,hybrid_sasrec_bandit,1,0.2121,0.1,0.5,4.0,0.16666666666666666,6,0.8753,1,9,0.1,,0.106,0.667,5.088,0.374,4.078,11.217,Yoga Mats,add_to_cart,2434.0,Yoga Mats #2433,feed,0.5,10516
+F3,Yoga mats: cart abandon,2,hybrid_sasrec_bandit,2,0.1732,0.2,0.6,3.0,0.3333333333333333,4,0.8212,0,10,0.09997,,0.145,1.05,5.298,0.427,4.116,11.737,Yoga Mats,bounce,418.0,Yoga Mats #417,feed,-1.0,10517
+F4,Road Shoes -> Smartwatches,0,zero_click_bandit,0,0.3,0.0,0.0,,0.0,4,0.7638,3,7,0.04583,,0.156,1.186,0.0,0.786,4.051,6.865,Road Shoes,click,343.0,Road Shoes #342,catalog,0.1,10518
+F4,Road Shoes -> Smartwatches,1,hybrid_sasrec_bandit,1,0.2121,0.0,0.0,,0.0,6,0.9678,1,9,0.09996,,0.134,1.038,5.136,0.439,4.368,11.826,Road Shoes,dwell_10s,1783.0,Road Shoes #1782,catalog,0.1,10519
+F4,Road Shoes -> Smartwatches,2,hybrid_sasrec_bandit,2,0.1732,0.1,0.2,4.0,0.16666666666666666,6,0.8643,0,10,0.09997,,0.105,0.636,2.711,0.278,4.133,8.578,Road Shoes,dwell_10s,1255.0,Road Shoes #1254,feed,0.1,10520
+F4,Road Shoes -> Smartwatches,3,hybrid_sasrec_bandit,3,0.15,0.0,0.0,,0.0,6,0.8885,1,9,0.09982,,0.075,0.61,3.259,0.346,4.168,9.162,Smartwatches,filter_click,1023.0,Smartwatches #1022,catalog,0.1,10521
+F4,Road Shoes -> Smartwatches,4,hybrid_sasrec_bandit,4,0.1342,0.1,0.4,10.0,0.0,6,0.8302,0,10,0.09999,,0.093,0.761,3.679,0.331,4.511,10.062,Smartwatches,dwell_10s,447.0,Smartwatches #446,feed,0.1,10522
+F4,Road Shoes -> Smartwatches,5,hybrid_sasrec_bandit,5,0.1225,0.0,0.4,,0.0,6,0.9205,1,9,0.1,,0.083,0.767,3.644,0.332,4.115,9.634,Smartwatches,click,1407.0,Smartwatches #1406,catalog,0.1,10523
+F4,Road Shoes -> Smartwatches,6,hybrid_sasrec_bandit,6,0.1134,0.1,0.4,8.0,0.0,6,0.9222,0,10,0.09997,,0.093,0.786,3.737,0.308,4.107,9.745,Smartwatches,dwell_10s,639.0,Smartwatches #638,feed,0.1,10524
+F4,Road Shoes -> Smartwatches,7,hybrid_sasrec_bandit,7,0.1061,0.1,0.8,1.0,0.16666666666666666,6,0.8006,1,9,0.09997,,0.09,0.802,3.83,0.561,4.455,10.522,Smartwatches,(end),,,,0.0,10524
+F4,Lipstick -> Tents,0,zero_click_bandit,0,0.3,0.0,0.2,,0.0,4,0.6964,4,6,0.07395,,0.23,1.066,0.0,0.834,4.12,6.999,Lipstick,click,2139.0,Lipstick #2138,catalog,0.1,10525
+F4,Lipstick -> Tents,1,hybrid_sasrec_bandit,1,0.2121,0.1,1.0,5.0,0.16666666666666666,5,0.5663,0,10,0.1,,0.109,0.929,3.948,0.315,4.101,10.141,Lipstick,dwell_10s,1947.0,Lipstick #1946,feed,0.1,10526
+F4,Lipstick -> Tents,2,hybrid_sasrec_bandit,2,0.1732,0.3,1.0,2.0,0.3333333333333333,5,0.6345,0,10,0.1,,0.106,0.869,4.202,0.437,4.26,10.641,Lipstick,dwell_10s,459.0,Lipstick #458,feed,0.1,10527
+F4,Lipstick -> Tents,3,hybrid_sasrec_bandit,3,0.15,0.0,0.0,,0.0,4,0.5502,1,9,0.09965,,0.106,0.85,4.058,0.381,4.174,10.325,Tents,filter_click,751.0,Tents #750,catalog,0.1,10528
+F4,Lipstick -> Tents,4,hybrid_sasrec_bandit,4,0.1342,0.1,0.4,1.0,0.16666666666666666,6,0.8826,0,10,0.09993,,0.099,0.82,3.936,0.359,4.169,10.17,Tents,dwell_10s,175.0,Tents #174,feed,0.1,10529
+F4,Lipstick -> Tents,5,hybrid_sasrec_bandit,5,0.1225,0.0,0.2,,0.0,5,0.6273,1,9,0.1,,0.09,0.816,3.819,0.356,4.289,10.087,Tents,click,1759.0,Tents #1758,catalog,0.1,10530
+F4,Lipstick -> Tents,6,hybrid_sasrec_bandit,6,0.1134,0.1,0.6,8.0,0.0,6,0.802,1,9,0.1,,0.086,0.818,4.07,0.381,4.165,10.244,Tents,dwell_10s,991.0,Tents #990,feed,0.1,10531
+F4,Lipstick -> Tents,7,hybrid_sasrec_bandit,7,0.1061,0.1,0.4,10.0,0.0,6,0.8567,1,9,0.09918,,0.126,0.952,4.723,0.379,4.132,11.09,Tents,(end),,,,0.0,10531
+F5,New trail runner,0,zero_click_bandit,0,0.3,0.1,0.2,2.0,0.16666666666666666,5,0.9421,4,6,0.03745,2.0,0.083,0.708,0.0,0.824,4.193,6.595,Trail Shoes,click,2312.0,Trail Shoes #2311,catalog,0.1,10532
+F5,New trail runner,1,hybrid_sasrec_bandit,1,0.2121,0.1,0.2,4.0,0.16666666666666666,6,0.9507,2,8,0.09945,4.0,0.128,0.788,3.361,0.357,4.428,9.798,Trail Shoes,dwell_10s,1256.0,Trail Shoes #1255,catalog,0.1,10533
+F5,New trail runner,2,hybrid_sasrec_bandit,2,0.1732,0.1,0.1,4.0,0.16666666666666666,6,0.9462,1,9,0.1,4.0,0.11,0.698,3.309,0.381,5.542,10.771,Trail Shoes,dwell_10s,2168.0,Trail Shoes #2167,catalog,0.1,10534
+F5,New trail runner,3,hybrid_sasrec_bandit,3,0.15,0.2,0.4,2.0,0.16666666666666666,6,0.9467,3,7,0.1,10.0,0.103,0.805,3.571,0.435,6.401,12.367,Trail Shoes,click,2501.0,AeroGlide Trail Runner X,feed,0.1,10535
+F5,New trail runner,4,hybrid_sasrec_bandit,4,0.1342,0.3,0.5,2.0,0.16666666666666666,6,0.8305,1,9,0.09987,10.0,0.114,1.644,3.66,0.313,4.328,10.829,Trail Shoes,purchase,2501.0,AeroGlide Trail Runner X,feed,0.7,10536
+F5,New trail runner,5,hybrid_sasrec_bandit,5,0.1225,0.3,0.5,2.0,0.16666666666666666,6,0.8225,1,9,0.09983,10.0,0.084,0.624,2.799,0.324,5.739,10.383,Trail Shoes,(end),,,,0.0,10536
+F5,New vitamin-C serum,0,zero_click_bandit,0,0.3,0.2,0.8,1.0,0.16666666666666666,6,0.7809,5,5,0.09847,1.0,0.088,0.684,0.0,1.065,5.67,8.418,Serums,click,73.0,Serums #72,feed,0.1,10537
+F5,New vitamin-C serum,1,hybrid_sasrec_bandit,1,0.2121,0.3,0.9,1.0,0.3333333333333333,5,0.6615,1,9,0.1,1.0,0.116,0.841,3.832,0.431,5.738,11.878,Serums,dwell_10s,169.0,Serums #168,feed,0.1,10538
+F5,New vitamin-C serum,2,hybrid_sasrec_bandit,2,0.1732,0.3,1.0,1.0,0.3333333333333333,5,0.6177,1,9,0.1,1.0,0.114,0.77,3.56,0.368,4.266,9.864,Serums,dwell_10s,889.0,Serums #888,feed,0.1,10539
+F5,New vitamin-C serum,3,hybrid_sasrec_bandit,3,0.15,0.3,1.0,1.0,0.16666666666666666,6,0.6125,1,9,0.1,1.0,0.12,0.769,3.217,0.344,4.25,9.458,Serums,click,2502.0,LumiGlow Vitamin C Serum,feed,0.1,10540
+F5,New vitamin-C serum,4,hybrid_sasrec_bandit,4,0.1342,0.4,1.0,1.0,0.5,4,0.5644,1,9,0.09964,10.0,0.117,0.712,3.057,0.328,4.447,9.436,Serums,add_to_cart,2502.0,LumiGlow Vitamin C Serum,feed,0.5,10541
+F5,New vitamin-C serum,5,hybrid_sasrec_bandit,5,0.1225,0.5,1.0,1.0,0.5,4,0.5122,1,9,0.09993,10.0,0.113,0.701,3.558,0.42,4.425,9.974,Serums,(end),,,,0.0,10541
